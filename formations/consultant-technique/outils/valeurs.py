@@ -9,8 +9,9 @@ def quiz_cmds(quiz):
             for i, (q, reps) in enumerate(quiz)]
 
 def valeurs(l, avec_quiz=True):
+    from videos import avec_video
     v = {"name": l["titre"], "sequence": l["seq"], "slide_category": "article", "source_type": "local_file",
-         "description": f"<p>{l['description']}</p>", "html_content": l["html"],
+         "description": f"<p>{l['description']}</p>", "html_content": avec_video(l["code"], l["html"]),
          "completion_time": round(l["minutes"] / 60, 2)}
     if avec_quiz:
         v["question_ids"] = quiz_cmds(l["quiz"])
