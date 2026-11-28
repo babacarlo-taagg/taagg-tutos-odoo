@@ -172,7 +172,7 @@ quiz=[
 ]),
 
 # ---------------------------------------------------------------- 5.2.2
-dict(code="5.2.2", id=None, seq=22, minutes=10,
+dict(code="5.2.2", id=2955, seq=22, minutes=10,
 titre="Odoo.sh : branches, préproduction, production",
 description="Déployer en poussant sur une branche : développement, préproduction (staging) et production sur Odoo.sh.",
 html=fiche(
@@ -284,7 +284,7 @@ quiz=[
 ]),
 
 # ---------------------------------------------------------------- 5.2.4
-dict(code="5.2.4", id=None, seq=24, minutes=10,
+dict(code="5.2.4", id=2956, seq=24, minutes=10,
 titre="Réglages de production : HTTPS, workers, limites, mot de passe maître",
 description="Un serveur qui tient la charge et reste fermé : la configuration d'Odoo pour la production.",
 html=fiche(

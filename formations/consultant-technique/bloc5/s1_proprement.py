@@ -63,7 +63,7 @@ registry.category("web_tour.tours").add("baobab_creer_course", {
 
 LECONS = [
 # ---------------------------------------------------------------- 5.1.1
-dict(code="5.1.1", id=None, seq=11, minutes=10,
+dict(code="5.1.1", id=2951, seq=11, minutes=10,
 titre="Développement, test, production : trois bases, trois règles",
 description="Ne jamais essayer sur la base du client : le rôle de chaque base et comment passer de l'une à l'autre.",
 html=fiche(
@@ -232,7 +232,7 @@ quiz=[
 ]),
 
 # ---------------------------------------------------------------- 5.1.4
-dict(code="5.1.4", id=None, seq=14, minutes=10,
+dict(code="5.1.4", id=2953, seq=14, minutes=10,
 titre="Aller plus loin dans les tests",
 description="Tester une adresse web avec HttpCase et un parcours d'écran complet avec un tour.",
 html=fiche(

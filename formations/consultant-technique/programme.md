@@ -61,7 +61,7 @@ officielle (odoo.com/documentation, pages 19.0 et master) et dans le code Odoo 2
 | Groupes | `category_id`, `users` | `privilege_id` (`res.groups.privilege`), `user_ids` | idem 19 | code Odoo 20 (sales_team) |
 | Codes-barres (sources, Linux) | — | — | `pip install rl-renderPM==4.0.3` sinon `RenderPMError … rlPyCairo` | essai Odoo 20 |
 
-À vérifier au moment d'écrire les leçons concernées : Odoo.sh, image Docker officielle (moteur PDF et OWL : vérifiés au Bloc 3).
+Image Docker officielle : vérifiée au Bloc 5 (odoo:20 du 12/11/2026). Odoo.sh et le service de migration d'Odoo S.A. : non testables ici, leçons fondées sur la documentation 19.0 lue le 28/11/2026.
 Règle : aucun code dans une fiche sans l'avoir fait tourner sur un Odoo 20 de test.
 
 ---
@@ -253,31 +253,31 @@ Objectif : mettre le module en production, le faire évoluer et le surveiller sa
 ### « Travailler proprement » (2758)
 | # | Leçon | Objectif | Fiche |
 |---|---|---|---|
-| 5.1.1 | Développement, test, production : trois bases, trois règles | Ne jamais essayer sur la base du client | ＋ |
-| 5.1.2 | Les règles d'une équipe : branches, demandes de fusion, relecture | Travailler à plusieurs sur un module | ♻ 2759 |
-| 5.1.3 | La qualité automatique : style, vérificateurs, tests à chaque envoi | Lancer les tests sur GitHub à chaque envoi | ♻ 2760 🎥 |
-| 5.1.4 | Aller plus loin dans les tests | Tester une adresse web et un parcours d'écran | ＋ |
+| 5.1.1 | Développement, test, production : trois bases, trois règles | Ne jamais essayer sur la base du client | ✅ 2951 |
+| 5.1.2 | Les règles d'une équipe : branches, demandes de fusion, relecture | Travailler à plusieurs sur un module | ✅ 2759 |
+| 5.1.3 | La qualité automatique : style, vérificateurs, tests à chaque envoi | Lancer les tests sur GitHub à chaque envoi | ✅ 2760 🎥 |
+| 5.1.4 | Aller plus loin dans les tests | Tester une adresse web et un parcours d'écran | ✅ 2953 |
 
 ### « Mettre en production » (2761)
 | # | Leçon | Objectif | Fiche |
 |---|---|---|---|
-| 5.2.1 | Les hébergements : Odoo Online, Odoo.sh, serveur avec Docker | Conseiller le client selon son besoin | ♻ 2762 |
-| 5.2.2 | Odoo.sh : branches, préproduction, production | Déployer en poussant sur une branche | ＋ 🎥 |
-| 5.2.3 | Déployer avec Docker sur un serveur Linux | Base, Odoo, serveur web, nom de domaine | ♻ 2763 🎥 |
-| 5.2.4 | Réglages de production : HTTPS, workers, limites, mot de passe maître | Un serveur qui tient la charge et reste fermé | ＋ |
-| 5.2.5 | Sauvegarder et restaurer | Le geste qui sauve, et le tester | ♻ 2764 🎥 |
-| 5.2.6 | Mettre à jour un module en production | Sauvegarde, test, mise à jour, retour arrière | ♻ 2765 |
-| 5.2.7 | Migrer vers une nouvelle version d'Odoo | Préparer un passage 18 → 19 → 20 | ♻ 2766 |
+| 5.2.1 | Les hébergements : Odoo Online, Odoo.sh, serveur avec Docker | Conseiller le client selon son besoin | ✅ 2762 |
+| 5.2.2 | Odoo.sh : branches, préproduction, production | Déployer en poussant sur une branche | ✅ 2955 🎥 |
+| 5.2.3 | Déployer avec Docker sur un serveur Linux | Base, Odoo, serveur web, nom de domaine | ✅ 2763 🎥 |
+| 5.2.4 | Réglages de production : HTTPS, workers, limites, mot de passe maître | Un serveur qui tient la charge et reste fermé | ✅ 2956 |
+| 5.2.5 | Sauvegarder et restaurer | Le geste qui sauve, et le tester | ✅ 2764 🎥 |
+| 5.2.6 | Mettre à jour un module en production | Sauvegarde, test, mise à jour, retour arrière | ✅ 2765 |
+| 5.2.7 | Migrer vers une nouvelle version d'Odoo | Préparer un passage 18 → 19 → 20 | ✅ 2766 |
 
 ### « Surveiller » (2767)
 | # | Leçon | Objectif | Fiche |
 |---|---|---|---|
-| 5.3.1 | Les journaux, les lenteurs et les erreurs : trouver la cause | Lire les journaux de production | ♻ 2768 |
-| 5.3.2 | Rendre Odoo plus rapide | Requêtes lentes, index, champs enregistrés, profileur | ＋ |
-| 5.3.3 | Être prévenu avant le client | Alertes, suivi des erreurs, espace disque | ＋ |
+| 5.3.1 | Les journaux, les lenteurs et les erreurs : trouver la cause | Lire les journaux de production | ✅ 2768 |
+| 5.3.2 | Rendre Odoo plus rapide | Requêtes lentes, index, champs enregistrés, profileur | ✅ 2952 |
+| 5.3.3 | Être prévenu avant le client | Alertes, suivi des erreurs, espace disque | ✅ 2954 |
 
-### « Projet tutoré » (2769) : ♻ 2770 à 2773 (à rédiger après les blocs)
-### « Évaluation » (2774) : ♻ 2775 soutenance · ♻ 2776 quiz (15 questions existantes)
+### « Projet tutoré » (2769) : ✅ 2770 sujets (4 entreprises fictives) · ✅ 2771 estimer et planifier · ✅ 2772 réalisation et points hebdomadaires · ✅ 2773 préparer la soutenance
+### « Évaluation » (2774) : ✅ 2775 soutenance (grille sur 100) · ✅ 2776 quiz (15 questions relues : justes, inchangées)
 
 ---
 
@@ -349,6 +349,7 @@ en retard. Dès qu'un compte qui porte la voix clonée fonctionne : `node tuto.m
 - 27/11/2026 — Bloc 2 rédigé : 26 fiches + travail à rendre, en brouillon sur le cours 209 (10 fiches créées, 17 refaites ; les anciennes fiches « document » 1355, 1356, 1357 converties en articles). Tout le code vérifié sur Odoo 20 (module de référence : 8 tests verts ; module pont ventes : 2 tests verts ; état intermédiaire de la leçon 2.3.1 installé). Ordre corrigé : chatter (2.3.3) avant l'action planifiée (2.3.4).
 - 28/11/2026 — Bloc 3 rédigé : 16 fiches + travail à rendre, en brouillon sur le cours 210 (8 créées, 9 refaites ; 1358, 1359, 1360 converties en articles). Modules de référence vérifiés sur Odoo 20 dans Chromium (vues, filtres, glisser-déposer kanban, widget OWL 3, PDF, site, portail) : 12 tests verts. Découvertes Odoo 20 : `report_file` supprimé, `t-esc` muet, OWL 3 sans `useState`, `portal.entry`, panne des codes-barres (rl-renderPM).
 - 28/11/2026 — Bloc 4 rédigé : 16 fiches + travail à rendre, en brouillon sur le cours 211 (8 créées, 9 refaites ; 1361, 1362, 1363 converties en articles). Vérifié sur Odoo 20 : JSON-2 avec vraie clé (curl, Python), XML-RPC déprécié, API des livreurs à portée de clé, CSRF, webhook signé et doublons avec un faux opérateur PayDem (fictif, outil dans `bloc4/faux_paydem.py`), rapprochement, droits par fiche vus dans Chromium, injection SQL, `neutralize`. Référence : 22 tests verts.
+- 28/11/2026 — Bloc 5 rédigé : 14 fiches + projet tutoré (4) + soutenance, en brouillon sur le cours 212 (6 créées, 13 refaites). Vérifié : Docker (odoo:20 + postgres:16) derrière Nginx, workers, websocket, /web/health, sauvegarde odoo db dump et restauration, copie neutralisée, tests rejoués comme en intégration continue, ruff et pylint-odoo, parcours d'écran avec Chromium, index sur 200 000 courses. Pièges trouvés : http_interface, réglages ajoutés par l'image à odoo db, tests sautés sans websocket-client, --no-http et HttpCase.
 
 ## Bloc 1 — reste à faire avant publication
 - Relecture par Babacar.

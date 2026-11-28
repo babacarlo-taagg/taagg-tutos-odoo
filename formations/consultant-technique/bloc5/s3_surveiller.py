@@ -87,7 +87,7 @@ quiz=[
 ]),
 
 # ---------------------------------------------------------------- 5.3.2
-dict(code="5.3.2", id=None, seq=32, minutes=10,
+dict(code="5.3.2", id=2952, seq=32, minutes=10,
 titre="Rendre Odoo plus rapide",
 description="Requêtes lentes, index, champs enregistrés, boucles et profileur : mesurer avant de corriger.",
 html=fiche(
@@ -148,7 +148,7 @@ quiz=[
 ]),
 
 # ---------------------------------------------------------------- 5.3.3
-dict(code="5.3.3", id=None, seq=33, minutes=10,
+dict(code="5.3.3", id=2954, seq=33, minutes=10,
 titre="Être prévenu avant le client",
 description="Contrôle de santé, alertes sur le disque et les sauvegardes, suivi des erreurs.",
 html=fiche(
