@@ -8,6 +8,7 @@ BLOCS = {
     "2": ("bloc2", 209, ["s1_module", "s2_orm", "s3_logique", "s4_heritage", "s5_donnees", "s6_tests", "s7_evaluation"]),
     "3": ("bloc3", 210, ["s1_vues", "s2_rapports", "s3_web", "s4_evaluation"]),
     "4": ("bloc4", 211, ["s1_api", "s2_paiement", "s3_securite", "s4_evaluation"]),
+    "5": ("bloc5", 212, ["s1_proprement", "s2_production", "s3_surveiller", "s4_projet"]),
 }
 def lecons(bloc):
     dossier, canal, mods = BLOCS[bloc]
