@@ -47,8 +47,10 @@ etapes:
     actions:
       - surligner_texte: À revoir
         duree: 2
-      - surligner_texte: Synthèse fiscale globale
-        duree: 3
+      - surligner: 'text=Synthèse fiscale globale'
+        duree: 1
+      - surligner: '.o_content table >> nth=-1'
+        duree: 2.5
 
   # ------------------------------------------------------------------ partie 2 : les dossiers de travail
   - partie: "2. Les dossiers de travail"
@@ -64,12 +66,15 @@ etapes:
       La période : l'année deux mille vingt-six, du premier janvier au trente et un décembre. Et les cycles à réviser :
       immobilisations, paie, capitaux propres, achats, ventes, trésorerie… Gardez-les tous, puis cliquez sur Générer l'audit.
     actions:
-      - cliquer: '.modal .o_field_widget[name="date_from"] input'
-      - champ: date_from
+      - cliquer: '.modal button[data-field="date_from"], .modal input[data-field="date_from"]'
+      - taper_dans: '.modal input[data-field="date_from"]'
         taper: "01/01/2026"
-      - champ: date_to
+        entree: true
+      - cliquer: '.modal button[data-field="date_to"], .modal input[data-field="date_to"]'
+      - taper_dans: '.modal input[data-field="date_to"]'
         taper: "31/12/2026"
         entree: true
+      - cliquer: '.modal-title'
       - surligner: '.modal-body'
         duree: 3
       - cliquer: '.modal-footer button:has-text("Générer")'
@@ -94,7 +99,7 @@ etapes:
       L'onglet Soldes, en haut, montre les montants de chaque compte à justifier. Quand tous les contrôles sont revus,
       le dossier est complet : c'est la preuve de votre révision.
     actions:
-      - cliquer: 'button:text-is("Soldes")'
+      - cliquer: 'button:has-text("Soldes")'
       - attendre: 2.5
       - surligner: '.o_content'
         duree: 3

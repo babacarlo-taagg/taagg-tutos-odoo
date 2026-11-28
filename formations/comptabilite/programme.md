@@ -70,8 +70,8 @@ Avancement : ☐ à écrire · ✎ brouillon OK · 🎙 voix OK · ✅ publiée
 | CPT-29 | La déclaration de TVA **[E]** | rapport de taxes, clôture de la période de TVA, écriture de TVA à payer | Déclarations fiscales | 🎙 3:17 |
 | CPT-30 | Balance et grands livres **[E]** | lire la balance, le grand livre général et partenaires, filtrer, exporter | Grands livres | 🎙 2:47 |
 | CPT-31 | Les états financiers SYSCOHADA **[E]** | bilan, compte de résultat, flux de trésorerie, rapport Syscohada | Analyse › Syscohada, Comptes annuels | 🎙 3:20 |
-| CPT-32 | Contrôles et révision **[E]** | audit du journal, contrôles, dossiers de travail, piste d'audit | Révision | ☐ |
-| CPT-33 | Clôturer l'exercice | dates de verrouillage, sécuriser les écritures, report à nouveau | Clôture | ☐ |
+| CPT-32 | Contrôles et révision **[E]** | audit du journal, contrôles, dossiers de travail, piste d'audit | Révision | ✎ 3:07 |
+| CPT-33 | Clôturer l'exercice | dates de verrouillage, sécuriser les écritures, report à nouveau | Clôture | ✎ 3:19 |
 
 **33 capsules ≈ 5 h 30 de formation.**
 
@@ -200,3 +200,4 @@ Avancement : ☐ à écrire · ✎ brouillon OK · 🎙 voix OK · ✅ publiée
 - **CPT-29** (28 novembre 2026) : version finale avec voix, 3 min 17 s, −16 LUFS ; « euh » régénérés (étapes 6, 7, 14, 18). Le tableau de bord montre maintenant deux journaux ajoutés par une autre session (« Orange Money Comptoir », « Wave Comptoir »).
 - **CPT-30 et CPT-31** (28 novembre 2026) : brouillons muets (2 min 59 s, 3 min 16 s), capsules en lecture seule (etat-depart.py n'a rien à remettre). Balance, grand livre général (caisse 571001 de CPT-20), grand livre partenaires (traiteur, colonne Lettrage) ; bilan et compte de résultat en version « (SYSCOHADA) » via le bouton « Rapport: » (codes AD…DZ, TA…XI), flux de trésorerie mis sur l'année (par défaut octobre, vide). Aucun total cité (base partagée) sauf le four (AM, 3 000 000 F).
 - **CPT-30 et CPT-31** (28 novembre 2026) : versions finales avec voix (2 min 47 s, 3 min 20 s), −16 LUFS ; 6 pistes avec « euh » régénérées ; CPT-30 : partie « Exporter » rattachée au grand livre des partenaires (chapitre YouTube < 10 s refusé).
+- **CPT-32 et CPT-33** (28 novembre 2026) : brouillons muets. CPT-32 : Révision › Audit du journal, Dossiers de travail (fenêtre « Commencer un audit » : dates en boutons data-field date_from / date_to, à cliquer avant de taper ; « Générer l'audit » → ~50 contrôles ; un contrôle passé Revu), Piste d'audit ; etat-depart.py supprime l'audit. CPT-33 : déclaration « Clôture annuelle : impôt des sociétés 2026 » (retirer le filtre « À faire »), fenêtre Dates de verrouillage montrée puis « Ignorer » (choix de Babacar, comme CPT-29 : rien de validé ni verrouillé), bilan SYSCOHADA lignes CJ / CH ; etat-depart.py vérifie qu'aucun verrou n'a été posé (exercice 2025 déjà verrouillé au 31/12/2025).

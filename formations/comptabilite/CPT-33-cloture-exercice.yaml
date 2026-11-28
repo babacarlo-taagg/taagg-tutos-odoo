@@ -35,12 +35,14 @@ etapes:
   - partie: "1. La liste de clôture"
     texte: >
       Ouvrez le menu Comptabilité, puis Déclarations fiscales. En décembre, Odoo a préparé la clôture annuelle de l'exercice.
-      Ouvrez-la.
+      Retirez le filtre À faire, et ouvrez-la.
     actions:
       - ouvrir_menu: Comptabilité
       - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Déclarations fiscales")'
       - attendre: 2
-      - cliquer_texte: "Clôture annuelle : impôt des sociétés 2026"
+      - cliquer: '.o_searchview_facet:has-text("À faire") .o_facet_remove'
+      - attendre: 1.5
+      - cliquer: 'text=Clôture annuelle : impôt des sociétés 2026'
       - attendre: 2.5
   - texte: >
       Une liste de contrôles avant de clôturer : aucune écriture en brouillon, les créances clients et les dettes fournisseurs
@@ -68,7 +70,9 @@ etapes:
     actions:
       - ouvrir_menu: Comptabilité
       - cliquer: '.o-dropdown--menu .dropdown-item:has-text("verrouillage")'
-      - attendre: 2
+      - attendre: 1.5
+      - cliquer: '.modal-title'
+      - attendre: 0.5
   - texte: >
       Le verrou des ventes et celui des achats bloquent les factures avant une date : utile chaque mois, une fois la TVA déclarée.
     actions:
@@ -78,7 +82,7 @@ etapes:
         duree: 2
   - texte: >
       Tout verrouiller bloque toutes les écritures avant la date choisie : en fin d'exercice, le trente et un décembre.
-      Plus personne ne peut modifier l'année clôturée, sauf un conseiller autorisé.
+      Ici, l'année deux mille vingt-cinq est déjà verrouillée : plus personne ne peut la modifier, sauf un conseiller autorisé.
     actions:
       - surligner_champ: fiscalyear_lock_date
         duree: 3.5
