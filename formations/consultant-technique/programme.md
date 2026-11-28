@@ -352,6 +352,8 @@ en retard. Dès qu'un compte qui porte la voix clonée fonctionne : `node tuto.m
 - 28/11/2026 — Bloc 5 rédigé : 14 fiches + projet tutoré (4) + soutenance, en brouillon sur le cours 212 (6 créées, 13 refaites). Vérifié : Docker (odoo:20 + postgres:16) derrière Nginx, workers, websocket, /web/health, sauvegarde odoo db dump et restauration, copie neutralisée, tests rejoués comme en intégration continue, ruff et pylint-odoo, parcours d'écran avec Chromium, index sur 200 000 courses. Pièges trouvés : http_interface, réglages ajoutés par l'image à odoo db, tests sautés sans websocket-client, --no-http et HttpCase.
 - 28/11/2026 — **Bloc 1 publié** à la demande de Babacar (« publie le Bloc 1 ») : les 30 fiches du cours 208 (28 leçons, travail à rendre, quiz) mises en ligne, sans e-mail aux inscrits.
 - 28/11/2026 — **Bloc 2 publié** à la demande de Babacar (« publie le Bloc 2 ») : les 28 fiches du cours 209 (26 leçons, travail à rendre, quiz) mises en ligne, sans e-mail aux inscrits.
+- 28/11/2026 — **Bloc 3 publié** à la demande de Babacar (« publie le Bloc 3 ») : les 18 fiches du cours 210 mises en ligne, sans e-mail aux inscrits.
+- 28/11/2026 — Vidéos du Bloc 1 dans les fiches : le site n'accepte que YouTube ou Vimeo en lecteur intégré ; à la demande de Babacar, bouton « ▶ Regarder la vidéo » vers Google Drive en haut des 7 fiches (1.0.2, 1.1.1, 1.2.6, 1.3.1, 1.4.1, 1.4.4, 1.4.5 ; liste dans `outils/videos.py`). Vidéos du Bloc 2 sur Drive : versions muettes, pas encore de bouton.
 
 ## Bloc 1 — reste à faire avant publication
 - Relecture par Babacar.

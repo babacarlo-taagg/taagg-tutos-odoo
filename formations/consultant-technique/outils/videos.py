@@ -3,6 +3,9 @@ Le site n'accepte que YouTube ou Vimeo en lecteur intégré : on met donc un bou
 code de la leçon -> (identifiant du fichier Drive, durée affichée)."""
 
 VIDEOS = {
+    "1.0.2": ("1oUTRd7O7CwqFPyJfEsrNW2u_fUFmqclE", "1 min 04"),   # ton-premier-script-python.mp4
+    "1.3.1": ("1HPDlCZYBNoOZjUw8u6itny9BfNjdaLiS", "1 min 20"),   # postgresql-la-base-de-donnees-d-odoo.mp4
+    "1.4.5": ("1pg9fX4TTQLrof97RQjWw8uN9u27J5lOQ", "1 min 06"),   # odoo-20-avec-docker.mp4
     "1.1.1": ("1cOU5rhRCUqcXvl4tjc8Mr3Y_jMV5ZZe9", "1 min 17"),   # avoir-ubuntu-sur-ton-ordinateur.mp4
     "1.2.6": ("1P9-h2fSuMq9dxrtloSsrcJvDSERCPNjR", "1 min 19"),   # lire-une-erreur-et-utiliser-le-debogueur.mp4
     "1.4.1": ("1FyAerD8LrWiVM8knSCXu9GR3s-pyZESj", "1 min 09"),   # git-l-appareil-photo-de-ton-code.mp4
