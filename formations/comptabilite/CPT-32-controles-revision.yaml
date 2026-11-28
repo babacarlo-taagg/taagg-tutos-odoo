@@ -1,0 +1,145 @@
+# CPT-32 · Contrôles et révision [E]
+# État de départ attendu (remis par `python3 formations/comptabilite/etat-depart.py CPT-32`) : aucun dossier de travail « Audit ».
+# Menus : Révision › Audit du journal (rapport), Révision › Dossiers de travail (Nouveau › « Commencer un audit » :
+#   dates + cycles cochés, « Générer l'audit » → ~50 contrôles par cycle), Révision › Piste d'audit.
+# La capsule génère l'audit 2026 et marque un contrôle « Revu » ; etat-depart.py supprime l'audit. Base partagée : aucun total cité.
+titre: Contrôles et révision
+sous_titre: Formation Comptabilité Odoo · CPT-32
+depart: /odoo/accounting
+voix:
+  moteur: elevenlabs
+  vitesse: 1.0
+prononciation:
+  SYSCOHADA: Syscoada
+  TAAGG: Tag
+fin:
+  message: "Prochaine capsule : clôturer l'exercice"
+  lien: taagg-gui.com
+
+etapes:
+  # ------------------------------------------------------------------ accroche
+  - chapitre: Introduction
+    texte: >
+      Bonjour et bienvenue dans cette trente-deuxième capsule. Avant de clôturer l'année, on révise : on vérifie que chaque
+      journal est complet, que les comptes sont justifiés, et que rien n'a été modifié en douce.
+    actions:
+      - attendre: 1
+  - texte: >
+      À la fin de cette capsule, vous saurez utiliser trois outils d'Odoo : l'audit des journaux, les dossiers de travail,
+      et la piste d'audit. Ils font partie de la version Enterprise.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 1 : audit du journal
+  - partie: "1. L'audit des journaux"
+    texte: >
+      Ouvrez le menu Révision, puis Audit du journal. Pour chaque journal de l'année : le nombre de pièces, le total des débits
+      et des crédits. Chaque journal doit être équilibré.
+    actions:
+      - ouvrir_menu: Révision
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Audit du journal")'
+      - attendre: 3
+      - surligner: '.o_content table >> nth=0'
+        duree: 3
+  - texte: >
+      La colonne À revoir signale les pièces qu'un comptable n'a pas encore vérifiées. En bas, la synthèse des taxes :
+      la TVA collectée et la TVA déductible de l'année, à rapprocher des déclarations mensuelles.
+    actions:
+      - surligner_texte: À revoir
+        duree: 2
+      - surligner_texte: Synthèse fiscale globale
+        duree: 3
+
+  # ------------------------------------------------------------------ partie 2 : les dossiers de travail
+  - partie: "2. Les dossiers de travail"
+    texte: >
+      Pour une révision complète, Odoo prépare un dossier de travail. Ouvrez Révision, puis Dossiers de travail, et cliquez sur Nouveau.
+    actions:
+      - ouvrir_menu: Révision
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Dossiers de travail")'
+      - attendre: 1.5
+      - bouton: Nouveau
+      - attendre: 1
+  - texte: >
+      La période : l'année deux mille vingt-six, du premier janvier au trente et un décembre. Et les cycles à réviser :
+      immobilisations, paie, capitaux propres, achats, ventes, trésorerie… Gardez-les tous, puis cliquez sur Générer l'audit.
+    actions:
+      - cliquer: '.modal .o_field_widget[name="date_from"] input'
+      - champ: date_from
+        taper: "01/01/2026"
+      - champ: date_to
+        taper: "31/12/2026"
+        entree: true
+      - surligner: '.modal-body'
+        duree: 3
+      - cliquer: '.modal-footer button:has-text("Générer")'
+      - attendre: 4
+  - texte: >
+      Voici le dossier d'audit deux mille vingt-six : une cinquantaine de contrôles, rangés par cycle. Chacun dit quoi vérifier,
+      et pourquoi.
+    actions:
+      - surligner: '.o_content'
+        duree: 3
+  - texte: >
+      Par exemple, dans la trésorerie : aucun solde de caisse ne doit être négatif. Vérifiez, puis marquez le contrôle Revu.
+      Odoo note qui l'a fait, et quand.
+    actions:
+      - defiler: 'text=Aucun solde négatif de caisse'
+      - surligner_texte: Aucun solde négatif de caisse
+        duree: 2.5
+      - cliquer: 'xpath=//*[normalize-space(text())="Aucun solde négatif de caisse"]/ancestor::div[.//button[contains(., "À revoir")]][1]//button[contains(., "À revoir")]'
+      - cliquer: '.dropdown-item:has-text("Revu")'
+      - attendre: 1.5
+  - texte: >
+      L'onglet Soldes, en haut, montre les montants de chaque compte à justifier. Quand tous les contrôles sont revus,
+      le dossier est complet : c'est la preuve de votre révision.
+    actions:
+      - cliquer: 'button:text-is("Soldes")'
+      - attendre: 2.5
+      - surligner: '.o_content'
+        duree: 3
+
+  # ------------------------------------------------------------------ partie 3 : la piste d'audit
+  - partie: "3. La piste d'audit"
+    texte: >
+      Dernier outil : Révision, puis Piste d'audit. Chaque création et chaque modification d'une pièce ou d'un compte, avec
+      sa date, son auteur, et l'ancienne valeur.
+    actions:
+      - ouvrir_menu: Révision
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Piste d''audit")'
+      - attendre: 2.5
+      - surligner: '.o_list_renderer'
+        duree: 4
+  - texte: >
+      Une facture remise en brouillon puis modifiée, un compte créé : tout y est. Rien ne s'efface sans laisser de trace.
+    actions:
+      - surligner: '.o_data_row >> nth=0'
+        duree: 2.5
+
+  # ------------------------------------------------------------------ pièges fréquents
+  - partie: "Les pièges à éviter"
+    texte: >
+      Trois pièges fréquents. Premier piège : marquer un contrôle Revu sans l'avoir fait. Le dossier perd toute valeur.
+    actions:
+      - attendre: 1
+  - texte: >
+      Deuxième piège : réviser une seule fois, en fin d'année. Faites l'audit des journaux chaque mois : les erreurs sont plus faciles à corriger.
+    actions:
+      - attendre: 1
+  - texte: >
+      Troisième piège : ignorer la piste d'audit. Une modification inattendue sur une facture déjà déclarée mérite toujours une explication.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ récapitulatif et exercice
+  - chapitre: Récapitulatif
+    texte: >
+      Récapitulons. L'audit du journal vérifie chaque journal. Le dossier de travail liste les contrôles par cycle et garde la trace
+      de leur revue. La piste d'audit montre qui a changé quoi.
+    actions:
+      - attendre: 0.5
+  - texte: >
+      Votre exercice : générez le dossier d'audit de votre entreprise, et revoyez les contrôles du cycle de trésorerie.
+      Dans la prochaine capsule, la dernière, nous clôturerons l'exercice. À tout de suite !
+    actions:
+      - attendre: 1

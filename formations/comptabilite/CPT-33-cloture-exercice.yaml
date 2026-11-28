@@ -1,0 +1,142 @@
+# CPT-33 · Clôturer l'exercice
+# État de départ : rien à préparer (etat-depart.py vérifie seulement qu'aucun verrou n'a été posé ; exercice 2025 verrouillé
+#   au 31/12/2025 dans la base). Déclaration « Clôture annuelle : impôt des sociétés 2026 » créée par Odoo (configuration de CPT-29).
+# Choix de Babacar (28/11/2026, comme CPT-29) : on montre sans valider ni verrouiller (base partagée) : la fenêtre des dates de
+#   verrouillage est refermée avec « Ignorer ».
+# Menus : Comptabilité › Déclarations fiscales (Clôture annuelle) ; Comptabilité › Dates de verrouillage… ; Analyse › Bilan (SYSCOHADA).
+titre: Clôturer l'exercice
+sous_titre: Formation Comptabilité Odoo · CPT-33
+depart: /odoo/accounting
+voix:
+  moteur: elevenlabs
+  vitesse: 1.0
+prononciation:
+  SYSCOHADA: Syscoada
+  TAAGG: Tag
+fin:
+  message: "Bravo : vous avez terminé la formation Comptabilité Odoo !"
+  lien: taagg-gui.com
+
+etapes:
+  # ------------------------------------------------------------------ accroche
+  - chapitre: Introduction
+    texte: >
+      Bonjour et bienvenue dans cette trente-troisième et dernière capsule. Toute l'année est saisie, rapprochée, révisée.
+      Reste à clôturer l'exercice : arrêter les comptes, et les protéger contre toute modification.
+    actions:
+      - attendre: 1
+  - texte: >
+      À la fin de cette capsule, vous saurez suivre la liste de clôture d'Odoo, poser les dates de verrouillage, et comprendre
+      ce que devient le résultat l'année suivante.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 1 : la liste de clôture
+  - partie: "1. La liste de clôture"
+    texte: >
+      Ouvrez le menu Comptabilité, puis Déclarations fiscales. En décembre, Odoo a préparé la clôture annuelle de l'exercice.
+      Ouvrez-la.
+    actions:
+      - ouvrir_menu: Comptabilité
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Déclarations fiscales")'
+      - attendre: 2
+      - cliquer_texte: "Clôture annuelle : impôt des sociétés 2026"
+      - attendre: 2.5
+  - texte: >
+      Une liste de contrôles avant de clôturer : aucune écriture en brouillon, les créances clients et les dettes fournisseurs
+      à jour, le lettrage bancaire, les emprunts, l'affectation du résultat.
+    actions:
+      - surligner: '.o_content'
+        duree: 4
+  - texte: >
+      En rouge, il reste des écritures en brouillon : comptabilisez-les ou supprimez-les avant de clôturer. Ici, ce sont les
+      dotations et les extournes prévues pour plus tard, qu'Odoo passera à leur date.
+    actions:
+      - surligner_texte: Aucune écriture en brouillon
+        duree: 3.5
+  - texte: >
+      Quand chaque contrôle est revu, on valide, puis on soumet : Odoo prépare l'écriture d'impôt sur les sociétés.
+      Ici, nous nous arrêtons avant : la base de démonstration sert à d'autres capsules.
+    actions:
+      - surligner_texte: Soumettre
+        duree: 3
+
+  # ------------------------------------------------------------------ partie 2 : verrouiller
+  - partie: "2. Verrouiller les écritures"
+    texte: >
+      Une fois les comptes arrêtés, on les protège. Ouvrez Comptabilité, puis Dates de verrouillage.
+    actions:
+      - ouvrir_menu: Comptabilité
+      - cliquer: '.o-dropdown--menu .dropdown-item:has-text("verrouillage")'
+      - attendre: 2
+  - texte: >
+      Le verrou des ventes et celui des achats bloquent les factures avant une date : utile chaque mois, une fois la TVA déclarée.
+    actions:
+      - surligner_champ: sale_lock_date
+        duree: 2
+      - surligner_champ: purchase_lock_date
+        duree: 2
+  - texte: >
+      Tout verrouiller bloque toutes les écritures avant la date choisie : en fin d'exercice, le trente et un décembre.
+      Plus personne ne peut modifier l'année clôturée, sauf un conseiller autorisé.
+    actions:
+      - surligner_champ: fiscalyear_lock_date
+        duree: 3.5
+  - texte: >
+      Et le verrou définitif, lui, ne se retire jamais : à poser seulement quand les comptes sont approuvés et déposés.
+      Ici, nous fermons sans rien enregistrer.
+    actions:
+      - surligner_champ: hard_lock_date
+        duree: 3
+      - cliquer: '.modal-footer button:has-text("Ignorer"), .modal-header .btn-close'
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 3 : le report à nouveau
+  - partie: "3. Et l'année suivante ?"
+    texte: >
+      Pas besoin d'écriture de clôture : au premier janvier, Odoo reporte tout seul les soldes du bilan, et le résultat de l'année
+      rejoint les capitaux propres. Ouvrez Analyse, puis Bilan, en version SYSCOHADA.
+    actions:
+      - ouvrir_menu: Analyse
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Bilan")'
+      - attendre: 3
+      - cliquer: '.o_control_panel button:has-text("Rapport:")'
+      - cliquer: '.o-dropdown--menu .dropdown-item:has-text("SYSCOHADA")'
+      - attendre: 3
+      - defiler: 'text=CJ | Résultat net de l''exercice'
+  - texte: >
+      Cette année, le résultat est à la ligne CJ. L'an prochain, tant que l'assemblée n'a pas décidé de son sort, il apparaîtra
+      en report à nouveau, ligne CH. Ensuite, une opération diverse l'affecte : en réserves, ou en dividendes.
+    actions:
+      - surligner_texte: CJ | Résultat net de l'exercice
+        duree: 3
+      - surligner_texte: CH | Report à nouveau
+        duree: 3
+
+  # ------------------------------------------------------------------ pièges fréquents
+  - partie: "Les pièges à éviter"
+    texte: >
+      Trois pièges fréquents. Premier piège : verrouiller avant d'avoir tout passé : amortissements, régularisations, constatés d'avance.
+    actions:
+      - attendre: 1
+  - texte: >
+      Deuxième piège : poser le verrou définitif trop tôt. Il ne se retire jamais, même par l'administrateur.
+    actions:
+      - attendre: 1
+  - texte: >
+      Troisième piège : oublier d'affecter le résultat après l'assemblée générale. Le report à nouveau grossit d'année en année.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ récapitulatif et exercice
+  - chapitre: Récapitulatif
+    texte: >
+      Récapitulons. La clôture annuelle liste les contrôles à faire. Les dates de verrouillage protègent les périodes terminées.
+      Et Odoo reporte tout seul les soldes : le résultat attend en report à nouveau, jusqu'à son affectation.
+    actions:
+      - attendre: 0.5
+  - texte: >
+      Votre exercice : préparez la clôture de votre entreprise avec la liste d'Odoo. Et bravo : vous avez terminé la formation
+      comptabilité Odoo. Merci de l'avoir suivie avec nous, et à très bientôt sur TAAGG School !
+    actions:
+      - attendre: 1

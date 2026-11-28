@@ -847,8 +847,30 @@ def cpt_31():
     return 'rien à remettre (lecture seule)'
 
 
+def cpt_32():
+    # aucun dossier de travail « Audit » : on supprime ceux créés à l'écran (Odoo n'accepte que ceux créés à la main et
+    # encore à l'état nouveau) ; le reste de la capsule ne fait que lire des rapports
+    fr = {'lang': 'fr_FR', 'allowed_company_ids': [SOCIETE]}
+    audits = odoo('account.return', 'search', [['type_id.name', '=', 'Audit']], context=fr)
+    if audits:
+        odoo('account.return', 'unlink', audits, context=fr)
+    return len(audits)
+
+
+def cpt_33():
+    # rien à remettre : la capsule ouvre la déclaration « Clôture annuelle » et la fenêtre des dates de verrouillage sans
+    # rien enregistrer (base partagée, choix du 28/11/2026). On vérifie seulement qu'aucun verrou n'a été posé par erreur.
+    fr = {'lang': 'fr_FR', 'allowed_company_ids': [SOCIETE]}
+    verrous = odoo('res.company', 'read', [SOCIETE], ['sale_lock_date', 'purchase_lock_date', 'tax_lock_date',
+                                                       'fiscalyear_lock_date', 'hard_lock_date'], context=fr)[0]
+    poses = {k: v for k, v in verrous.items() if k != 'id' and v and k != 'fiscalyear_lock_date'}
+    if poses or verrous['fiscalyear_lock_date'] not in (False, '2025-12-31'):
+        sys.exit('Verrou posé dans la base : à vérifier avant de tourner CPT-33 : ' + str(verrous))
+    return verrous
+
+
 CAPSULES = {'CPT-02': cpt_02, 'CPT-03': cpt_03, 'CPT-04': cpt_04, 'CPT-05': cpt_05, 'CPT-06': cpt_06, 'CPT-07': cpt_07,
-            'CPT-08': cpt_08, 'CPT-09': cpt_09, 'CPT-10': cpt_10, 'CPT-11': cpt_11, 'CPT-12': cpt_12, 'CPT-13': cpt_13, 'CPT-14': cpt_14, 'CPT-15': cpt_15, 'CPT-16': cpt_16, 'CPT-17': cpt_17, 'CPT-18': cpt_18, 'CPT-19': cpt_19, 'CPT-20': cpt_20, 'CPT-21': cpt_21, 'CPT-22': cpt_22, 'CPT-23': cpt_23, 'CPT-24': cpt_24, 'CPT-25': cpt_25, 'CPT-26': cpt_26, 'CPT-27': cpt_27, 'CPT-28': cpt_28, 'CPT-29': cpt_29, 'CPT-30': cpt_30, 'CPT-31': cpt_31}
+            'CPT-08': cpt_08, 'CPT-09': cpt_09, 'CPT-10': cpt_10, 'CPT-11': cpt_11, 'CPT-12': cpt_12, 'CPT-13': cpt_13, 'CPT-14': cpt_14, 'CPT-15': cpt_15, 'CPT-16': cpt_16, 'CPT-17': cpt_17, 'CPT-18': cpt_18, 'CPT-19': cpt_19, 'CPT-20': cpt_20, 'CPT-21': cpt_21, 'CPT-22': cpt_22, 'CPT-23': cpt_23, 'CPT-24': cpt_24, 'CPT-25': cpt_25, 'CPT-26': cpt_26, 'CPT-27': cpt_27, 'CPT-28': cpt_28, 'CPT-29': cpt_29, 'CPT-30': cpt_30, 'CPT-31': cpt_31, 'CPT-32': cpt_32, 'CPT-33': cpt_33}
 
 if __name__ == '__main__':
     code = sys.argv[1] if len(sys.argv) > 1 else ''
