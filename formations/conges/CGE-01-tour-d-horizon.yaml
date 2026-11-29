@@ -50,7 +50,8 @@ etapes:
   # ------------------------------------------------------------------ partie 2 : le côté employé
   - partie: "2. Le côté employé"
     texte: >
-      Le menu Mon temps regroupe ce qui concerne la personne connectée. Mes congés : ses demandes, et leur état.
+      Le menu Mon temps regroupe ce qui concerne la personne connectée. Mes congés : ses demandes, et leur état. Ici, le compte
+      de formation n'est pas un employé : sa liste est vide.
     actions:
       - ouvrir_menu: Mon temps
       - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Mes congés")'
@@ -69,20 +70,30 @@ etapes:
   # ------------------------------------------------------------------ partie 3 : le côté responsable
   - partie: "3. Le côté responsable"
     texte: >
-      La Vue d'ensemble montre toute l'équipe sur un calendrier : d'un coup d'œil, on voit qui sera absent, et quand.
+      La Vue d'ensemble montre l'équipe sur un calendrier. Retirons le filtre Mon équipe, et passons à décembre :
+      Fatou, puis Modou, en congé ; Ousmane et Awa, en attente de réponse.
     actions:
-      - ouvrir_menu: Vue d'ensemble
-      - attendre: 2.5
+      - cliquer: '.o_menu_sections :text-is("Vue d''ensemble")'
+      - attendre: 2
+      - cliquer: '.o_searchview_facet:has-text("Mon équipe") .o_facet_remove'
+      - attendre: 1
+      - cliquer: '.o_control_panel button:has(.fa-arrow-right), .o_gantt_button_next'
+      - attendre: 2
       - surligner: '.o_content'
-        duree: 3
+        duree: 4
   - texte: >
-      Le menu Management sert à valider : les demandes de congés, et les demandes d'allocation de jours.
+      Le menu Management sert à valider : les demandes de congés, et les demandes d'allocation de jours. Voici les deux demandes
+      qui attendent une réponse.
     actions:
       - ouvrir_menu: Management
       - surligner: '.o-dropdown--menu'
-        duree: 2.5
+        duree: 2
       - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Congés")'
-      - attendre: 2
+      - attendre: 1.5
+      - cliquer: '.o_searchview_facet .o_facet_remove'
+      - attendre: 1.5
+      - surligner: '.o_content'
+        duree: 3
 
   # ------------------------------------------------------------------ partie 4 : analyse et configuration
   - partie: "4. Analyse et configuration"
