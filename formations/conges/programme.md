@@ -13,6 +13,8 @@ Repères Sénégal (Code du travail, à faire valider par un juriste avant publi
 par mois de service effectif, soit 24 jours par an ; congé de maternité de 14 semaines ; jours fériés propres au pays
 (4 avril, Korité, Tabaski, Tamkharit, Magal de Touba…).
 
+Programme validé par Babacar le 29/11/2026.
+
 Avancement : ☐ à écrire · ✎ brouillon OK · 🎙 voix OK · ✅ publiée
 
 ## Parcours 1 — Paramétrer les congés
