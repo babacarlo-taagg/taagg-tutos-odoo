@@ -1,0 +1,134 @@
+# CGE-01 · Tour d'horizon du module Congés
+# État de départ : rien à préparer (lecture seule). Menus Odoo 19 : Mon temps (Tableau de bord, Mes congés, Mes allocations),
+#   Vue d'ensemble, Management (Congés, Allocations), Analyse (par employé, par type, Solde),
+#   Configuration (Types de congés, Plans de cumul de congés, Jours fériés, Jours obligatoires).
+titre: Tour d'horizon du module Congés
+sous_titre: Formation Congés Odoo · CGE-01
+depart: /odoo/time-off
+voix:
+  moteur: elevenlabs
+  vitesse: 1.0
+prononciation:
+  TAAGG: Tag
+  RH: R H
+fin:
+  message: "Prochaine capsule : les types de congés"
+  lien: taagg-gui.com
+
+etapes:
+  # ------------------------------------------------------------------ accroche
+  - chapitre: Introduction
+    texte: >
+      Bonjour et bienvenue dans la formation Congés d'Odoo. Aux Délices de Maïmouna, dix personnes travaillent entre la boutique,
+      la cuisine et la livraison. Qui est absent la semaine prochaine ? Combien de jours reste-t-il à chacun ?
+    actions:
+      - attendre: 1
+  - texte: >
+      Le module Congés répond à ces questions. Trois personnes s'en servent : l'employé, qui demande ; son responsable, qui valide ;
+      et les ressources humaines, qui règlent tout le reste. Faisons le tour des écrans.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 1 : le tableau de bord
+  - partie: "1. Le tableau de bord"
+    texte: >
+      En ouvrant Congés, on arrive sur le tableau de bord : l'année entière, mois par mois. Chaque congé y apparaît en couleur.
+    actions:
+      - surligner: '.o_content'
+        duree: 3
+  - texte: >
+      En haut, les demandes en attente. À droite, la légende : validé, à approuver, refusé. Et les jours fériés de l'année,
+      ici la Toussaint et Noël.
+    actions:
+      - surligner_texte: Demandes en attente
+        duree: 2
+      - surligner_texte: Légende
+        duree: 2
+      - surligner_texte: Jours fériés
+        duree: 2.5
+
+  # ------------------------------------------------------------------ partie 2 : le côté employé
+  - partie: "2. Le côté employé"
+    texte: >
+      Le menu Mon temps regroupe ce qui concerne la personne connectée. Mes congés : ses demandes, et leur état.
+    actions:
+      - ouvrir_menu: Mon temps
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Mes congés")'
+      - attendre: 2
+      - surligner: '.o_content'
+        duree: 2.5
+  - texte: >
+      Mes allocations : les jours qu'on lui a attribués, par exemple ses congés payés de l'année. C'est son capital de jours.
+    actions:
+      - ouvrir_menu: Mon temps
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Mes allocations")'
+      - attendre: 2
+      - surligner: '.o_content'
+        duree: 2.5
+
+  # ------------------------------------------------------------------ partie 3 : le côté responsable
+  - partie: "3. Le côté responsable"
+    texte: >
+      La Vue d'ensemble montre toute l'équipe sur un calendrier : d'un coup d'œil, on voit qui sera absent, et quand.
+    actions:
+      - ouvrir_menu: Vue d'ensemble
+      - attendre: 2.5
+      - surligner: '.o_content'
+        duree: 3
+  - texte: >
+      Le menu Management sert à valider : les demandes de congés, et les demandes d'allocation de jours.
+    actions:
+      - ouvrir_menu: Management
+      - surligner: '.o-dropdown--menu'
+        duree: 2.5
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Congés")'
+      - attendre: 2
+
+  # ------------------------------------------------------------------ partie 4 : analyse et configuration
+  - partie: "4. Analyse et configuration"
+    texte: >
+      Le menu Analyse compte les jours pris, par employé ou par type, et le solde restant de chacun.
+    actions:
+      - ouvrir_menu: Analyse
+      - surligner: '.o-dropdown--menu'
+        duree: 2.5
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Solde")'
+      - attendre: 2.5
+      - surligner: '.o_content'
+        duree: 2.5
+  - texte: >
+      Enfin, la Configuration, réservée aux ressources humaines : les types de congés, les plans de cumul, qui ajoutent des jours
+      chaque mois, les jours fériés, et les jours obligatoires, où personne ne peut s'absenter. Chacun aura sa capsule.
+    actions:
+      - ouvrir_menu: Configuration
+      - surligner: '.o-dropdown--menu'
+        duree: 5
+      - touche: Escape
+
+  # ------------------------------------------------------------------ pièges fréquents
+  - partie: "Les pièges à éviter"
+    texte: >
+      Trois pièges fréquents. Premier piège : un employé sans responsable sur sa fiche. Ses demandes n'arrivent chez personne.
+    actions:
+      - attendre: 1
+  - texte: >
+      Deuxième piège : oublier les jours fériés du Sénégal. Odoo décompterait la Tabaski ou la Korité comme des jours de congé.
+    actions:
+      - attendre: 1
+  - texte: >
+      Troisième piège : gérer les congés à côté, sur un cahier. Odoo ne sait plus qui est absent, et la paie se trompe.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ récapitulatif et exercice
+  - chapitre: Récapitulatif
+    texte: >
+      Récapitulons. Mon temps, pour l'employé ; Vue d'ensemble et Management, pour le responsable ; Analyse et Configuration,
+      pour les ressources humaines. Et le tableau de bord, pour tout le monde.
+    actions:
+      - attendre: 0.5
+  - texte: >
+      Votre exercice : ouvrez le module Congés de votre entreprise, et vérifiez que chaque employé a bien un responsable.
+      Dans la prochaine capsule, nous créerons les types de congés. À tout de suite !
+    actions:
+      - attendre: 1
