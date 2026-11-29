@@ -22,7 +22,7 @@ Avancement : ☐ à écrire · ✎ brouillon OK · 🎙 voix OK · ✅ publiée
 | Code | Capsule | Ce qu'on apprend | Écrans | État |
 |---|---|---|---|---|
 | CGE-01 | Tour d'horizon du module Congés | tableau de bord, Mes congés, Gestion, Rapports, Configuration ; qui fait quoi (employé, manager, RH) | Congés | 🎙 |
-| CGE-02 | Les types de congés | congés payés, maladie, maternité, sans solde : allocation requise ou non, unité (jour, demi-journée, heure), qui valide, justificatif | Configuration › Types de congés | ☐ |
+| CGE-02 | Les types de congés | congés payés, maladie, maternité, sans solde : allocation requise ou non, unité (jour, demi-journée, heure), qui valide, justificatif | Configuration › Types de congés | ✎ |
 | CGE-03 | Jours fériés et jours obligatoires | ajouter les fêtes du Sénégal, jours où personne ne peut poser de congé, horaires de travail | Configuration › Jours fériés, Jours obligatoires | ☐ |
 | CGE-04 | Allouer des jours de congé | allocation pour un employé, pour un département, pour tous ; durée de validité | Gestion › Allocations | ☐ |
 | CGE-05 | L'acquisition automatique | plan d'acquisition « 2 jours par mois », report et plafond en fin d'année | Configuration › Plans d'acquisition | ☐ |

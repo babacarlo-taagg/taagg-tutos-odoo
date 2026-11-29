@@ -65,7 +65,18 @@ def cge_01():
     return donnees_de_base()
 
 
-CAPSULES = {'CGE-01': cge_01}
+def cge_02():
+    # supprime le type créé pendant la capsule (et ses demandes éventuelles)
+    for t in odoo('hr.leave.type', 'search', [['name', '=', 'Permission exceptionnelle'], ['active', 'in', [True, False]]], context=FR):
+        for c in odoo('hr.leave', 'search_read', [['holiday_status_id', '=', t]], fields=['state'], context=FR):
+            if c['state'] not in ('draft', 'confirm', 'refuse', 'cancel'):
+                odoo('hr.leave', 'action_refuse', [c['id']], context=FR)
+            odoo('hr.leave', 'unlink', [c['id']], context=FR)
+        odoo('hr.leave.type', 'unlink', [t], context=FR)
+    return donnees_de_base()
+
+
+CAPSULES = {'CGE-01': cge_01, 'CGE-02': cge_02}
 
 if __name__ == '__main__':
     code = sys.argv[1] if len(sys.argv) > 1 else ''

@@ -1,0 +1,151 @@
+# CGE-02 · Les types de congés
+# État de départ (python3 formations/conges/etat-depart.py CGE-02) : décor CGE-01 + aucun type « Permission exceptionnelle ».
+# La capsule visite « Congés payés » puis crée « Permission exceptionnelle » (sans allocation, en jours, validée par le
+#   responsable, justificatif demandé) ; etat-depart.py la supprime.
+# Menu Odoo 19 : Configuration › Types de congés. Repère Sénégal (permissions exceptionnelles pour événements familiaux) :
+#   à faire valider par un juriste, aucun chiffre cité.
+titre: Les types de congés
+sous_titre: Formation Congés Odoo · CGE-02
+depart: /odoo/time-off
+voix:
+  moteur: elevenlabs
+  vitesse: 1.0
+prononciation:
+  TAAGG: Tag
+  RH: R H
+fin:
+  message: "Prochaine capsule : jours fériés et jours obligatoires"
+  lien: taagg-gui.com
+
+etapes:
+  # ------------------------------------------------------------------ accroche
+  - chapitre: Introduction
+    texte: >
+      Bonjour et bienvenue dans cette deuxième capsule. Congés payés, maladie, maternité, absence sans solde : chaque absence
+      suit ses propres règles. Dans Odoo, ces règles se rangent dans les types de congés.
+    actions:
+      - attendre: 1
+  - texte: >
+      À la fin de cette capsule, vous saurez lire un type de congé, et en créer un nouveau : une permission exceptionnelle,
+      pour un mariage ou un décès dans la famille.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 1 : la liste
+  - partie: "1. La liste des types"
+    texte: >
+      Ouvrez le menu Configuration, puis Types de congés. Aux Délices de Maïmouna, sept types sont déjà prêts :
+      congés payés, congé maladie, non payé, maternité ou paternité…
+    actions:
+      - ouvrir_menu: Configuration
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Types de congés")'
+      - attendre: 2
+      - surligner: '.o_list_renderer'
+        duree: 3.5
+
+  # ------------------------------------------------------------------ partie 2 : lire un type
+  - partie: "2. Lire un type de congé"
+    texte: >
+      Ouvrons les congés payés. D'abord, le type de durée : on les pose en jours. On peut aussi choisir la demi-journée,
+      ou l'heure, pour une absence courte.
+    actions:
+      - cliquer: '.o_data_row:has-text("Congés payés")'
+      - attendre: 2
+      - surligner_champ: request_unit
+        duree: 3
+  - texte: >
+      Ensuite, qui valide la demande : personne, les RH, le responsable de l'employé, ou les deux. Pour les congés payés,
+      il faut les deux accords.
+    actions:
+      - surligner_champ: leave_validation_type
+        duree: 4
+  - texte: >
+      À droite, la case Nécessite une allocation. Cochée, l'employé ne peut poser que les jours qu'on lui a attribués :
+      c'est le cas des congés payés, vingt-quatre jours par an au Sénégal.
+    actions:
+      - surligner_champ: requires_allocation
+        duree: 3.5
+  - texte: >
+      En bas, d'autres réglages : demander un justificatif, utile pour la maladie ; et le type de prestation, qui fait le lien
+      avec la paie. Ici, des congés payés.
+    actions:
+      - defiler: '.o_field_widget[name="work_entry_type_id"]'
+      - surligner_champ: support_document
+        duree: 2.5
+      - surligner_champ: work_entry_type_id
+        duree: 2.5
+
+  # ------------------------------------------------------------------ partie 3 : créer un type
+  - partie: "3. Créer un type de congé"
+    texte: >
+      Créons maintenant un type pour les événements familiaux. Revenez à la liste, et cliquez sur Nouveau.
+      Son nom : Permission exceptionnelle.
+    actions:
+      - cliquer: '.o_breadcrumb a:has-text("Types de congés")'
+      - attendre: 1.5
+      - bouton: Nouveau
+      - attendre: 1.5
+      - champ: name
+        taper: Permission exceptionnelle
+  - texte: >
+      On la pose en jours. Elle est validée par le responsable de l'employé.
+    actions:
+      - cliquer: '.o_field_widget[name="request_unit"] label:text-is("Jour")'
+      - cliquer: '.o_field_widget[name="leave_validation_type"] label:text-is("Par l''approbateur de l''employé")'
+      - attendre: 1
+  - texte: >
+      Pas besoin d'allocation : on ne donne pas un capital de jours de mariage à l'avance. Décochez Nécessite une allocation.
+    actions:
+      - cocher: requires_allocation
+      - attendre: 1
+      - surligner_champ: requires_allocation
+        duree: 2
+  - texte: >
+      Cochez Document justificatif requis : l'employé joindra un acte de mariage, de naissance, ou de décès.
+    actions:
+      - defiler: '.o_field_widget[name="support_document"]'
+      - cocher: support_document
+      - attendre: 1
+  - texte: >
+      Et pour la paie, le type de prestation : Congé générique, une absence payée. Enregistrez.
+    actions:
+      - choisir: {champ: work_entry_type_id, valeur: Congé générique}
+      - attendre: 1
+      - enregistrer: true
+      - attendre: 1.5
+  - texte: >
+      Le nouveau type est prêt : il apparaît dans la liste, et les employés peuvent déjà le choisir dans leurs demandes.
+    actions:
+      - cliquer: '.o_breadcrumb a:has-text("Types de congés")'
+      - attendre: 2
+      - surligner: '.o_data_row:has-text("Permission exceptionnelle")'
+        duree: 3
+
+  # ------------------------------------------------------------------ pièges fréquents
+  - partie: "Les pièges à éviter"
+    texte: >
+      Trois pièges fréquents. Premier piège : demander une allocation pour la maladie. Personne ne pourrait se déclarer malade
+      sans jours attribués à l'avance.
+    actions:
+      - attendre: 1
+  - texte: >
+      Deuxième piège : multiplier les types. Une dizaine suffit ; au-delà, les employés ne savent plus lequel choisir.
+    actions:
+      - attendre: 1
+  - texte: >
+      Troisième piège : oublier le type de prestation. Le congé n'arrive pas correctement dans la paie.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ récapitulatif et exercice
+  - chapitre: Récapitulatif
+    texte: >
+      Récapitulons. Un type de congé fixe l'unité, jour, demi-journée ou heure ; qui valide ; s'il faut une allocation ;
+      et s'il faut un justificatif.
+    actions:
+      - attendre: 0.5
+  - texte: >
+      Votre exercice : vérifiez les types de congés de votre entreprise, et créez celui qui vous manque. Dans la prochaine
+      capsule, nous ajouterons les jours fériés du Sénégal. À tout de suite !
+    actions:
+      - attendre: 1
