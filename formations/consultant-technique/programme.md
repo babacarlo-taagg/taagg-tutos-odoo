@@ -355,6 +355,7 @@ en retard. Dès qu'un compte qui porte la voix clonée fonctionne : `node tuto.m
 - 28/11/2026 — **Bloc 3 publié** à la demande de Babacar (« publie le Bloc 3 ») : les 18 fiches du cours 210 mises en ligne, sans e-mail aux inscrits.
 - 28/11/2026 — Vidéos du Bloc 1 dans les fiches : le site n'accepte que YouTube ou Vimeo en lecteur intégré ; à la demande de Babacar, bouton « ▶ Regarder la vidéo » vers Google Drive en haut des 7 fiches (1.0.2, 1.1.1, 1.2.6, 1.3.1, 1.4.1, 1.4.4, 1.4.5 ; liste dans `outils/videos.py`). Vidéos du Bloc 2 sur Drive : versions muettes, pas encore de bouton.
 - 29/11/2026 — **Bloc 4 publié** à la demande de Babacar (« publie le Bloc 4 ») : les 18 fiches du cours 211 mises en ligne, sans e-mail aux inscrits. La leçon 4.3.6 (données personnelles) reste à faire relire par un juriste.
+- 29/11/2026 — **Bloc 5 publié** à la demande de Babacar (« publie le Bloc 5 ») : les 20 fiches du cours 212 (14 leçons, projet tutoré, soutenance, quiz) mises en ligne, sans e-mail aux inscrits. **Tout le parcours (cours 208 à 212) est en ligne.**
 
 ## Bloc 1 — reste à faire avant publication
 - Relecture par Babacar.
