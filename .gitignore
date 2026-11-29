@@ -9,3 +9,4 @@ scenarios/*.voix/
 # Enregistrements de voix (données personnelles) : jamais dans Git
 voix-source/
 livraison/
+__pycache__/
