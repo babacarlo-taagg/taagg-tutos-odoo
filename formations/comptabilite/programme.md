@@ -14,64 +14,64 @@ Avancement : ☐ à écrire · ✎ brouillon OK · 🎙 voix OK · ✅ publiée
 
 | Code | Capsule | Ce qu'on apprend | Écrans | État |
 |---|---|---|---|---|
-| CPT-01 | Tour d’horizon de la Comptabilité | le tableau de bord, les journaux, les 6 menus et à quoi ils servent | Tableau de bord | 🎙 8:19 |
-| CPT-02 | Les paramètres généraux | société, devise XOF, arrondis, présentation des factures, fonctions à activer | Configuration › Paramètres | 🎙 6:46 |
-| CPT-03 | Le plan comptable SYSCOHADA | classes 1 à 9, lire un compte, créer un compte, groupes et étiquettes | Plan comptable (panneau des classes) | 🎙 6:10 |
-| CPT-04 | Les journaux | ventes, achats, banque, caisse, opérations diverses ; créer un journal de caisse | Journaux | 🎙 5:58 |
-| CPT-05 | Les taxes : la TVA au Sénégal | TVA 18 %, 10 %, exonérée ; créer une taxe, taxes par défaut, groupes de taxes | Taxes | 🎙 5:49 |
-| CPT-06 | Positions fiscales | clients locaux / étrangers : remplacer automatiquement taxes et comptes | Positions fiscales | 🎙 6:00 |
-| CPT-07 | Conditions de paiement et exercice fiscal | « 30 % à la commande, solde à 60 jours », escompte ; exercices fiscaux | Conditions de paiement, Exercices fiscaux | 🎙 6:00 |
-| CPT-08 | Banque, caisse et moyens de paiement | relier un compte bancaire, modes de paiement, arrondi des paiements en espèces | Journaux, Modes de paiement | 🎙 5:57 |
-| CPT-09 | Produits et catégories : où va l'argent | comptes de produits et de charges par catégorie et par article | Catégories de produits, Produits | 🎙 5:28 |
+| CPT-01 | Tour d’horizon de la Comptabilité | le tableau de bord, les journaux, les 6 menus et à quoi ils servent | Tableau de bord | ✅ 8:19 |
+| CPT-02 | Les paramètres généraux | société, devise XOF, arrondis, présentation des factures, fonctions à activer | Configuration › Paramètres | ✅ 6:46 |
+| CPT-03 | Le plan comptable SYSCOHADA | classes 1 à 9, lire un compte, créer un compte, groupes et étiquettes | Plan comptable (panneau des classes) | ✅ 6:10 |
+| CPT-04 | Les journaux | ventes, achats, banque, caisse, opérations diverses ; créer un journal de caisse | Journaux | ✅ 5:58 |
+| CPT-05 | Les taxes : la TVA au Sénégal | TVA 18 %, 10 %, exonérée ; créer une taxe, taxes par défaut, groupes de taxes | Taxes | ✅ 5:49 |
+| CPT-06 | Positions fiscales | clients locaux / étrangers : remplacer automatiquement taxes et comptes | Positions fiscales | ✅ 6:00 |
+| CPT-07 | Conditions de paiement et exercice fiscal | « 30 % à la commande, solde à 60 jours », escompte ; exercices fiscaux | Conditions de paiement, Exercices fiscaux | ✅ 6:00 |
+| CPT-08 | Banque, caisse et moyens de paiement | relier un compte bancaire, modes de paiement, arrondi des paiements en espèces | Journaux, Modes de paiement | ✅ 5:57 |
+| CPT-09 | Produits et catégories : où va l'argent | comptes de produits et de charges par catégorie et par article | Catégories de produits, Produits | ✅ 5:28 |
 
 ## Parcours 2 — Ventes et clients
 
 | Code | Capsule | Ce qu'on apprend | Écrans | État |
 |---|---|---|---|---|
-| CPT-10 | Créer et valider une facture client | lignes, taxes, échéance, validation, envoi, l'écriture générée | Clients › Factures clients | 🎙 5:34 |
-| CPT-11 | Avoirs et annulation | rectifier une erreur : avoir total ou partiel, remettre en brouillon | Clients › Avoirs | 🎙 4:48 |
-| CPT-12 | Encaisser un paiement client | paiement total, partiel, plusieurs factures, escompte | Clients › Paiements | 🎙 5:09 |
-| CPT-13 | Relancer les clients **[E]** | niveaux de relance, lettre et e-mail automatiques, échéancier clients | Niveaux de relance, Échéancier clients | 🎙 4:32 |
+| CPT-10 | Créer et valider une facture client | lignes, taxes, échéance, validation, envoi, l'écriture générée | Clients › Factures clients | ✅ 5:34 |
+| CPT-11 | Avoirs et annulation | rectifier une erreur : avoir total ou partiel, remettre en brouillon | Clients › Avoirs | ✅ 4:48 |
+| CPT-12 | Encaisser un paiement client | paiement total, partiel, plusieurs factures, escompte | Clients › Paiements | ✅ 5:09 |
+| CPT-13 | Relancer les clients **[E]** | niveaux de relance, lettre et e-mail automatiques, échéancier clients | Niveaux de relance, Échéancier clients | ✅ 4:32 |
 
 ## Parcours 3 — Achats et fournisseurs
 
 | Code | Capsule | Ce qu'on apprend | Écrans | État |
 |---|---|---|---|---|
-| CPT-14 | Saisir une facture fournisseur | saisie manuelle, numérisation d'une facture PDF, contrôle des taxes | Fournisseurs › Factures fournisseurs | 🎙 4:36 |
-| CPT-15 | Notes de crédit et payer les fournisseurs | avoir fournisseur, paiement unique et groupé, échéancier fournisseurs | Fournisseurs › Paiements | 🎙 4:16 |
-| CPT-16 | Notes de frais des employés | de la dépense à son remboursement et à l'écriture | Dépenses de l'employé | 🎙 3:28 |
+| CPT-14 | Saisir une facture fournisseur | saisie manuelle, numérisation d'une facture PDF, contrôle des taxes | Fournisseurs › Factures fournisseurs | ✅ 4:36 |
+| CPT-15 | Notes de crédit et payer les fournisseurs | avoir fournisseur, paiement unique et groupé, échéancier fournisseurs | Fournisseurs › Paiements | ✅ 4:16 |
+| CPT-16 | Notes de frais des employés | de la dépense à son remboursement et à l'écriture | Dépenses de l'employé | ✅ 3:28 |
 
 ## Parcours 4 — Trésorerie
 
 | Code | Capsule | Ce qu'on apprend | Écrans | État |
 |---|---|---|---|---|
-| CPT-17 | Importer un relevé bancaire | import CSV / OFX / CAMT, saisie manuelle d'une ligne | Tableau de bord › Banque | 🎙 3:14 |
-| CPT-18 | Le rapprochement bancaire **[E]** | relier chaque ligne du relevé à une facture ou un paiement | Rapprochement | 🎙 3:09 |
-| CPT-19 | Modèles de rapprochement **[E]** | automatiser les frais bancaires, agios, commissions | Modèles de rapprochement | 🎙 2:46 |
-| CPT-20 | La caisse | encaissements et décaissements en espèces, contrôle de caisse | Journal de caisse | 🎙 3:39 |
-| CPT-21 | Les emprunts **[E]** | créer un emprunt, échéancier, écritures automatiques | Actif & passif › Emprunts | 🎙 3:08 |
+| CPT-17 | Importer un relevé bancaire | import CSV / OFX / CAMT, saisie manuelle d'une ligne | Tableau de bord › Banque | ✅ 3:14 |
+| CPT-18 | Le rapprochement bancaire **[E]** | relier chaque ligne du relevé à une facture ou un paiement | Rapprochement | ✅ 3:09 |
+| CPT-19 | Modèles de rapprochement **[E]** | automatiser les frais bancaires, agios, commissions | Modèles de rapprochement | ✅ 2:46 |
+| CPT-20 | La caisse | encaissements et décaissements en espèces, contrôle de caisse | Journal de caisse | ✅ 3:39 |
+| CPT-21 | Les emprunts **[E]** | créer un emprunt, échéancier, écritures automatiques | Actif & passif › Emprunts | ✅ 3:08 |
 
 ## Parcours 5 — Opérations comptables
 
 | Code | Capsule | Ce qu'on apprend | Écrans | État |
 |---|---|---|---|---|
-| CPT-22 | Écritures d'opérations diverses | saisir une OD, extourner, dupliquer | Pièces comptables | 🎙 3:21 |
-| CPT-23 | Le lettrage | relier factures et paiements, lettrage manuel, comptes non lettrés | Clôture › Lettrer | 🎙 3:04 |
-| CPT-24 | Immobilisations et amortissements **[E]** | modèles d'immobilisations, créer une immobilisation, tableau d'amortissement, cession | Immobilisations, Modèles d'immobilisations | 🎙 3:28 |
-| CPT-25 | Charges et produits constatés d'avance **[E]** | étaler une charge ou un produit sur plusieurs mois | Écritures de régularisation | 🎙 3:24 |
-| CPT-26 | Factures à recevoir et à émettre **[E]** | régularisations de fin de période liées aux achats et ventes | Révision › Achats / Ventes | 🎙 3:25 |
-| CPT-27 | Comptabilité analytique | dimensions, comptes analytiques, modèles de répartition | Comptabilité analytique | 🎙 4:14 |
-| CPT-28 | Les budgets **[E]** | créer un budget, suivre le réalisé, rapport de budget | Budget analytique, Rapport de budget | 🎙 3:01 |
+| CPT-22 | Écritures d'opérations diverses | saisir une OD, extourner, dupliquer | Pièces comptables | ✅ 3:21 |
+| CPT-23 | Le lettrage | relier factures et paiements, lettrage manuel, comptes non lettrés | Clôture › Lettrer | ✅ 3:04 |
+| CPT-24 | Immobilisations et amortissements **[E]** | modèles d'immobilisations, créer une immobilisation, tableau d'amortissement, cession | Immobilisations, Modèles d'immobilisations | ✅ 3:28 |
+| CPT-25 | Charges et produits constatés d'avance **[E]** | étaler une charge ou un produit sur plusieurs mois | Écritures de régularisation | ✅ 3:24 |
+| CPT-26 | Factures à recevoir et à émettre **[E]** | régularisations de fin de période liées aux achats et ventes | Révision › Achats / Ventes | ✅ 3:25 |
+| CPT-27 | Comptabilité analytique | dimensions, comptes analytiques, modèles de répartition | Comptabilité analytique | ✅ 4:14 |
+| CPT-28 | Les budgets **[E]** | créer un budget, suivre le réalisé, rapport de budget | Budget analytique, Rapport de budget | ✅ 3:01 |
 
 ## Parcours 6 — Fiscalité, clôture et rapports
 
 | Code | Capsule | Ce qu'on apprend | Écrans | État |
 |---|---|---|---|---|
-| CPT-29 | La déclaration de TVA **[E]** | rapport de taxes, clôture de la période de TVA, écriture de TVA à payer | Déclarations fiscales | 🎙 3:17 |
-| CPT-30 | Balance et grands livres **[E]** | lire la balance, le grand livre général et partenaires, filtrer, exporter | Grands livres | 🎙 2:47 |
-| CPT-31 | Les états financiers SYSCOHADA **[E]** | bilan, compte de résultat, flux de trésorerie, rapport Syscohada | Analyse › Syscohada, Comptes annuels | 🎙 3:20 |
-| CPT-32 | Contrôles et révision **[E]** | audit du journal, contrôles, dossiers de travail, piste d'audit | Révision | 🎙 3:03 |
-| CPT-33 | Clôturer l'exercice | dates de verrouillage, sécuriser les écritures, report à nouveau | Clôture | 🎙 3:23 |
+| CPT-29 | La déclaration de TVA **[E]** | rapport de taxes, clôture de la période de TVA, écriture de TVA à payer | Déclarations fiscales | ✅ 3:17 |
+| CPT-30 | Balance et grands livres **[E]** | lire la balance, le grand livre général et partenaires, filtrer, exporter | Grands livres | ✅ 2:47 |
+| CPT-31 | Les états financiers SYSCOHADA **[E]** | bilan, compte de résultat, flux de trésorerie, rapport Syscohada | Analyse › Syscohada, Comptes annuels | ✅ 3:20 |
+| CPT-32 | Contrôles et révision **[E]** | audit du journal, contrôles, dossiers de travail, piste d'audit | Révision | ✅ 3:03 |
+| CPT-33 | Clôturer l'exercice | dates de verrouillage, sécuriser les écritures, report à nouveau | Clôture | ✅ 3:23 |
 
 **33 capsules ≈ 5 h 30 de formation.**
 
@@ -204,3 +204,4 @@ Avancement : ☐ à écrire · ✎ brouillon OK · 🎙 voix OK · ✅ publiée
 - **CPT-32 et CPT-33** (28 novembre 2026) : versions finales avec voix (3 min 03 s, 3 min 23 s), −16 LUFS, 3 pistes « euh » régénérées. **Les 33 capsules de la formation sont produites avec voix.** Reste : dépôt Drive et leçons/publication de CPT-23 à 33, lien de la vidéo CPT-18.
 - 28 novembre 2026 : leçons CPT-29 à 33 créées en brouillon (vidéos 2958 à 2962 avec 3 questions chacune, fiches 2963 à 2967). Liens Drive : CPT-23 à 28 posés par Babacar et vérifiés (noms ; tailles identiques pour 27-28) ; CPT-29 à 33 à coller par Babacar (le robot ne peut pas écrire un lien Drive). CPT-18 : lien corrigé par Babacar.
 - 29 novembre 2026 : publiés (sans prévenir les apprenants) la vidéo CPT-18, les vidéos CPT-23 à 28 et les fiches CPT-23 à 33. Restent en brouillon : vidéos CPT-29 à 33 (2958 à 2962), en attente des liens Drive (à coller par Babacar ; fichiers 1kR4-…, 1FE_1…, 1MBBw…, 1FRdY…, 1A-W4…).
+- **29 novembre 2026 : formation complète en ligne.** Vidéos CPT-29 à 33 publiées (liens collés par Babacar, vérifiés). Les 33 capsules (vidéo + quiz + fiche) sont publiées sur taagg-school.com, cours 238, sans annonce aux apprenants.
