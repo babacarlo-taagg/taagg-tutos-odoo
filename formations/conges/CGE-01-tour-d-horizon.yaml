@@ -77,7 +77,7 @@ etapes:
       - attendre: 2
       - cliquer: '.o_searchview_facet:has-text("Mon équipe") .o_facet_remove'
       - attendre: 1
-      - cliquer: '.o_control_panel button:has(.fa-arrow-right), .o_gantt_button_next'
+      - cliquer: 'button:has(.oi-arrow-right) >> nth=0'
       - attendre: 2
       - surligner: '.o_content'
         duree: 4
