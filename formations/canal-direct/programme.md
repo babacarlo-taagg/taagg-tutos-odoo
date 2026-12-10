@@ -65,6 +65,20 @@ Placées après la fiche en ligne 1894 (numéro d'ordre 10). La fiche 3.1 renvoi
 | 3.4 | Du visiteur au client : formulaire, chat et CRM | 3000 | — (nouvelle) |
 | 3.5 | Un site léger pour les téléphones | 3001 | — (nouvelle) |
 
+## Section 4 — brouillons dans le cours 236
+
+Nouveau titre de section 3002, placé pour l'instant **après** la Synthèse (numéro d'ordre 13), hors ligne.
+Attention : à numéro d'ordre égal, Odoo met le titre de section avant les fiches. Un titre au même numéro que des fiches en ligne les « avale ».
+
+| Code | Titre | Id | Remplace |
+|---|---|---|---|
+| — | 4. Le canal direct vu par le consultant (titre de section) | 3002 | — (nouveau) |
+| 4.1 | Un seul catalogue pour la caisse, la boutique et le site | 3003 | — (nouvelle) |
+| 4.2 | Ce qu'Odoo fait seul, et ce qui demande un module en plus | 3004 | — (nouvelle) |
+| 4.3 | Les vérifications avant l'ouverture | 3005 | — (nouvelle) |
+
+À la publication : remettre la section 4 avant la Synthèse, et renommer 2891 « 4. Synthèse » en « 5. Synthèse » (changement visible : accord de Babacar d'abord).
+
 À archiver plus tard (après « publie ») : 1886, 1887, 1888, 1889, 2887, 2888, 2889, 2890, 1891, 1892, 1894, 2892, 2893.
 
 ## Journal
@@ -72,3 +86,4 @@ Placées après la fiche en ligne 1894 (numéro d'ordre 10). La fiche 3.1 renvoi
 - 2026-12-10 : section 1 créée en brouillon (11 fiches, 33 questions). Rien de publié, rien d'annoncé.
 - 2026-12-10 : section 2 créée en brouillon (7 fiches, 21 questions). Rien de publié, rien d'annoncé.
 - 2026-12-10 : section 3 créée en brouillon (5 fiches, 15 questions). Rien de publié, rien d'annoncé.
+- 2026-12-10 : section 4 créée en brouillon (titre 3002 + 3 fiches, 9 questions). Le titre 3002 s'était mis en ligne tout seul et avait pris sous lui la fiche en ligne 1894 pendant quelques minutes. Corrigé aussitôt : 3002 retiré du site, section 4 déplacée après la Synthèse. Rien d'annoncé.
