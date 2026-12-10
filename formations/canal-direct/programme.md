@@ -1,0 +1,43 @@
+# Bloc 7 — Canal direct : POS, E-commerce & Site Web (cours 236)
+
+Parcours « Consultant fonctionnel Odoo » (programme 2), aussi présent dans le programme 9.
+Refonte du cours **en ligne** : les nouvelles fiches sont créées en brouillon à côté des anciennes.
+Au mot « publie » de Babacar : on publie les nouvelles fiches (sans prévenir les apprenants),
+on archive celles qu'elles remplacent, et on remet de l'ordre dans les numéros. Chaque changement visible est d'abord montré à Babacar.
+
+- Fil rouge : Les Délices de Maïmouna (base de démonstration, Odoo 19).
+- Une fiche = un article : explication, exemple, exercice, « À retenir », 3 questions.
+- Les réponses des quiz ne sont **pas** dans ce dépôt public.
+- Générer le HTML : `python3 outils/generer.py s1_point_de_vente <dossier>`.
+
+## Plan (26 leçons, environ 4 h 20)
+
+| Section | Fiches | État |
+|---|---|---|
+| 1. Point de Vente | 1.1 à 1.11 | brouillons créés |
+| 2. E-commerce | 2.1 à 2.7 | à écrire |
+| 3. Site Web | 3.1 à 3.5 | à écrire |
+| 4. Le canal direct vu par le consultant (nouvelle) | 4.1 à 4.3 | à écrire |
+| 5. Synthèse | atelier, travail à rendre /20, quiz 20 questions | à écrire |
+
+## Section 1 — brouillons dans le cours 236
+
+| Code | Titre | Id | Remplace |
+|---|---|---|---|
+| 1.1 | Découvrir le Point de Vente d'Odoo | 2979 | 1886 |
+| 1.2 | Créer et régler une caisse | 2980 | 1887 |
+| 1.3 | Le mode restaurant | 2981 | 1888 |
+| 1.4 | Le matériel de caisse | 2982 | 1889 |
+| 1.5 | Ouvrir et fermer une session de caisse | 2983 | 2887 |
+| 1.6 | Encaisser : paiements, remises et retours | 2984 | 2888 |
+| 1.7 | Les rapports de caisse et le contrôle des écarts | 2985 | 2889 |
+| 1.8 | Wave et Orange Money à la caisse | 2986 | 2890 |
+| 1.9 | Clients, fidélité et promotions en caisse | 2987 | — (nouvelle) |
+| 1.10 | Ce que la caisse fait dans le stock et la comptabilité | 2988 | — (nouvelle) |
+| 1.11 | Rencontrer un commerçant : les bonnes questions | 2989 | — (nouvelle) |
+
+À archiver plus tard (après « publie ») : 1886, 1887, 1888, 1889, 2887, 2888, 2889, 2890, 1891, 1892, 1894, 2892, 2893.
+
+## Journal
+
+- 2026-12-10 : section 1 créée en brouillon (11 fiches, 33 questions). Rien de publié, rien d'annoncé.
