@@ -8,14 +8,14 @@ on archive celles qu'elles remplacent, et on remet de l'ordre dans les numéros.
 - Fil rouge : Les Délices de Maïmouna (base de démonstration, Odoo 19).
 - Une fiche = un article : explication, exemple, exercice, « À retenir », 3 questions.
 - Les réponses des quiz ne sont **pas** dans ce dépôt public.
-- Générer le HTML : `python3 outils/generer.py s1_point_de_vente <dossier>`.
+- Générer le HTML : `python3 outils/generer.py s1_point_de_vente <dossier>` (ou `s2_ecommerce`…).
 
 ## Plan (26 leçons, environ 4 h 20)
 
 | Section | Fiches | État |
 |---|---|---|
 | 1. Point de Vente | 1.1 à 1.11 | brouillons créés |
-| 2. E-commerce | 2.1 à 2.7 | à écrire |
+| 2. E-commerce | 2.1 à 2.7 | brouillons créés |
 | 3. Site Web | 3.1 à 3.5 | à écrire |
 | 4. Le canal direct vu par le consultant (nouvelle) | 4.1 à 4.3 | à écrire |
 | 5. Synthèse | atelier, travail à rendre /20, quiz 20 questions | à écrire |
@@ -36,8 +36,26 @@ on archive celles qu'elles remplacent, et on remet de l'ordre dans les numéros.
 | 1.10 | Ce que la caisse fait dans le stock et la comptabilité | 2988 | — (nouvelle) |
 | 1.11 | Rencontrer un commerçant : les bonnes questions | 2989 | — (nouvelle) |
 
+## Section 2 — brouillons dans le cours 236
+
+Placées après les vidéos EB (numéro d'ordre 8). Chaque fiche liée à une vidéo EB prévient que ces capsules
+viennent de la formation E-Business. Paiement en ligne : journal « Wave Boutique » (un journal par compte marchand).
+
+| Code | Titre | Id | Remplace |
+|---|---|---|---|
+| 2.1 | Lancer une boutique en ligne avec Odoo | 2990 | 1891 |
+| 2.2 | Les réglages de la boutique | 2991 | 1892 |
+| 2.3 | Le catalogue en ligne et les étapes de l'achat | 2992 | — (nouvelle) |
+| 2.4 | Le paiement en ligne en Afrique de l'Ouest | 2993 | — (nouvelle) |
+| 2.5 | La livraison : zones, retrait et paiement à la livraison | 2994 | — (nouvelle) |
+| 2.6 | De la commande à la facture | 2995 | — (nouvelle) |
+| 2.7 | Les chiffres de la boutique en ligne | 2996 | — (nouvelle) |
+
+À vérifier sur une base Odoo 19 avant publication : nom exact du réglage « paiement à la livraison » (fiche 2.5).
+
 À archiver plus tard (après « publie ») : 1886, 1887, 1888, 1889, 2887, 2888, 2889, 2890, 1891, 1892, 1894, 2892, 2893.
 
 ## Journal
 
 - 2026-12-10 : section 1 créée en brouillon (11 fiches, 33 questions). Rien de publié, rien d'annoncé.
+- 2026-12-10 : section 2 créée en brouillon (7 fiches, 21 questions). Rien de publié, rien d'annoncé.
