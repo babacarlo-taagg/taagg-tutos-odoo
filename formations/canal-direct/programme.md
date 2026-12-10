@@ -16,7 +16,7 @@ on archive celles qu'elles remplacent, et on remet de l'ordre dans les numéros.
 |---|---|---|
 | 1. Point de Vente | 1.1 à 1.11 | brouillons créés |
 | 2. E-commerce | 2.1 à 2.7 | brouillons créés |
-| 3. Site Web | 3.1 à 3.5 | à écrire |
+| 3. Site Web | 3.1 à 3.5 | brouillons créés |
 | 4. Le canal direct vu par le consultant (nouvelle) | 4.1 à 4.3 | à écrire |
 | 5. Synthèse | atelier, travail à rendre /20, quiz 20 questions | à écrire |
 
@@ -53,9 +53,22 @@ viennent de la formation E-Business. Paiement en ligne : journal « Wave Boutiqu
 
 À vérifier sur une base Odoo 19 avant publication : nom exact du réglage « paiement à la livraison » (fiche 2.5).
 
+## Section 3 — brouillons dans le cours 236
+
+Placées après la fiche en ligne 1894 (numéro d'ordre 10). La fiche 3.1 renvoie à la vidéo EB-02, avec la même mise en garde.
+
+| Code | Titre | Id | Remplace |
+|---|---|---|---|
+| 3.1 | Construire un site vitrine avec Odoo | 2997 | 1894 |
+| 3.2 | Les pages qui donnent confiance | 2998 | — (nouvelle) |
+| 3.3 | Être trouvé sur Google et avoir son nom de domaine | 2999 | — (nouvelle) |
+| 3.4 | Du visiteur au client : formulaire, chat et CRM | 3000 | — (nouvelle) |
+| 3.5 | Un site léger pour les téléphones | 3001 | — (nouvelle) |
+
 À archiver plus tard (après « publie ») : 1886, 1887, 1888, 1889, 2887, 2888, 2889, 2890, 1891, 1892, 1894, 2892, 2893.
 
 ## Journal
 
 - 2026-12-10 : section 1 créée en brouillon (11 fiches, 33 questions). Rien de publié, rien d'annoncé.
 - 2026-12-10 : section 2 créée en brouillon (7 fiches, 21 questions). Rien de publié, rien d'annoncé.
+- 2026-12-10 : section 3 créée en brouillon (5 fiches, 15 questions). Rien de publié, rien d'annoncé.
