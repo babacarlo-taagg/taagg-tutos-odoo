@@ -17,8 +17,8 @@ on archive celles qu'elles remplacent, et on remet de l'ordre dans les numéros.
 | 1. Point de Vente | 1.1 à 1.11 | brouillons créés |
 | 2. E-commerce | 2.1 à 2.7 | brouillons créés |
 | 3. Site Web | 3.1 à 3.5 | brouillons créés |
-| 4. Le canal direct vu par le consultant (nouvelle) | 4.1 à 4.3 | à écrire |
-| 5. Synthèse | atelier, travail à rendre /20, quiz 20 questions | à écrire |
+| 4. Le canal direct vu par le consultant (nouvelle) | 4.1 à 4.3 | brouillons créés |
+| 5. Synthèse | atelier, travail à rendre /20, quiz 20 questions | brouillons créés |
 
 ## Section 1 — brouillons dans le cours 236
 
@@ -79,6 +79,16 @@ Attention : à numéro d'ordre égal, Odoo met le titre de section avant les fic
 
 À la publication : remettre la section 4 avant la Synthèse, et renommer 2891 « 4. Synthèse » en « 5. Synthèse » (changement visible : accord de Babacar d'abord).
 
+## Synthèse — brouillons dans le cours 236
+
+Placés sous le titre en ligne 2891 (numéro d'ordre 12), après l'atelier et le quiz actuels. Textes : `fiches/s5_synthese.py` (`python3 fiches/s5_synthese.py <dossier>`). Le quiz final n'est pas dans le dépôt (il contient les réponses).
+
+| Fiche | Id | Remplace |
+|---|---|---|
+| Atelier — Ouvrir la caisse et la boutique des Délices de Maïmouna (environ 1 journée) | 3006 | 2892 |
+| Travail à rendre : le dossier de démarrage des Délices de Maïmouna (noté sur 20) | 3007 | — (nouveau) |
+| Quiz final — Canal direct : caisse, boutique en ligne et site (20 questions) | 3008 | 2893 |
+
 À archiver plus tard (après « publie ») : 1886, 1887, 1888, 1889, 2887, 2888, 2889, 2890, 1891, 1892, 1894, 2892, 2893.
 
 ## Journal
@@ -87,3 +97,4 @@ Attention : à numéro d'ordre égal, Odoo met le titre de section avant les fic
 - 2026-12-10 : section 2 créée en brouillon (7 fiches, 21 questions). Rien de publié, rien d'annoncé.
 - 2026-12-10 : section 3 créée en brouillon (5 fiches, 15 questions). Rien de publié, rien d'annoncé.
 - 2026-12-10 : section 4 créée en brouillon (titre 3002 + 3 fiches, 9 questions). Le titre 3002 s'était mis en ligne tout seul et avait pris sous lui la fiche en ligne 1894 pendant quelques minutes. Corrigé aussitôt : 3002 retiré du site, section 4 déplacée après la Synthèse. Rien d'annoncé.
+- 2026-12-10 : Synthèse créée en brouillon (atelier 3006, travail à rendre 3007, quiz final 3008 de 20 questions). Rien de publié, rien d'annoncé.

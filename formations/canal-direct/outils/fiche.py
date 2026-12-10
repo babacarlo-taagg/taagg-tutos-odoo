@@ -68,3 +68,21 @@ def fiche(objectif, intro, corps, exercice, retenir, duree="10 min",
                  f'<a href="{doc}" target="_blank" style="color:{BLEU}">{doc.split("//")[1]}</a></p>')
     m.append("</div>")
     return "".join(m)
+
+
+def page(objectif, intro, corps, retenir, duree, fil_rouge="Les Délices de Maïmouna"):
+    """Page sans quiz ni « Exercice » (atelier, travail à rendre) : objectif, introduction, corps, « À retenir »."""
+    m = [
+        f'<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:{TEXTE};line-height:1.6;font-size:15.5px;max-width:860px">',
+        f'<div style="border:1px solid #DDE2E5;border-top:4px solid {VERT};border-radius:6px;padding:10px 14px;margin:0 0 18px;font-size:14.5px">'
+        f'<b style="color:{BLEU}">Objectif :</b> {objectif}<br><b style="color:{BLEU}">Durée :</b> {duree} · '
+        f'<b style="color:{BLEU}">Fil rouge :</b> {fil_rouge}</div>',
+        f'<p style="font-size:16.5px;color:{GRIS};margin:0 0 18px">{intro}</p>',
+    ]
+    m += [bloc(e) for e in corps]
+    items = "".join(f'<li style="margin-bottom:6px">{r}</li>' for r in retenir)
+    m.append(f'<div style="background:{BLEU};color:#FFFFFF;border-radius:6px;padding:14px 18px;margin:24px 0 8px">'
+             f'<div style="font-weight:700;font-size:15px;margin-bottom:8px">À retenir</div>'
+             f'<ul style="margin:0;padding-left:20px;font-size:15px">{items}</ul></div>')
+    m.append("</div>")
+    return "".join(m)
