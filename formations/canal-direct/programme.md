@@ -98,3 +98,4 @@ Placés sous le titre en ligne 2891 (numéro d'ordre 12), après l'atelier et le
 - 2026-12-10 : section 3 créée en brouillon (5 fiches, 15 questions). Rien de publié, rien d'annoncé.
 - 2026-12-10 : section 4 créée en brouillon (titre 3002 + 3 fiches, 9 questions). Le titre 3002 s'était mis en ligne tout seul et avait pris sous lui la fiche en ligne 1894 pendant quelques minutes. Corrigé aussitôt : 3002 retiré du site, section 4 déplacée après la Synthèse. Rien d'annoncé.
 - 2026-12-10 : Synthèse créée en brouillon (atelier 3006, travail à rendre 3007, quiz final 3008 de 20 questions). Rien de publié, rien d'annoncé.
+- 2026-12-10 : section 2, ordre des réponses des 21 questions mélangé (accord de Babacar). La bonne réponse tombe 7 fois en 1re, 2e et 3e place. Fiches toujours en brouillon.
