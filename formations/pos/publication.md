@@ -38,4 +38,4 @@ Formation Point de Vente Odoo — TAAGG School : https://www.taagg-school.com
 2:14 Les pièges à éviter
 2:40 Récapitulatif
 
-**Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon vidéo en brouillon, lien Drive à coller.
+**Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 2942, publiée le 19/12 (3 questions de quiz).
