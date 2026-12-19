@@ -119,4 +119,4 @@ Formation Point de Vente Odoo — TAAGG School : https://www.taagg-school.com
 1:09 3. Rapprocher les paiements
 1:42 4. Les frais de l'opérateur
 
-**Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 3049, en brouillon (lien Drive collé le 19/12).
+**Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 3049, publiée le 19/12 (3 questions de quiz).
