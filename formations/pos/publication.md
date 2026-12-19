@@ -100,4 +100,4 @@ Formation Point de Vente Odoo — TAAGG School : https://www.taagg-school.com
 1:32 3. Ce qui se vend, et comment on paie
 2:15 4. Retrouver ses favoris
 
-**Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 3048, en brouillon (lien Drive collé le 19/12).
+**Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 3048, publiée le 19/12 (3 questions de quiz).
