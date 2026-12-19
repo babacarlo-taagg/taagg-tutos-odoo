@@ -138,14 +138,58 @@ def preparer_pos02():
     return f'{faits} produits créés, catégories Pâtisseries et Snacks prêtes'
 
 
-CAPSULES = {'POS-01': pos_01, 'POS-02': pos_02}
+FOND_DE_CAISSE = 25000  # le fond laissé chaque soir dans le tiroir
+VENDEUSE = 'Khady FAYE'  # vendeuse de démonstration créée pour la caisse, sans code (aucun code montré à l'écran)
+
+
+def pos_03():
+    # POS-03 ouvre à l'écran la session du jour (fond de 25 000 F), encaisse 3 ventes et sort 2 000 F d'espèces.
+    # État de départ : aucune session ouverte, la dernière fermée avec 25 000 F dans le tiroir (Odoo le propose
+    # à l'ouverture), Khady FAYE seule vendeuse de base. Une session déjà encaissée ne s'efface pas : elle est
+    # clôturée normalement (ses écritures restent, choix de Babacar du 28/11), après une sortie « Dépôt en banque »
+    # de ce qui dépasse le fond, pour que le tiroir reparte à 25 000 F.
+    faits = []
+    for s in odoo('pos.session', 'search_read', [['config_id.name', '=', CAISSE], ['state', '!=', 'closed']],
+                  fields=['name', 'state', 'order_ids', 'cash_register_balance_end']):
+        if s['state'] == 'opening_control' and not s['order_ids']:
+            # créée par une visite de la caisse mais jamais ouverte : on la garde, l'ouverture filmée la reprend
+            # (Odoo ne permet pas de supprimer une session)
+            faits.append('session en attente d\'ouverture gardée')
+            continue
+        excedent = s['cash_register_balance_end'] - FOND_DE_CAISSE
+        print(('  CLÔTURÉE  ' if OUI else '  à clôturer  ') + f"session {s['name']} ({len(s['order_ids'])} ventes ; "
+              f"{excedent:+.0f} F déposés en banque pour laisser le fond)")
+        if OUI:
+            if excedent > 0:
+                odoo('pos.session', 'try_cash_in_out', [s['id']], 'out', excedent, 'Dépôt en banque', False,
+                     {'translatedType': 'sortie', 'formattedAmount': f'{excedent:.0f} F'})
+            odoo('pos.session', 'post_closing_cash_details', [s['id']], FOND_DE_CAISSE)
+            odoo('pos.session', 'close_session_from_ui', [s['id']])
+        faits.append(s['name'] + ' clôturée')
+    return ', '.join(faits + [preparer_pos03()])
+
+
+def preparer_pos03():
+    if not (OUI or PREPARER):
+        return 'vendeuse à vérifier'
+    ids = odoo('hr.employee', 'search', [['name', '=', VENDEUSE]], context={'active_test': False})
+    eid = ids[0] if ids else odoo('hr.employee', 'create', {'name': VENDEUSE, 'job_title': 'Vendeuse au comptoir'})
+    caisse = chercher('pos.config', [['name', '=', CAISSE]])
+    if not caisse:
+        return 'ATTENTION : la caisse « Comptoir Médina » manque (tourner POS-01 d\'abord)'
+    odoo('pos.config', 'write', caisse, {'basic_employee_ids': [[6, 0, [eid]]]})
+    return f'{VENDEUSE} vendeuse de la caisse'
+
+
+CAPSULES = {'POS-01': pos_01, 'POS-02': pos_02, 'POS-03': pos_03}
+PREPARATIONS = {'POS-01': preparer_pos01, 'POS-02': preparer_pos02, 'POS-03': preparer_pos03}
 
 if __name__ == '__main__':
     code = next((a for a in sys.argv[1:] if not a.startswith('--')), '')
     if code not in CAPSULES:
         sys.exit(f"Capsule inconnue : {code} (connues : {', '.join(CAPSULES)})")
     if PREPARER:
-        print(code, '— préparation (création seulement) :', {'POS-01': preparer_pos01, 'POS-02': preparer_pos02}[code]())
+        print(code, '— préparation (création seulement) :', PREPARATIONS[code]())
         sys.exit(0)
     print(code, '— ' + ('remise à zéro' if OUI else "aperçu (rien n'est modifié ; ajouter --oui pour défaire)"))
     print(code, 'prête :', CAPSULES[code]())

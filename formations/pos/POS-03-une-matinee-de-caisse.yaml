@@ -1,0 +1,225 @@
+# POS-03 · Une matinée de caisse : ouvrir et encaisser
+# État de départ (`python3 formations/pos/etat-depart.py POS-03 --oui`) : la caisse « Comptoir Médina » (POS-01) et
+#   ses produits (POS-02) ; aucune session ouverte, la dernière clôturée avec 25 000 F dans le tiroir (Odoo les
+#   propose à l'ouverture) ; « Khady FAYE », vendeuse de démonstration sans code, seule vendeuse de base de la caisse.
+# Ce que la capsule crée : la session du jour (laissée OUVERTE pour POS-04), 3 ventes (espèces, espèces + Wave,
+#   Orange Money avec remise) et une sortie d'espèces de 2 000 F. Rien n'est imprimé ni envoyé.
+titre: "Une matinée de caisse"
+sous_titre: Formation Point de Vente Odoo · POS-03
+depart: /odoo/point-of-sale
+voix:
+  moteur: elevenlabs
+  vitesse: 1.0
+prononciation:
+  TAAGG: Tag
+  Thiakry: tiakri
+  Khady: Kadi
+fin:
+  message: "Prochaine capsule : retour, facture et fermeture de la caisse"
+  lien: taagg-gui.com
+
+etapes:
+  # ------------------------------------------------------------------ introduction
+  - chapitre: Introduction
+    texte: >
+      Bonjour. Sept heures et demie au comptoir Médina : Khady ouvre la caisse. Les produits sont prêts, les modes
+      de paiement aussi.
+    actions:
+      - attendre: 1
+  - texte: >
+      Aujourd'hui, une vraie matinée : ouvrir la caisse, encaisser en espèces, partager un paiement avec Wave,
+      faire une remise, et sortir un peu d'argent du tiroir.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 1 : ouvrir
+  - partie: "1. Ouvrir la caisse"
+    texte: "Sur la carte du comptoir Médina, cliquez sur Ouvrir la caisse."
+    actions:
+      - surligner: '.o_kanban_record:has-text("Comptoir Médina")'
+        duree: 1.5
+      - cliquer: '.o_kanban_record button:has-text("Ouvrir la caisse")'
+      - attendre: 4
+  - texte: >
+      Chaque vendeuse se connecte avec son nom. Khady choisit le sien. Dans une vraie boutique, chacune a aussi un
+      petit code secret.
+    actions:
+      - cliquer: 'text=Ouvrir la caisse'
+      - attendre: 1.5
+      - cliquer: 'button:has(.fa-users)'
+      - attendre: 1.2
+      - cliquer: '.modal :text-is("Khady FAYE")'
+      - attendre: 3
+  - texte: >
+      Odoo demande l'argent présent dans le tiroir. Il propose vingt-cinq mille francs : le fond laissé hier soir.
+      Khady compte les billets et les pièces. C'est juste : elle ouvre la caisse.
+    actions:
+      - surligner: '.modal .input-amount, .modal .input-group:has(input)'
+        duree: 3
+      - attendre: 8
+      - cliquer: '.modal button:has-text("Ouvrir la caisse")'
+      - attendre: 1.5
+  - texte: >
+      Voici l'écran de vente : les catégories en haut, les produits en dessous, et à gauche, le ticket en cours.
+    actions:
+      - surligner: '.category-button:has-text("Boissons")'
+        duree: 1.2
+      - surligner: '.product:has-text("Part de fraisier")'
+        duree: 1.2
+
+  # ------------------------------------------------------------------ partie 2 : espèces
+  - partie: "2. Une vente en espèces"
+    texte: "Premier client : deux croissants et un jus de bissap. Un clic par article."
+    actions:
+      - cliquer: '.category-button:has-text("Pâtisseries")'
+      - attendre: 0.6
+      - cliquer: '.product:has-text("Croissant du comptoir")'
+      - attendre: 0.5
+      - cliquer: '.product:has-text("Croissant du comptoir")'
+      - attendre: 0.5
+      - cliquer: '.category-button:has-text("Boissons")'
+      - attendre: 0.6
+      - cliquer: '.product:has-text("Jus de bissap")'
+      - attendre: 0.8
+  - texte: "Total : mille deux cents francs. Il tend un billet de deux mille. Paiement, puis Espèces."
+    actions:
+      - cliquer: 'button.pay'
+      - attendre: 1.5
+      - cliquer: '.paymentmethod:has-text("Espèces")'
+      - attendre: 0.8
+  - texte: "Tapez deux mille. Odoo calcule la monnaie à rendre : huit cents francs."
+    actions:
+      - cliquer: '.numpad-button:visible:text-is("2")'
+      - cliquer: '.numpad-button:visible:text-is("0")'
+      - cliquer: '.numpad-button:visible:text-is("0")'
+      - cliquer: '.numpad-button:visible:text-is("0")'
+      - attendre: 0.6
+      - surligner_texte: Monnaie
+        duree: 2
+  - texte: >
+      Validez. Le ticket s'affiche : on peut l'imprimer, ou l'envoyer au client. Puis Nouvelle commande.
+    actions:
+      - cliquer: '.validation-button'
+      - attendre: 2.5
+      - surligner: '.pos-receipt, .receipt-screen .pos-receipt-container, .pos-receipt-container'
+        duree: 2
+      - cliquer: 'button.next:has-text("Nouvelle commande")'
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 3 : paiement partagé
+  - partie: "3. Un paiement partagé : espèces et Wave"
+    texte: >
+      Une cliente prend une part de fraisier et un thiakry : deux mille deux cent cinquante francs. Elle n'a que
+      mille francs en espèces, et paie le reste par Wave.
+    actions:
+      - cliquer: '.category-button:has-text("Pâtisseries")'
+      - attendre: 0.6
+      - cliquer: '.product:has-text("Part de fraisier")'
+      - attendre: 0.5
+      - cliquer: '.category-button:has-text("Snacks")'
+      - attendre: 0.6
+      - cliquer: '.product:has-text("Thiakry")'
+      - attendre: 0.6
+      - cliquer: 'button.pay'
+      - attendre: 1.5
+  - texte: "Espèces : mille. Puis Wave : Odoo y met tout seul le reste, mille deux cent cinquante francs."
+    actions:
+      - cliquer: '.paymentmethod:has-text("Espèces")'
+      - attendre: 0.6
+      - cliquer: '.numpad-button:visible:text-is("1")'
+      - cliquer: '.numpad-button:visible:text-is("0")'
+      - cliquer: '.numpad-button:visible:text-is("0")'
+      - cliquer: '.numpad-button:visible:text-is("0")'
+      - attendre: 0.5
+      - cliquer: '.paymentmethod:has-text("Wave")'
+      - attendre: 1
+  - texte: >
+      Avant de valider, Khady regarde le téléphone de la boutique : le paiement Wave est bien arrivé. Odoo ne le
+      voit pas tout seul. Validez, puis Nouvelle commande.
+    actions:
+      - surligner: '.paymentlines, .payment-summary, .paymentlines-container'
+        duree: 3
+      - cliquer: '.validation-button'
+      - attendre: 2
+      - cliquer: 'button.next:has-text("Nouvelle commande")'
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 4 : remise
+  - partie: "4. Une remise sur une ligne"
+    texte: >
+      Une habituée commande quatre parts d'opéra pour son bureau. Un clic sur le produit, puis tapez quatre :
+      le pavé est réglé sur la quantité.
+    actions:
+      - cliquer: '.category-button:has-text("Pâtisseries")'
+      - attendre: 0.6
+      - cliquer: '.product:has-text("Part d''opéra")'
+      - attendre: 0.6
+      - cliquer: '.numpad-button:visible:text-is("4")'
+      - attendre: 0.8
+  - texte: >
+      Maïmouna lui accorde dix pour cent. Touche pourcentage, puis un, zéro. La remise s'inscrit sous la ligne :
+      cinq mille quatre cents francs au lieu de six mille.
+    actions:
+      - cliquer: '.numpad-button:visible:text-is("%")'
+      - attendre: 0.4
+      - cliquer: '.numpad-button:visible:text-is("1")'
+      - cliquer: '.numpad-button:visible:text-is("0")'
+      - attendre: 0.6
+      - surligner: '.orderline:has-text("opéra")'
+        duree: 2.5
+  - texte: "Elle paie tout par Orange Money. Validez, puis Nouvelle commande."
+    actions:
+      - cliquer: 'button.pay'
+      - attendre: 1.5
+      - cliquer: '.paymentmethod:has-text("Orange Money")'
+      - attendre: 1
+      - cliquer: '.validation-button'
+      - attendre: 2
+      - cliquer: 'button.next:has-text("Nouvelle commande")'
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 5 : sortie d'espèces
+  - partie: "5. Sortir de l'argent du tiroir"
+    texte: >
+      Il manque des sachets. Khady prend deux mille francs dans le tiroir pour en acheter. Ce billet doit être
+      noté, sinon la caisse sera fausse ce soir. Menu, puis Cash entrant sortant.
+    actions:
+      - cliquer: 'button:has(.fa-bars)'
+      - attendre: 0.8
+      - cliquer: 'text=Cash entrant/sortant'
+      - attendre: 1.2
+  - texte: "Choisissez Cash sortant, tapez deux mille, et écrivez le motif : achat de sachets. Confirmez."
+    actions:
+      - cliquer: '.modal button:has-text("Cash sortant")'
+      - attendre: 0.4
+      - ecrire: '.modal .input-amount input'
+        taper: "2000"
+      - ecrire: '.modal textarea.cash-reason'
+        taper: Achat de sachets
+      - attendre: 0.6
+      - cliquer: '.modal button.confirm'
+      - attendre: 1.5
+
+  # ------------------------------------------------------------------ récapitulatif
+  - partie: "6. Le bilan de la matinée"
+    texte: "Dans Commandes, filtre Payé : les ventes encaissées, avec l'heure, la vendeuse et le montant. Celles de ce matin sont en haut."
+    actions:
+      - cliquer: 'button.orders-button'
+      - attendre: 1.5
+      - cliquer: '.ticket-screen .filter'
+      - attendre: 0.6
+      - cliquer: '.dropdown-item:visible:text-is("Payé")'
+      - attendre: 1.5
+      - surligner: '.ticket-screen .orders, .ticket-screen table, .ticket-screen'
+        duree: 3
+  - texte: >
+      Trois règles au comptoir : tout passe par la caisse, même un petit montant. Un paiement Wave ou Orange Money
+      se vérifie sur le téléphone avant de valider. Et chaque billet sorti du tiroir s'écrit, avec son motif.
+    actions:
+      - attendre: 1
+  - texte: >
+      Khady a ouvert la caisse, encaissé en espèces, partagé un paiement, fait une remise et noté une sortie
+      d'espèces. La caisse reste ouverte. Dans la prochaine capsule : un retour, une facture et la fermeture.
+    actions:
+      - cliquer: '.register-label, button:has-text("Caisse")'
+      - attendre: 1.5
