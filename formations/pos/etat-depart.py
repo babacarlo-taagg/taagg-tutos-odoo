@@ -214,9 +214,52 @@ def preparer_pos04():
     return f'{VENDEUSE} peut fermer la caisse, client « {CLIENT_PRO} » prêt'
 
 
-CAPSULES = {'POS-01': pos_01, 'POS-02': pos_02, 'POS-03': pos_03, 'POS-04': pos_04}
+FAVORIS_POS05 = ['Ventes par jour', 'Ventes par produit']  # enregistrés à l'écran par le formateur
+
+
+def pos_05():
+    # POS-05 lit, sans rien encaisser, les sessions fermées du comptoir et l'analyse des ventes, puis enregistre
+    # 2 favoris. État de départ : aucune session ouverte, les sessions fermées étalées sur des jours différents,
+    # les 2 favoris absents.
+    faits = [pos_03()]
+    retirer('ir.filters', chercher('ir.filters', [['name', 'in', FAVORIS_POS05],
+                                                  ['model_id', '=', 'report.pos.order']]), 'favoris de POS-05')
+    return ', '.join(faits + [preparer_pos05()])
+
+
+def preparer_pos05():
+    # Les tournages de POS-01 à POS-04 ont tous eu lieu le même jour : chaque session fermée du comptoir (avec ses
+    # ventes et ses paiements) est datée d'un jour différent, la dernière restant à sa date, pour montrer une « semaine de caisse ».
+    # Seules les dates des sessions, ventes et paiements du comptoir changent ; les écritures comptables gardent la leur.
+    import datetime as dt
+    fmt = '%Y-%m-%d %H:%M:%S'
+    ss = odoo('pos.session', 'search_read', [['config_id.name', '=', CAISSE], ['state', '=', 'closed']],
+              fields=['name', 'start_at', 'stop_at'], order='id')
+    if len({s['start_at'][:10] for s in ss}) == len(ss):
+        return f'{len(ss)} sessions fermées, chacune un jour différent'
+    if not (OUI or PREPARER):
+        return f'{len(ss)} sessions fermées à étaler sur des jours différents'
+    fin = dt.datetime.strptime(ss[-1]['start_at'], fmt).date()
+    for k, s in enumerate(ss):
+        debut = dt.datetime.strptime(s['start_at'], fmt)
+        decalage = debut.date() - (fin - dt.timedelta(days=len(ss) - 1 - k))
+        if not decalage:
+            continue
+        odoo('pos.session', 'write', [s['id']], {
+            'start_at': (debut - decalage).strftime(fmt),
+            'stop_at': (dt.datetime.strptime(s['stop_at'], fmt) - decalage).strftime(fmt)})
+        for o in odoo('pos.order', 'search_read', [['session_id', '=', s['id']]], fields=['date_order']):
+            odoo('pos.order', 'write', [o['id']],
+                 {'date_order': (dt.datetime.strptime(o['date_order'], fmt) - decalage).strftime(fmt)})
+        for p in odoo('pos.payment', 'search_read', [['session_id', '=', s['id']]], fields=['payment_date']):
+            odoo('pos.payment', 'write', [p['id']],
+                 {'payment_date': (dt.datetime.strptime(p['payment_date'], fmt) - decalage).strftime(fmt)})
+    return f'{len(ss)} sessions fermées étalées sur {len(ss)} jours'
+
+
+CAPSULES = {'POS-01': pos_01, 'POS-02': pos_02, 'POS-03': pos_03, 'POS-04': pos_04, 'POS-05': pos_05}
 PREPARATIONS = {'POS-01': preparer_pos01, 'POS-02': preparer_pos02, 'POS-03': preparer_pos03,
-                'POS-04': preparer_pos04}
+                'POS-04': preparer_pos04, 'POS-05': preparer_pos05}
 
 if __name__ == '__main__':
     code = next((a for a in sys.argv[1:] if not a.startswith('--')), '')

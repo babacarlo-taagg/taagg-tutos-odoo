@@ -1,0 +1,172 @@
+# POS-05 · Les chiffres du soir et le contrôle des écarts
+# État de départ (`python3 formations/pos/etat-depart.py POS-05 --oui`) : aucune session ouverte ; les sessions
+#   fermées du comptoir (les tournages de POS-01 à POS-04) étalées sur 9 jours, du 11 au 19/12 (dates des
+#   sessions et des ventes seulement, les écritures comptables gardent la leur) ; les 2 favoris absents.
+# Ce que la capsule crée : 2 favoris privés du formateur dans l'analyse des ventes (« Ventes par jour »,
+#   « Ventes par produit ») ; rien n'est encaissé ni modifié.
+titre: "Les chiffres du soir et le contrôle des écarts"
+sous_titre: Formation Point de Vente Odoo · POS-05
+depart: /odoo/point-of-sale
+voix:
+  moteur: elevenlabs
+  vitesse: 1.0
+prononciation:
+  TAAGG: Tag
+  Khady: Kadi
+fin:
+  message: "Formation Point de Vente : à vous de jouer"
+  lien: taagg-gui.com
+
+etapes:
+  # ------------------------------------------------------------------ introduction
+  - chapitre: Introduction
+    texte: >
+      Bonjour. Le comptoir Médina tourne depuis neuf jours. Ce soir, Maïmouna n'est pas à la caisse : elle veut
+      savoir, depuis son bureau, si la caisse tombe juste, ce qui se vend, et comment ses clients paient.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 1 : sessions et écarts
+  - partie: "1. Les sessions et leurs écarts"
+    texte: "Point de Vente, menu Commandes, puis Sessions. Une ligne par journée de caisse."
+    actions:
+      - ouvrir_menu: Commandes
+      - attendre: 0.8
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Sessions")'
+      - attendre: 2.5
+  - texte: >
+      Trois colonnes comptent. Le solde initial : le fond du matin. Le solde final : ce que la vendeuse a compté
+      le soir. Et le solde de clôture : ce qu'Odoo attendait.
+    actions:
+      - surligner: 'th[data-name="cash_register_balance_start"]'
+        duree: 1.8
+      - surligner: 'th[data-name="cash_register_balance_end_real"]'
+        duree: 1.8
+      - surligner: 'th[data-name="cash_register_balance_end"]'
+        duree: 1.8
+  - texte: >
+      Ce soir, vingt-quatre mille deux cents comptés pour vingt-quatre mille sept cents attendus : il manque
+      cinq cents francs. Regardez plus bas : le même écart revient quatre soirs sur neuf.
+    actions:
+      - surligner: '.o_data_row:has-text("00009")'
+        duree: 2.5
+      - surligner: '.o_data_row:has-text("00007")'
+        duree: 1.2
+      - surligner: '.o_data_row:has-text("00006")'
+        duree: 1.2
+      - surligner: '.o_data_row:has-text("00005")'
+        duree: 1.2
+  - texte: >
+      Un écart d'un soir, c'est souvent une erreur de monnaie. Un écart qui revient, c'est une question à poser
+      à l'équipe : on regarde la note de la vendeuse, et on en parle le lendemain.
+    actions:
+      - cliquer: '.o_data_row:has-text("00009")'
+      - attendre: 2.5
+      - surligner: '.o_form_sheet'
+        duree: 3
+
+  # ------------------------------------------------------------------ partie 2 : chiffre par jour
+  - partie: "2. Le chiffre de chaque jour"
+    texte: "Les ventes, maintenant. Menu Analyse, puis Commandes."
+    actions:
+      - ouvrir_menu: Analyse
+      - attendre: 0.8
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Commandes")'
+      - attendre: 2.5
+  - texte: >
+      Odoo montre le total des ventes. Pour le voir jour par jour : ouvrez les options de recherche, Regrouper
+      par, Date de la commande, Jour.
+    actions:
+      - cliquer: '.o_searchview_dropdown_toggler'
+      - attendre: 0.8
+      - cliquer: '.o-dropdown--menu .o_accordion_toggle:has-text("Date de la commande") >> nth=1'
+      - attendre: 0.6
+      - cliquer: '.o-dropdown--menu .o_item_option:text-is("Jour")'
+      - attendre: 1.5
+  - texte: >
+      Une barre par jour. Les premiers jours sont plus calmes ; depuis le quinze, le comptoir fait autour de
+      dix-sept mille francs par jour.
+    actions:
+      - touche: Escape
+      - attendre: 0.5
+      - surligner: '.o_graph_renderer canvas'
+        duree: 3
+  - texte: >
+      Maïmouna veut retrouver cette vue chaque soir sans tout refaire. Favoris, Enregistrer la recherche
+      actuelle, un nom : Ventes par jour. Enregistrer.
+    actions:
+      - cliquer: '.o_searchview_dropdown_toggler'
+      - attendre: 0.8
+      - cliquer: '.o_add_favorite'
+      - attendre: 0.6
+      - ecrire: '.o-dropdown--menu input.o_input'
+        taper: Ventes par jour
+      - cliquer: '.o_save_favorite'
+      - attendre: 1.5
+
+  # ------------------------------------------------------------------ partie 3 : produits et paiements
+  - partie: "3. Ce qui se vend, et comment on paie"
+    texte: >
+      Deuxième question : quels produits rapportent le plus ? On retire le regroupement par jour, et on
+      regroupe par Produit.
+    actions:
+      - cliquer: '.o_searchview_facet:has-text("Ventes par jour") .o_facet_remove'
+      - attendre: 1
+      - cliquer: '.o_searchview_dropdown_toggler'
+      - attendre: 0.8
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Produit")'
+      - attendre: 1.5
+      - touche: Escape
+      - attendre: 0.5
+  - texte: >
+      La part de fraisier arrive en tête, devant l'opéra : les pâtisseries font le chiffre ; le croissant, le
+      thiakry et les jus font le passage. On l'enregistre aussi : Ventes par produit.
+    actions:
+      - surligner: '.o_graph_renderer canvas'
+        duree: 2.5
+      - cliquer: '.o_searchview_dropdown_toggler'
+      - attendre: 0.8
+      - cliquer: '.o_add_favorite'
+      - attendre: 0.6
+      - ecrire: '.o-dropdown--menu input.o_input'
+        taper: Ventes par produit
+      - cliquer: '.o_save_favorite'
+      - attendre: 1.5
+  - texte: >
+      Et les paiements ? Pour des montants exacts, on part des paiements eux-mêmes : menu Commandes, puis
+      Paiements. Odoo les range déjà par mode de paiement.
+    actions:
+      - ouvrir_menu: Commandes
+      - attendre: 0.8
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Paiements")'
+      - attendre: 2.5
+  - texte: >
+      Espèces, Wave, Orange Money : un total par mode, monnaie rendue et remboursements déduits. C'est ce total Wave qu'on
+      rapprochera du relevé de l'opérateur.
+    actions:
+      - surligner: '.o_list_table tbody'
+        duree: 3
+
+  # ------------------------------------------------------------------ partie 4 : les favoris
+  - partie: "4. Retrouver ses favoris"
+    texte: >
+      Le lendemain, Maïmouna rouvre l'analyse des ventes : ses deux vues l'attendent dans Favoris. Un clic sur
+      Ventes par jour, et le chiffre de la semaine est là.
+    actions:
+      - ouvrir_menu: Analyse
+      - attendre: 0.8
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Commandes")'
+      - attendre: 2.5
+      - cliquer: '.o_searchview_dropdown_toggler'
+      - attendre: 0.8
+      - surligner_texte: Ventes par produit
+        duree: 1.5
+      - cliquer: '.o-dropdown--menu .o_favorite_item:has-text("Ventes par jour")'
+      - attendre: 1.5
+      - touche: Escape
+      - attendre: 1
+  - texte: >
+      Trois règles pour les chiffres du soir : on compare chaque soir le compté et l'attendu. Un écart qui
+      revient se discute avec l'équipe. Et les vues utiles se gardent en favoris.
+    actions:
+      - attendre: 1

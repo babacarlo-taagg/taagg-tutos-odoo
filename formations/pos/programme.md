@@ -23,7 +23,7 @@ Avancement : ☐ à écrire · 📝 scénario écrit · ✎ brouillon muet OK ·
 | POS-02 | Préparer les produits pour la caisse | la case « Disponible dans le PdV » ; 3 catégories de caisse (Boissons, Pâtisseries, Snacks) ; la taxe « 18 % TTC » ; le suivi du stock pour les jus seulement ; vérifier dans la caisse | Ventes › Produits, la caisse | 1.2 | ✅ 3:09 (publiée le 19/12, leçon 2942, 3 questions) |
 | POS-03 | Une matinée de caisse : ouvrir et encaisser | l'ouverture avec un fond de caisse de 25 000 F ; une vente en espèces et la monnaie rendue ; un paiement partagé espèces + Wave ; une remise de 10 % sur une ligne ; une sortie d'espèces de 2 000 F pour les sachets | la caisse | 1.5, 1.6 | ✅ 3:52 (publiée le 19/12, leçon 3046, 3 questions) |
 | POS-04 | Retour, facture et fermeture de la caisse | rembourser un jus depuis la vente d'origine ; une facture pour un client professionnel ; fermer la caisse : comptage, écart de −500 F expliqué, clôture | la caisse, Point de Vente › Sessions | 1.5, 1.6 | ✅ 3:16 (publiée le 19/12, leçon 3047, 3 questions) |
-| POS-05 | Les chiffres du soir et le contrôle des écarts | la liste des sessions et leurs écarts ; l'analyse des commandes par jour, produit, mode de paiement et vendeuse ; enregistrer deux vues en favoris pour Maïmouna | Point de Vente › Rapports | 1.7 | ☐ |
+| POS-05 | Les chiffres du soir et le contrôle des écarts | la liste des sessions et leurs écarts ; l'analyse des commandes par jour, produit, mode de paiement et vendeuse ; enregistrer deux vues en favoris pour Maïmouna | Point de Vente › Sessions, Analyse, Paiements | 1.7 | ✎ 2:55 (brouillon muet le 19/12) |
 | POS-06 | Rapprocher Wave avec la caisse | l'encaissement Wave créé à la clôture ; une ligne de relevé Wave ; le rapprochement et les frais de l'opérateur en charge | Comptabilité › Wave Comptoir | 1.8 | ☐ (à confirmer : question 3) |
 
 **5 ou 6 capsules ≈ 22 à 26 minutes.** Ordre de tournage imposé : POS-01 → POS-06 (chaque capsule part de ce que
@@ -53,7 +53,7 @@ restaurant installé ni d'imprimante sur la base.
 | POS-02 | les 9 produits du comptoir et les 3 catégories de caisse |
 | POS-03 | la session du jour, ses ventes et la sortie d'espèces |
 | POS-04 | le remboursement, la facture du client professionnel, la clôture (écritures comptables) |
-| POS-05 | 2 filtres favoris du formateur |
+| POS-05 | 2 favoris du formateur (« Ventes par jour », « Ventes par produit ») ; avant le tournage, les sessions fermées des capsules précédentes (et leurs ventes et paiements) sont étalées sur 9 jours, du 11 au 19/12 (accord de Babacar du 19/12) : les écritures comptables gardent leur date |
 | POS-06 | la ligne de relevé Wave et son rapprochement |
 
 ## Questions pour Babacar avant de tourner
