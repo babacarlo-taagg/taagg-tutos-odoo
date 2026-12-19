@@ -13,6 +13,7 @@ voix:
   vitesse: 1.0
 prononciation:
   TAAGG: Tag
+  Lettrer: Lètré
 fin:
   message: "Formation Point de Vente : à vous de jouer"
   lien: taagg-gui.com
@@ -63,7 +64,7 @@ etapes:
   # ------------------------------------------------------------------ partie 3 : rapprocher
   - partie: "3. Rapprocher les paiements"
     texte: >
-      Les dix mille deux cent cinquante francs, ce sont les paiements Wave de la caisse du dix-neuf. Sur la
+      Ces dix mille deux cent cinquante francs, ce sont les paiements Wave de la caisse du dix-neuf. Sur la
       ligne : les trois points, puis Lettrer.
     actions:
       - cliquer: '.o_row:has-text("paiements reçus") button:has(.oi-ellipsis-v)'
@@ -71,7 +72,7 @@ etapes:
       - cliquer: '.o-dropdown--menu .dropdown-item:has-text("Lettrer")'
       - attendre: 2.5
   - texte: >
-      Odoo propose les paiements en attente. Plusieurs jours ont le même montant : on cherche la bonne session,
+      Voici les paiements en attente. Plusieurs jours ont le même montant : on tape donc le nom de la session,
       Comptoir Médina zéro zéro zéro zéro neuf, celle du dix-neuf.
     actions:
       - ecrire: '.modal .o_searchview_input'

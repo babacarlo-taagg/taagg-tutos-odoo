@@ -101,3 +101,22 @@ Formation Point de Vente Odoo — TAAGG School : https://www.taagg-school.com
 2:15 4. Retrouver ses favoris
 
 **Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 3048, publiée le 19/12 (3 questions de quiz).
+
+## POS-06 · Rapprocher Wave avec la caisse (2:24)
+
+**Titre YouTube :** Rapprocher Wave dans Odoo : paiements de la caisse, relevé Wave Business et frais (Odoo 19)
+
+**Description :**
+L'argent Wave encaissé au comptoir n'est pas dans le tiroir : il arrive sur le compte Wave Business, moins les
+frais de l'opérateur. Dans cette capsule, on retrouve en comptabilité les paiements Wave envoyés par chaque
+fermeture de caisse, on les rapproche du relevé Wave avec la bonne session, et on passe les frais de 1 % en charge.
+Formation Point de Vente Odoo — TAAGG School : https://www.taagg-school.com
+
+**Chapitres :**
+0:00 Introduction
+0:21 1. Ce que la caisse envoie en comptabilité
+0:57 2. Le relevé Wave du jour
+1:09 3. Rapprocher les paiements
+1:42 4. Les frais de l'opérateur
+
+**Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 3049, en brouillon (lien Drive à coller).
