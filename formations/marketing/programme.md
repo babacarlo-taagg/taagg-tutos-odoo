@@ -1,0 +1,56 @@
+# Formation Marketing & Helpdesk — capsules vidéo (proposition)
+
+Cours taagg-school.com : **Bloc 8 — Marketing & Helpdesk** (cours 237). Aujourd'hui : 3 sections
+(« 1. Email Marketing », « 2. Marketing Automation », « 3. Helpdesk »), 5 articles, aucune vidéo, aucun quiz.
+
+Base de tournage : « Les Délices de Maïmouna » — Odoo 19 Enterprise, **partagée** avec les autres formations.
+État relevé le 19/12 :
+- installés : Email Marketing, Marketing Automation, CRM, Sondages, Live chat, liens traçés ;
+- **non installés** : Helpdesk, Événements, SMS marketing ;
+- 1 liste « Newsletter » avec un seul contact (l'adresse de Babacar, qu'on n'utilise pas), 0 campagne, 0 parcours.
+- Le compte « Formateur TAAGG » a déjà les droits Email Marketing et Marketing Automation.
+
+> ⚠ La base TAAGG (Community 20) n'a ni Marketing Automation ni Helpdesk : ces capsules sont marquées **[E]**
+> (Enterprise), comme dans la formation Comptabilité.
+
+Fil rouge : Maïmouna veut faire revenir les clients du **Comptoir Médina** (bloc 7) : une liste de clients fidèles,
+une lettre « Nouveautés de Tabaski », un parcours de bienvenue automatique, puis un service client pour les
+réclamations de la boutique en ligne. Capsules de **3 à 5 minutes**, même squelette que le POS : introduction ·
+parties numérotées · 3 pièges · récapitulatif · exercice. Voix de Babacar, même vitesse.
+
+Avancement : ☐ à écrire · 📝 scénario écrit · ✎ brouillon muet OK · 🎙 voix OK · ✅ publiée
+
+## Les capsules
+
+| Code | Capsule | Ce qu'on apprend | Écrans | Section | État |
+|---|---|---|---|---|---|
+| MKT-01 | Une liste de diffusion propre | créer la liste « Clients fidèles Médina » ; ajouter et importer des contacts ; le consentement et la désinscription (loi sénégalaise sur les données personnelles) ; la liste noire | Email Marketing › Listes, Contacts | 1 | ☐ |
+| MKT-02 | Écrire et envoyer une campagne e-mail | une campagne depuis un modèle ; objet, aperçu, blocs, bouton vers la boutique ; l'envoi de test ; programmer l'envoi | Email Marketing › Campagnes | 1 | ☐ |
+| MKT-03 | Lire les résultats d'une campagne | reçus, ouverts, cliqués, réponses, rebonds ; les liens traçés ; le test A/B sur l'objet | Email Marketing, Liens | 1 | ☐ |
+| MKT-04 | Un parcours de bienvenue automatique **[E]** | une campagne automatisée : déclencheur (nouveau contact), e-mail de bienvenue, relance à 3 jours si pas d'ouverture, filtre | Marketing Automation | 2 | ☐ |
+| MKT-05 | Suivre le parcours et mesurer ce qu'il rapporte **[E]** | tester le parcours, suivre les participants ; UTM (campagne, source, support) ; pistes du CRM et ventes rattachées | Marketing Automation, CRM, Ventes | 2 | ☐ |
+| HLP-01 | Mettre en place le service client **[E]** | une équipe « Service client boutique » ; les étapes ; l'affectation ; la création de tickets par e-mail et par formulaire | Helpdesk › Configuration | 3 | ☐ (Helpdesk à installer) |
+| HLP-02 | Traiter un ticket de bout en bout **[E]** | un client reçoit un gâteau abîmé : ticket, priorité, délai (SLA), réponse, résolution, avis du client | Helpdesk › Tickets | 3 | ☐ |
+| HLP-03 | Les chiffres du support **[E]** | tickets ouverts, délais tenus ou dépassés, satisfaction ; ce qu'on améliore | Helpdesk › Analyse | 3 | ☐ |
+
+**8 capsules ≈ 30 minutes.** Ordre de tournage imposé : MKT-01 → HLP-03.
+Les Événements (cités dans la description du cours) n'ont pas de section : pas de capsule proposée.
+
+## Prudence sur la base partagée
+
+- **Aucun e-mail à de vraies personnes** : les contacts de la liste sont des clients de démonstration, avec des
+  adresses fictives (domaine `exemple.sn`) ; seul l'**envoi de test** part, vers l'adresse du compte formateur.
+  La liste « Newsletter » existante (adresse de Babacar) n'est pas touchée.
+- MKT-03 a besoin de chiffres : les résultats (ouverts, cliqués) sont préparés par l'API sur la campagne de
+  démonstration, sans rien envoyer.
+- Ce que chaque capsule crée sera noté ici et défait par `formations/marketing/etat-depart.py`
+  (accord permanent de Babacar).
+
+## Questions pour Babacar avant de tourner
+
+1. **Helpdesk n'est pas installé** sur la base de tournage. Je l'installe par l'API (application Enterprise,
+   comprise dans l'abonnement de la base si elle est en formule « toutes applications » ; sinon Odoo peut la
+   facturer). On l'installe, ou on garde la section Helpdesk en articles seulement ?
+2. **Capsules [E]** : Marketing Automation et Helpdesk n'existent pas dans la base TAAGG Community. On les
+   filme quand même (comme les capsules [E] de Comptabilité), en le disant dans l'introduction ?
+3. Ordre : je commence par MKT-01 en brouillon muet pendant que tu réfléchis à Helpdesk ?
