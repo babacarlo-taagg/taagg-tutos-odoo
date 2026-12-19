@@ -75,3 +75,6 @@ restaurant installé ni d'imprimante sur la base.
 
 Compte « Babacar LO » (voix IPPenh…, clé fournie le 28/11, à supprimer après la formation) : 84 811 caractères avant POS-01.  164 368 avant POS-03 (compte rechargé). 6 capsules ≈ 19 000 caractères, plus les reprises.
 Avant chaque voix finale : crédit vérifié, consommation annoncée, accord de Babacar (« c bon on peut générer »).
+
+**Fin des tournages (19/12)** : le groupe « Point de Vente / Administrateur » a été retiré au compte « Formateur TAAGG ».
+Pour refilmer une capsule, le lui rendre d'abord (par l'API), puis le retirer à nouveau.
