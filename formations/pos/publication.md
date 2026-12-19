@@ -80,4 +80,4 @@ Formation Point de Vente Odoo — TAAGG School : https://www.taagg-school.com
 1:52 3. Fermer la caisse le soir
 2:38 4. Retrouver la journée dans Odoo
 
-**Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 3047, en brouillon (lien Drive collé le 19/12).
+**Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 3047, publiée le 19/12 (3 questions de quiz).
