@@ -153,8 +153,10 @@ def pos_03():
                   fields=['name', 'state', 'order_ids', 'cash_register_balance_end']):
         if s['state'] == 'opening_control' and not s['order_ids']:
             # créée par une visite de la caisse mais jamais ouverte : on la garde, l'ouverture filmée la reprend
-            # (Odoo ne permet pas de supprimer une session)
-            faits.append('session en attente d\'ouverture gardée')
+            # (Odoo ne permet pas de supprimer une session) ; elle reprend le fond de 25 000 F
+            if OUI and s['cash_register_balance_end'] != FOND_DE_CAISSE:
+                odoo('pos.session', 'write', [s['id']], {'cash_register_balance_start': FOND_DE_CAISSE})
+            faits.append('session en attente d\'ouverture gardée (fond 25 000 F)')
             continue
         excedent = s['cash_register_balance_end'] - FOND_DE_CAISSE
         print(('  CLÔTURÉE  ' if OUI else '  à clôturer  ') + f"session {s['name']} ({len(s['order_ids'])} ventes ; "
@@ -181,8 +183,40 @@ def preparer_pos03():
     return f'{VENDEUSE} vendeuse de la caisse'
 
 
-CAPSULES = {'POS-01': pos_01, 'POS-02': pos_02, 'POS-03': pos_03}
-PREPARATIONS = {'POS-01': preparer_pos01, 'POS-02': preparer_pos02, 'POS-03': preparer_pos03}
+CLIENT_PRO = 'Agence Médina Voyages'  # client professionnel de démonstration (sans e-mail : rien n'est envoyé)
+
+
+def pos_04():
+    # POS-04 reprend la caisse ouverte par POS-03 : rembourse un jus, facture 6 parts de fraisier à un client
+    # professionnel (payées par Wave), puis ferme la caisse avec 24 200 F comptés (écart de -500 F, noté).
+    # État de départ : la matinée de POS-03, rejouée en brouillon muet (ni voix ni crédit) sur une caisse remise
+    # à zéro ; Khady FAYE a les droits avancés (fermer la caisse) ; le client professionnel existe.
+    etat = pos_03()
+    if OUI:
+        import subprocess
+        racine = pathlib.Path(__file__).resolve().parents[2]
+        print('  matinée de POS-03 rejouée en brouillon muet…')
+        subprocess.run(['node', 'tuto.mjs', 'formations/pos/POS-03-une-matinee-de-caisse.yaml', '--brouillon'],
+                       cwd=racine, check=True, stdout=subprocess.DEVNULL)
+    return etat + ', ' + preparer_pos04()
+
+
+def preparer_pos04():
+    if not (OUI or PREPARER):
+        return 'matinée de POS-03 à rejouer, vendeuse et client à vérifier'
+    preparer_pos03()
+    eid = odoo('hr.employee', 'search', [['name', '=', VENDEUSE]])[0]
+    caisse = chercher('pos.config', [['name', '=', CAISSE]])
+    odoo('pos.config', 'write', caisse, {'advanced_employee_ids': [[4, eid]]})
+    if not chercher('res.partner', [['name', '=', CLIENT_PRO]]):
+        odoo('res.partner', 'create', {'name': CLIENT_PRO, 'is_company': True, 'street': 'Avenue Blaise Diagne',
+                                       'city': 'Dakar', 'vat': 'SN-DEMO-0001'})
+    return f'{VENDEUSE} peut fermer la caisse, client « {CLIENT_PRO} » prêt'
+
+
+CAPSULES = {'POS-01': pos_01, 'POS-02': pos_02, 'POS-03': pos_03, 'POS-04': pos_04}
+PREPARATIONS = {'POS-01': preparer_pos01, 'POS-02': preparer_pos02, 'POS-03': preparer_pos03,
+                'POS-04': preparer_pos04}
 
 if __name__ == '__main__':
     code = next((a for a in sys.argv[1:] if not a.startswith('--')), '')

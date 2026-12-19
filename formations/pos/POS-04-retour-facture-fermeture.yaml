@@ -1,0 +1,176 @@
+# POS-04 · Retour, facture et fermeture de la caisse
+# État de départ (`python3 formations/pos/etat-depart.py POS-04 --oui`) : la caisse « Comptoir Médina » ouverte par
+#   la matinée de POS-03 (rejouée en brouillon muet) : 3 ventes, 25 200 F dans le tiroir ; Khady FAYE a les droits
+#   avancés (elle peut fermer) ; le client de démonstration « Agence Médina Voyages » (NINEA fictif, sans e-mail).
+# Ce que la capsule crée : un remboursement (1 jus, 500 F en espèces), une vente facturée (6 parts de fraisier,
+#   9 000 F par Wave) et la clôture de la session avec 24 200 F comptés (écart de -500 F) : les écritures restent
+#   (choix de Babacar du 28/11). Aucun e-mail : ni ticket ni facture ne sont envoyés.
+# La liste des clients de la caisse contient d'autres contacts de la base (e-mails, téléphones) : toutes les lignes
+#   sauf celle du client de démonstration (data-id 59) sont floutées dès le tournage.
+titre: "Retour, facture et fermeture de la caisse"
+sous_titre: Formation Point de Vente Odoo · POS-04
+depart: /odoo/point-of-sale
+flou:
+  - '.partner-list tr.partner-line:not([data-id="59"])'
+voix:
+  moteur: elevenlabs
+  vitesse: 1.0
+prononciation:
+  TAAGG: Tag
+  Khady: Kadi
+  NINEA: ninéa
+fin:
+  message: "Prochaine capsule : les chiffres du soir"
+  lien: taagg-gui.com
+
+etapes:
+  # ------------------------------------------------------------------ introduction
+  - chapitre: Introduction
+    texte: >
+      Bonjour. La matinée est passée au comptoir Médina. Cet après-midi, trois situations que toute caisse
+      connaît : un client qui rapporte un article, une entreprise qui veut une facture, et la fermeture du soir.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 1 : remboursement
+  - partie: "1. Rembourser un article"
+    texte: "La caisse est restée ouverte depuis ce matin. Khady la reprend avec son nom."
+    actions:
+      - cliquer: '.o_kanban_record:has-text("Comptoir Médina") button.btn-primary'
+      - attendre: 4
+      - cliquer: 'text=/Ouvrir la caisse|Déverrouiller la caisse/'
+      - attendre: 1.5
+      - cliquer: 'button:has(.fa-users)'
+      - attendre: 1.2
+      - cliquer: '.modal :text-is("Khady FAYE")'
+      - attendre: 2.5
+  - texte: >
+      Le premier client de ce matin revient : son jus de bissap n'était pas frais. On ne rembourse jamais de
+      mémoire : on retrouve la vente d'origine. Commandes, filtre Payé, puis la vente de mille deux cents francs.
+    actions:
+      - cliquer: 'button.orders-button'
+      - attendre: 1.5
+      - cliquer: '.ticket-screen .filter'
+      - attendre: 0.6
+      - cliquer: '.dropdown-item:visible:text-is("Payé")'
+      - attendre: 1.5
+      - cliquer: '.ticket-screen .order-row:has-text("1 200")'
+      - attendre: 1.5
+  - texte: "Cliquez sur la ligne du jus, tapez un : la quantité à rendre. Puis Remboursement."
+    actions:
+      - cliquer: '.orderline:has-text("Jus de bissap")'
+      - attendre: 0.5
+      - cliquer: '.numpad-button:visible:text-is("1")'
+      - attendre: 0.8
+      - cliquer: 'button.pay-order-button'
+      - attendre: 2
+  - texte: >
+      Odoo affiche moins cinq cents francs : c'est la caisse qui paie. Espèces, puis Valider. Le stock du jus
+      remonte, et la vente d'origine garde la trace du retour.
+    actions:
+      - cliquer: '.paymentmethod:has-text("Espèces")'
+      - attendre: 1
+      - cliquer: '.validation-button'
+      - attendre: 2
+      - cliquer: 'button.next:has-text("Nouvelle commande")'
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 2 : facture
+  - partie: "2. Une facture pour un client professionnel"
+    texte: >
+      L'Agence Médina Voyages commande six parts de fraisier pour une réunion, et demande une facture.
+      Un clic sur le produit, puis six.
+    actions:
+      - cliquer: '.category-button:has-text("Pâtisseries")'
+      - attendre: 0.6
+      - cliquer: '.product:has-text("Part de fraisier")'
+      - attendre: 0.5
+      - cliquer: '.numpad-button:visible:text-is("6")'
+      - attendre: 0.8
+  - texte: "Une facture a toujours un client : bouton Client, cherchez Agence, et choisissez-la."
+    actions:
+      - cliquer: '.set-partner, button:has-text("Client")'
+      - attendre: 1
+      - ecrire: '.modal input'
+        taper: Agence
+      - attendre: 1
+      - cliquer: '.partner-line[data-id="59"]'
+      - attendre: 1
+  - texte: >
+      Paiement. La case Facture est déjà cochée : l'agence a un NINEA, Odoo la traite comme une entreprise.
+      Elle paie neuf mille francs par Wave. Validez.
+    actions:
+      - cliquer: 'button.pay'
+      - attendre: 1.5
+      - surligner: 'button.js_invoice'
+        duree: 2.5
+      - cliquer: '.paymentmethod:has-text("Wave")'
+      - attendre: 1
+      - cliquer: '.validation-button'
+      - attendre: 4
+  - texte: >
+      La facture est créée dans la comptabilité, au nom de l'agence, avec la TVA. Elle peut l'imprimer ou la
+      recevoir plus tard. Nouvelle commande.
+    actions:
+      - surligner: '.pos-receipt, .pos-receipt-container'
+        duree: 2.5
+      - cliquer: 'button.next:has-text("Nouvelle commande")'
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 3 : fermeture
+  - partie: "3. Fermer la caisse le soir"
+    texte: "Dix-neuf heures, la boutique ferme. Menu, puis Fermer la caisse."
+    actions:
+      - cliquer: 'button:has(.fa-bars)'
+      - attendre: 0.8
+      - cliquer: '.dropdown-item:has-text("Fermer la caisse")'
+      - attendre: 2.5
+  - texte: >
+      Odoo fait le compte de la journée. En espèces, il attend vingt-quatre mille sept cents francs : le fond du
+      matin, plus les ventes, moins le remboursement et les sachets. Wave et Orange Money sont repris à part.
+    actions:
+      - surligner: '.modal .modal-body > div:first-child'
+        duree: 4
+  - texte: >
+      Khady compte le tiroir : vingt-quatre mille deux cents francs. Il manque cinq cents francs. On ne corrige
+      pas le chiffre pour tomber juste : on écrit ce qu'on a compté, et on explique l'écart dans la note.
+    actions:
+      - ecrire: '.modal .modal-body input'
+        taper: "24200"
+      - attendre: 0.8
+      - surligner: '.modal .cash-difference'
+        duree: 2
+      - ecrire: '.modal textarea'
+        taper: "Il manque 500 F : erreur de monnaie probable."
+  - texte: >
+      Fermer la caisse. Odoo demande s'il faut enregistrer l'écart en comptabilité : Poursuivre. L'écart reste
+      sous la limite de mille francs réglée dans la première capsule.
+    actions:
+      - cliquer: '.modal button:has-text("Fermer la caisse")'
+      - attendre: 1.5
+      - cliquer: '.modal button:has-text("Poursuivre")'
+      - attendre: 8
+
+  # ------------------------------------------------------------------ partie 4 : dans Odoo
+  - partie: "4. Retrouver la journée dans Odoo"
+    texte: "La caisse est fermée. Retour dans Odoo : menu Commandes, puis Sessions."
+    actions:
+      - aller: /odoo/point-of-sale
+      - attendre: 1.5
+      - ouvrir_menu: Commandes
+      - attendre: 0.8
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Sessions")'
+      - attendre: 2
+  - texte: >
+      La session du jour est fermée et comptabilisée. Ouvrez-la : l'écart de moins cinq cents francs, la note de
+      Khady, et les écritures comptables, passées toutes seules.
+    actions:
+      - cliquer: '.o_data_row:has-text("Fermée")'
+      - attendre: 2.5
+      - surligner: '.o_form_sheet'
+        duree: 3
+  - texte: >
+      Trois règles pour finir la journée : un remboursement part toujours de la vente d'origine. Un client
+      professionnel a sa facture. Et le soir, on écrit ce qu'on compte, jamais ce qu'on attend.
+    actions:
+      - attendre: 1
