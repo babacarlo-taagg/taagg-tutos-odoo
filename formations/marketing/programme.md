@@ -24,7 +24,7 @@ Avancement : ☐ à écrire · 📝 scénario écrit · ✎ brouillon muet OK ·
 
 | Code | Capsule | Ce qu'on apprend | Écrans | Section | État |
 |---|---|---|---|---|---|
-| MKT-01 | Une liste de diffusion propre | créer la liste « Clients fidèles Médina » ; ajouter et importer des contacts ; le consentement et la désinscription (loi sénégalaise sur les données personnelles) ; la liste noire | Email Marketing › Listes, Contacts | 1 | ☐ |
+| MKT-01 | Une liste de diffusion propre | créer la liste « Clients fidèles Médina » ; ajouter et importer des contacts ; le consentement et la désinscription (loi sénégalaise sur les données personnelles) ; la liste noire | Email Marketing › Listes, Contacts | 1 | ✎ 3:25 (brouillon muet du 19/12) |
 | MKT-02 | Écrire et envoyer une campagne e-mail | une campagne depuis un modèle ; objet, aperçu, blocs, bouton vers la boutique ; l'envoi de test ; programmer l'envoi | Email Marketing › Campagnes | 1 | ☐ |
 | MKT-03 | Lire les résultats d'une campagne | reçus, ouverts, cliqués, réponses, rebonds ; les liens traçés ; le test A/B sur l'objet | Email Marketing, Liens | 1 | ☐ |
 | MKT-04 | Un parcours de bienvenue automatique **[E]** | une campagne automatisée : déclencheur (nouveau contact), e-mail de bienvenue, relance à 3 jours si pas d'ouverture, filtre | Marketing Automation | 2 | ☐ |
@@ -39,7 +39,7 @@ Les Événements (cités dans la description du cours) n'ont pas de section : pa
 ## Prudence sur la base partagée
 
 - **Aucun e-mail à de vraies personnes** : les contacts de la liste sont des clients de démonstration, avec des
-  adresses fictives (domaine `exemple.sn`) ; seul l'**envoi de test** part, vers l'adresse du compte formateur.
+  adresses fictives réservées (domaine `example.com`, qui ne reçoit jamais de courrier) ; seul l'**envoi de test** part, vers l'adresse du compte formateur.
   La liste « Newsletter » existante (adresse de Babacar) n'est pas touchée.
 - MKT-03 a besoin de chiffres : les résultats (ouverts, cliqués) sont préparés par l'API sur la campagne de
   démonstration, sans rien envoyer.
@@ -54,3 +54,9 @@ Les Événements (cités dans la description du cours) n'ont pas de section : pa
 2. **Capsules [E]** : Marketing Automation et Helpdesk n'existent pas dans la base TAAGG Community. On les
    filme quand même (comme les capsules [E] de Comptabilité), en le disant dans l'introduction ?
 3. Ordre : je commence par MKT-01 en brouillon muet pendant que tu réfléchis à Helpdesk ?
+
+## Ce que chaque capsule crée (défait par `etat-depart.py`)
+
+| Capsule | Créé à l'écran |
+|---|---|
+| MKT-01 | la liste « Clients fidèles Médina » ; 5 contacts @example.com (Awa Sarr, Moussa Ndoye, Mariama Sow, Ibrahima Fall, Aïssatou Ba) ; Moussa désinscrit ; ibrahima.fall@example.com en liste noire |

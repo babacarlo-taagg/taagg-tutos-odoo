@@ -1,0 +1,165 @@
+# MKT-01 · Une liste de diffusion propre
+# État de départ (`python3 formations/marketing/etat-depart.py MKT-01 --oui`) : aucune liste « Clients fidèles
+#   Médina », aucun contact ni adresse en liste noire @example.com. La liste « Newsletter » existante n'est pas touchée.
+# Ce que la capsule crée : la liste « Clients fidèles Médina » (affichée dans les préférences), 5 contacts importés
+#   aux adresses fictives @example.com ; Moussa Ndoye désinscrit (motif « trop d'e-mails ») ; l'adresse
+#   d'Ibrahima Fall en liste noire. Aucun e-mail n'est envoyé.
+titre: "Une liste de diffusion propre"
+sous_titre: Formation Marketing Odoo · MKT-01
+depart: /odoo/email-marketing
+voix:
+  moteur: elevenlabs
+  vitesse: 1.0
+prononciation:
+  TAAGG: Tag
+fin:
+  message: "Prochaine capsule : écrire et envoyer une campagne e-mail"
+  lien: taagg-gui.com
+
+etapes:
+  # ------------------------------------------------------------------ introduction
+  - chapitre: Introduction
+    texte: >
+      Bonjour. Au comptoir Médina, Maïmouna a fait remplir une petite fiche de fidélité : nom, adresse e-mail, et une
+      case « J'accepte de recevoir les nouveautés de la pâtisserie ».
+    actions:
+      - attendre: 1
+  - texte: >
+      Aujourd'hui, nous rangeons ces clients dans une liste de diffusion. Une liste propre, c'est des e-mails qui
+      arrivent, des clients qui ne se sentent pas harcelés, et une boutique qui respecte la loi.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 1 : la liste
+  - partie: "1. Créer la liste"
+    texte: "Dans l'application E-mail Marketing, menu Listes de diffusion. Une seule liste existe : la Newsletter."
+    actions:
+      - ouvrir_menu: Listes de diffusion
+      - attendre: 0.8
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Listes de diffusion")'
+      - attendre: 1.5
+  - texte: "Nouveau. Donnez un nom clair : Clients fidèles Médina."
+    actions:
+      - bouton: Nouveau
+      - attendre: 1
+      - champ: name
+        taper: Clients fidèles Médina
+  - texte: >
+      Cochez Afficher dans les préférences. Pourquoi ? Chaque e-mail aura un lien de désinscription : le client verra
+      cette liste sur sa page de préférences, et pourra la quitter lui-même, sans vous écrire.
+    actions:
+      - cocher: is_public
+      - attendre: 0.5
+      - surligner_champ: is_public
+        duree: 2
+      - enregistrer: oui
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 2 : les contacts
+  - partie: "2. Ajouter les clients"
+    texte: >
+      Pour ajouter des clients, cliquez sur Importer les contacts. On peut coller les adresses, une par ligne, avec le
+      nom devant.
+    actions:
+      - bouton: Importer les contacts
+      - attendre: 1.5
+  - texte: >
+      Voici les cinq fiches du comptoir. Seulement les clients qui ont coché la case d'accord : jamais un fichier
+      acheté, ni les numéros d'un groupe WhatsApp.
+    actions:
+      - ecrire: '.modal .o_field_widget[name=contact_list] textarea'
+        taper: "Awa Sarr <awa.sarr@example.com>\nMoussa Ndoye <moussa.ndoye@example.com>\nMariama Sow <mariama.sow@example.com>\nIbrahima Fall <ibrahima.fall@example.com>\nAïssatou Ba <aissatou.ba@example.com>"
+  - texte: >
+      Pour des centaines de clients, le lien Charger un fichier importe un tableau Excel, avec le pays ou la société.
+      Ici, Import.
+    actions:
+      - surligner_texte: Charger un fichier
+        duree: 1.5
+      - cliquer: '.modal-footer button.btn-primary'
+      - attendre: 2
+  - texte: "Les cinq clients sont dans la liste, chacun avec son adresse."
+    actions:
+      - surligner: '.o_list_renderer'
+        duree: 2.5
+
+  # ------------------------------------------------------------------ partie 3 : désinscription et liste noire
+  - partie: "3. Respecter le refus"
+    texte: >
+      Moussa a écrit à la pâtisserie : il reçoit trop d'e-mails. Ouvrez sa fiche. L'onglet Abonnements montre ses
+      listes.
+    actions:
+      - cliquer: '.o_data_row:has-text("Moussa") td.o_data_cell >> nth=1'
+      - attendre: 1.5
+      - cliquer: '.o_field_widget[name=subscription_ids] .o_data_row td.o_data_cell >> nth=1'
+      - attendre: 0.8
+  - texte: >
+      Cochez Désinscription, et notez le motif : Je reçois trop d'e-mails de cette liste. Enregistrez. Moussa reste
+      dans la liste, mais il ne recevra plus ses e-mails.
+    actions:
+      - cliquer: '.o_selected_row .o_field_widget[name=opt_out] input'
+      - attendre: 0.5
+      - ecrire: '.o_selected_row .o_field_widget[name=opt_out_reason_id] input'
+        taper: trop
+      - cliquer: '.o-autocomplete--dropdown-item:has-text("trop")'
+      - attendre: 0.5
+      - enregistrer: oui
+      - attendre: 1
+  - texte: >
+      Ibrahima, lui, ne veut plus aucun e-mail publicitaire de la pâtisserie, quelle que soit la liste. Pour cela,
+      il y a la liste noire : Configuration, Adresses e-mail sur liste noire.
+    actions:
+      - ouvrir_menu: Configuration
+      - attendre: 0.8
+      - cliquer: '.o-dropdown--menu .dropdown-item:has-text("liste noire")'
+      - attendre: 1.5
+  - texte: "Nouveau. Son adresse, le motif, et Enregistrer."
+    actions:
+      - bouton: Nouveau
+      - attendre: 1
+      - champ: email
+        taper: ibrahima.fall@example.com
+      - choisir: {champ: opt_out_reason_id, valeur: J'ai changé d'avis}
+      - attendre: 0.5
+      - enregistrer: oui
+      - attendre: 1
+  - texte: >
+      Retour aux listes. La liste Clients fidèles Médina compte cinq contacts, avec ses taux de désinscription et de
+      liste noire. Odoo en tiendra compte à chaque envoi.
+    actions:
+      - ouvrir_menu: Listes de diffusion
+      - attendre: 0.8
+      - cliquer: '.o-dropdown--menu .dropdown-item:text-is("Listes de diffusion")'
+      - attendre: 1.5
+      - surligner: '.o_kanban_record:has-text("Clients fidèles")'
+        duree: 3
+
+  # ------------------------------------------------------------------ pièges
+  - partie: "Les pièges à éviter"
+    texte: >
+      Trois pièges fréquents. Premier piège : importer des adresses sans accord. Au Sénégal, la loi sur les données
+      personnelles l'interdit, et ces clients finissent par signaler vos e-mails comme indésirables.
+    actions:
+      - attendre: 1
+  - texte: >
+      Deuxième piège : supprimer un client qui se désinscrit. Gardez-le, désinscrit : si vous le réimportez un jour
+      par erreur, Odoo saura qu'il a dit non.
+    actions:
+      - attendre: 1
+  - texte: >
+      Troisième piège : confondre les deux. La désinscription vaut pour une liste. La liste noire vaut pour tous les
+      e-mails publicitaires.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ récapitulatif
+  - partie: "Récapitulatif"
+    texte: >
+      À retenir. Une liste par public, avec un nom clair. Seulement des clients qui ont dit oui. Afficher dans les
+      préférences, pour qu'ils puissent partir seuls. Et un refus se garde : désinscription ou liste noire.
+    actions:
+      - attendre: 1.5
+  - texte: >
+      Exercice : créez une liste Entreprises clientes, importez trois contacts, puis désinscrivez-en un avec son
+      motif. À bientôt.
+    actions:
+      - attendre: 1.5
