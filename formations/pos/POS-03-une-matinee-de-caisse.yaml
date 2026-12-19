@@ -54,6 +54,10 @@ etapes:
       Odoo demande l'argent présent dans le tiroir. Il propose vingt-cinq mille francs : le fond laissé hier soir.
       Khady compte les billets et les pièces. C'est juste : elle ouvre la caisse.
     actions:
+      # Odoo propose ce qui a été compté à la dernière fermeture : on tape 25 000 pour que la matinée rejouée
+      # (préparation de POS-04) parte toujours du même fond, même après une fermeture avec écart
+      - ecrire: '.modal input'
+        taper: "25000"
       - surligner: '.modal .input-amount, .modal .input-group:has(input)'
         duree: 3
       - attendre: 8

@@ -61,3 +61,23 @@ Formation Point de Vente Odoo — TAAGG School : https://www.taagg-school.com
 3:05 6. Le bilan de la matinée
 
 **Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 3046, publiée le 19/12 (3 questions de quiz).
+
+## POS-04 · Retour, facture et fermeture de la caisse (3:16)
+
+**Titre YouTube :** Fermer la caisse Odoo : rembourser un article, facturer un client pro et compter le tiroir (Odoo 19)
+
+**Description :**
+Fin de journée au comptoir de Maïmouna. Dans cette capsule, Khady rembourse un article depuis la vente d'origine,
+fait une facture pour un client professionnel payé par Wave, puis ferme la caisse : elle compte le tiroir, Odoo
+affiche un écart de −500 F, elle l'explique dans une note et clôture. On retrouve enfin toute la journée dans
+la session, côté Odoo.
+Formation Point de Vente Odoo — TAAGG School : https://www.taagg-school.com
+
+**Chapitres :**
+0:00 Introduction
+0:17 1. Rembourser un article
+1:06 2. Une facture pour un client professionnel
+1:52 3. Fermer la caisse le soir
+2:38 4. Retrouver la journée dans Odoo
+
+**Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 3047, en brouillon (lien Drive à coller).
