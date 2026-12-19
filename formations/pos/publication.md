@@ -81,3 +81,23 @@ Formation Point de Vente Odoo — TAAGG School : https://www.taagg-school.com
 2:38 4. Retrouver la journée dans Odoo
 
 **Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 3047, publiée le 19/12 (3 questions de quiz).
+
+## POS-05 · Les chiffres du soir et le contrôle des écarts (2:47)
+
+**Titre YouTube :** Contrôler sa caisse Odoo : écarts, ventes par jour, par produit et par mode de paiement (Odoo 19)
+
+**Description :**
+Le comptoir de Maïmouna tourne depuis neuf jours. Depuis son bureau, elle lit les sessions de caisse et repère un
+écart de −500 F qui revient, suit le chiffre de chaque jour et les produits qui se vendent, retrouve les totaux
+exacts par mode de paiement (espèces, Wave, Orange Money), et enregistre ses vues en favoris pour les retrouver
+chaque soir.
+Formation Point de Vente Odoo — TAAGG School : https://www.taagg-school.com
+
+**Chapitres :**
+0:00 Introduction
+0:17 1. Les sessions et leurs écarts
+0:55 2. Le chiffre de chaque jour
+1:32 3. Ce qui se vend, et comment on paie
+2:15 4. Retrouver ses favoris
+
+**Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 3048, en brouillon (lien Drive à coller).
