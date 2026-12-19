@@ -24,7 +24,7 @@ Avancement : ☐ à écrire · 📝 scénario écrit · ✎ brouillon muet OK ·
 
 | Code | Capsule | Ce qu'on apprend | Écrans | Section | État |
 |---|---|---|---|---|---|
-| MKT-01 | Une liste de diffusion propre | créer la liste « Clients fidèles Médina » ; ajouter et importer des contacts ; le consentement et la désinscription (loi sénégalaise sur les données personnelles) ; la liste noire | Email Marketing › Listes, Contacts | 1 | ✎ 3:25 (brouillon muet du 19/12) |
+| MKT-01 | Une liste de diffusion propre | créer la liste « Clients fidèles Médina » ; ajouter et importer des contacts ; le consentement et la désinscription (loi sénégalaise sur les données personnelles) ; la liste noire | Email Marketing › Listes, Contacts | 1 | 🎙 3:28 (voix OK le 19/12) |
 | MKT-02 | Écrire et envoyer une campagne e-mail | une campagne depuis un modèle ; objet, aperçu, blocs, bouton vers la boutique ; l'envoi de test ; programmer l'envoi | Email Marketing › Campagnes | 1 | ☐ |
 | MKT-03 | Lire les résultats d'une campagne | reçus, ouverts, cliqués, réponses, rebonds ; les liens traçés ; le test A/B sur l'objet | Email Marketing, Liens | 1 | ☐ |
 | MKT-04 | Un parcours de bienvenue automatique **[E]** | une campagne automatisée : déclencheur (nouveau contact), e-mail de bienvenue, relance à 3 jours si pas d'ouverture, filtre | Marketing Automation | 2 | ☐ |

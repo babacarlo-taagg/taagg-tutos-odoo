@@ -105,14 +105,14 @@ etapes:
       - enregistrer: oui
       - attendre: 1
   - texte: >
-      Ibrahima, lui, ne veut plus aucun e-mail publicitaire de la pâtisserie, quelle que soit la liste. Pour cela,
-      il y a la liste noire : Configuration, Adresses e-mail sur liste noire.
+      Ibrahima, lui, ne veut plus recevoir aucune publicité de la pâtisserie, sur aucune liste. Pour lui, il y a la
+      liste noire : menu Configuration, Adresses e-mail sur liste noire.
     actions:
       - ouvrir_menu: Configuration
       - attendre: 0.8
       - cliquer: '.o-dropdown--menu .dropdown-item:has-text("liste noire")'
       - attendre: 1.5
-  - texte: "Nouveau. Son adresse, le motif, et Enregistrer."
+  - texte: "Cliquez sur Nouveau. Tapez son adresse, choisissez le motif, puis enregistrez."
     actions:
       - bouton: Nouveau
       - attendre: 1
