@@ -1,0 +1,117 @@
+# POS-06 · Rapprocher Wave avec la caisse
+# État de départ (`python3 formations/pos/etat-depart.py POS-06 --oui`) : dans le journal « Wave Comptoir », les
+#   8 paiements Wave créés par les clôtures de caisse (POS-03 à POS-05, 55 200 F, non rapprochés) et 2 lignes de
+#   relevé Wave Business du 19/12 préparées par l'API (comme un fichier chargé) : paiements reçus 10 250 F,
+#   frais de 1 % -102 F.
+# Ce que la capsule crée : le rapprochement des 2 lignes (paiement de la session Comptoir Médina/00009 ; frais
+#   sur 631800 Autres frais bancaires). `etat-depart.py POS-06 --oui` le défait et recrée les 2 lignes.
+titre: "Rapprocher Wave avec la caisse"
+sous_titre: Formation Point de Vente Odoo · POS-06
+depart: /odoo/accounting
+voix:
+  moteur: elevenlabs
+  vitesse: 1.0
+prononciation:
+  TAAGG: Tag
+fin:
+  message: "Formation Point de Vente : à vous de jouer"
+  lien: taagg-gui.com
+
+etapes:
+  # ------------------------------------------------------------------ introduction
+  - chapitre: Introduction
+    texte: >
+      Bonjour. À la caisse, Khady a encaissé des paiements Wave. Mais cet argent n'est pas dans le tiroir : il
+      arrive sur le compte Wave Business de Maïmouna, moins les frais de l'opérateur. Aujourd'hui, on vérifie
+      dans la comptabilité que chaque franc est bien arrivé.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 1 : ce que la caisse envoie
+  - partie: "1. Ce que la caisse envoie en comptabilité"
+    texte: >
+      Dans Comptabilité, le tableau de bord a une carte Wave Comptoir : c'est le journal relié au mode de
+      paiement Wave de la caisse.
+    actions:
+      - surligner: '.o_kanban_record:has-text("Wave Comptoir")'
+        duree: 3
+  - texte: >
+      À chaque fermeture, Odoo y envoie un paiement par session : le total Wave de la journée. Ici, cinquante-cinq
+      mille deux cents francs, le même total que dans l'analyse de la capsule précédente. Ils attendent d'être
+      rapprochés du relevé Wave.
+    actions:
+      - surligner_texte: 55 200
+        duree: 3
+  - texte: >
+      Le relevé, justement : on télécharge le fichier depuis Wave Business, puis on le charge dans Odoo. Ici,
+      les lignes du dix-neuf décembre sont déjà chargées. Cliquez sur À réconcilier.
+    actions:
+      - cliquer: '.o_kanban_record:has-text("Wave Comptoir") button:has-text("à réconcilier")'
+      - attendre: 3
+
+  # ------------------------------------------------------------------ partie 2 : le relevé
+  - partie: "2. Le relevé Wave du jour"
+    texte: >
+      Deux lignes. Wave a reçu dix mille deux cent cinquante francs de clients. Et Wave a prélevé ses frais : un
+      pour cent, cent deux francs. Sur le compte, il reste dix mille cent quarante-huit francs.
+    actions:
+      - surligner: '.o_row:has-text("paiements reçus") >> xpath=..'
+        duree: 2.5
+      - surligner: '.o_row:has-text("frais 1 %") >> xpath=..'
+        duree: 2.5
+
+  # ------------------------------------------------------------------ partie 3 : rapprocher
+  - partie: "3. Rapprocher les paiements"
+    texte: >
+      Les dix mille deux cent cinquante francs, ce sont les paiements Wave de la caisse du dix-neuf. Sur la
+      ligne : les trois points, puis Lettrer.
+    actions:
+      - cliquer: '.o_row:has-text("paiements reçus") button:has(.oi-ellipsis-v)'
+      - attendre: 1
+      - cliquer: '.o-dropdown--menu .dropdown-item:has-text("Lettrer")'
+      - attendre: 2.5
+  - texte: >
+      Odoo propose les paiements en attente. Plusieurs jours ont le même montant : on cherche la bonne session,
+      Comptoir Médina zéro zéro zéro zéro neuf, celle du dix-neuf.
+    actions:
+      - ecrire: '.modal .o_searchview_input'
+        taper: Comptoir Médina/00009
+      - touche: Enter
+      - attendre: 2
+  - texte: "Cochez le paiement Wave, puis Sélectionner. La ligne passe au vert : elle est rapprochée."
+    actions:
+      - cliquer: '.modal .o_data_row:has-text("PWAVC") .o_list_record_selector input'
+      - attendre: 0.8
+      - cliquer: '.modal button:has-text("Sélectionner")'
+      - attendre: 3
+      - surligner: '.o_row:has-text("paiements reçus") >> xpath=..'
+        duree: 2
+
+  # ------------------------------------------------------------------ partie 4 : les frais
+  - partie: "4. Les frais de l'opérateur"
+    texte: >
+      Reste la ligne des frais. Ce n'est pas un paiement de client : c'est une charge. Bouton Compte, cherchez
+      six trois un huit, Autres frais bancaires.
+    actions:
+      - cliquer: '.o_row:has-text("frais 1 %") button.set-account-btn'
+      - attendre: 2
+      - ecrire: '.modal .o_searchview_input'
+        taper: "631800"
+      - touche: Enter
+      - attendre: 2
+      - cliquer: '.modal .o_data_row:has-text("631800")'
+      - attendre: 3
+  - texte: >
+      Les deux lignes sont vertes. Le solde du journal, dix mille cent quarante-huit francs, est exactement ce
+      que montre le compte Wave Business. Les autres jours se rapprochent de la même façon.
+    actions:
+      - surligner: '.o_row:has-text("frais 1 %") >> xpath=..'
+        duree: 1.5
+      - surligner_texte: Solde actuel
+        duree: 2.5
+  - texte: >
+      Trois règles pour Wave : l'argent Wave n'est pas dans le tiroir, il se contrôle sur le relevé. On
+      rapproche chaque jour avec la bonne session. Et les frais de l'opérateur vont en charge, jamais en écart
+      de caisse.
+    actions:
+      - attendre: 1

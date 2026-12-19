@@ -257,9 +257,40 @@ def preparer_pos05():
     return f'{len(ss)} sessions fermées étalées sur {len(ss)} jours'
 
 
-CAPSULES = {'POS-01': pos_01, 'POS-02': pos_02, 'POS-03': pos_03, 'POS-04': pos_04, 'POS-05': pos_05}
+RELEVE_WAVE = [('Wave Business : paiements reçus le 19/12', 10250), ('Wave Business : frais 1 % du 19/12', -102)]
+
+
+def pos_06():
+    # POS-06 rapproche, dans la Comptabilité, le relevé Wave du 19/12 (2 lignes préparées par l'API, comme si on
+    # avait chargé le fichier Wave Business) avec le paiement Wave de la session Comptoir Médina/00009, et passe
+    # les frais de 1 % en charge (631800 Autres frais bancaires).
+    # État de départ : les 2 lignes de relevé présentes et non rapprochées.
+    lignes = chercher('account.bank.statement.line', [['journal_id.name', '=', 'Wave Comptoir'],
+                                                      ['payment_ref', '=like', 'Wave Business%']])
+    if lignes:
+        print(('  RETIRÉ  ' if OUI else '  à retirer  ') + f'{len(lignes)} ligne(s) de relevé Wave (et leur rapprochement)')
+        if OUI:
+            for l in lignes:
+                odoo('account.bank.statement.line', 'action_undo_reconciliation', [l])
+            odoo('account.bank.statement.line', 'unlink', lignes)
+    return preparer_pos06()
+
+
+def preparer_pos06():
+    if not (OUI or PREPARER):
+        return 'relevé Wave du 19/12 à créer (2 lignes)'
+    journal = journaux(['Wave Comptoir'])
+    for libelle, montant in RELEVE_WAVE:
+        if not chercher('account.bank.statement.line', [['journal_id', 'in', journal], ['payment_ref', '=', libelle]]):
+            odoo('account.bank.statement.line', 'create', {'journal_id': journal[0], 'date': '2026-12-19',
+                                                           'payment_ref': libelle, 'amount': montant})
+    return 'relevé Wave du 19/12 prêt (paiements reçus 10 250 F, frais -102 F)'
+
+
+CAPSULES = {'POS-01': pos_01, 'POS-02': pos_02, 'POS-03': pos_03, 'POS-04': pos_04, 'POS-05': pos_05,
+            'POS-06': pos_06}
 PREPARATIONS = {'POS-01': preparer_pos01, 'POS-02': preparer_pos02, 'POS-03': preparer_pos03,
-                'POS-04': preparer_pos04, 'POS-05': preparer_pos05}
+                'POS-04': preparer_pos04, 'POS-05': preparer_pos05, 'POS-06': preparer_pos06}
 
 if __name__ == '__main__':
     code = next((a for a in sys.argv[1:] if not a.startswith('--')), '')
