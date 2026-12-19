@@ -39,3 +39,25 @@ Formation Point de Vente Odoo — TAAGG School : https://www.taagg-school.com
 2:40 Récapitulatif
 
 **Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 2942, publiée le 19/12 (3 questions de quiz).
+
+## POS-03 · Une matinée de caisse : ouvrir et encaisser (3:52)
+
+**Titre YouTube :** Une matinée de caisse Odoo : ouvrir, encaisser, payer avec Wave, remise et sortie d'espèces (Odoo 19)
+
+**Description :**
+Sept heures et demie au comptoir de Maïmouna : Khady ouvre la caisse. Dans cette capsule, on ouvre la session avec
+le fond de caisse, on encaisse en espèces et Odoo calcule la monnaie, on partage un paiement entre espèces et Wave,
+on fait une remise de 10 % sur une ligne, et on note une sortie d'espèces avec son motif pour que la caisse soit
+juste le soir.
+Formation Point de Vente Odoo — TAAGG School : https://www.taagg-school.com
+
+**Chapitres :**
+0:00 Introduction
+0:23 1. Ouvrir la caisse
+1:03 2. Une vente en espèces
+1:39 3. Un paiement partagé : espèces et Wave
+2:12 4. Une remise sur une ligne
+2:43 5. Sortir de l'argent du tiroir
+3:05 6. Le bilan de la matinée
+
+**Leçon taagg-school :** cours 236, section « 1. Point de Vente (POS) » — leçon 3046 en brouillon, lien Drive à coller.

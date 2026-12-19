@@ -15,7 +15,7 @@ prononciation:
   Thiakry: tiakri
   Khady: Kadi
 fin:
-  message: "Prochaine capsule : retour, facture et fermeture de la caisse"
+  message: "Prochaine capsule : fermer la caisse"
   lien: taagg-gui.com
 
 etapes:
