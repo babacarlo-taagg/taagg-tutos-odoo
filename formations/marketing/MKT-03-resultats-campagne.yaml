@@ -1,0 +1,175 @@
+# MKT-03 · Lire les résultats d'une campagne
+# État de départ (`python3 formations/marketing/etat-depart.py MKT-03 --oui`) : la liste « Clients fidèles Médina »
+#   agrandie à 42 contacts @example.com (Moussa désinscrit, Ibrahima en liste noire) ; la campagne « Douceurs de fin
+#   d'année au comptoir Médina » marquée envoyée le 16/12, avec des résultats écrits par l'API (40 envois, 2 rebonds,
+#   24 ouvertures, 9 clics sur « Voir la boutique », 3 réponses). Aucun e-mail n'est parti.
+# Ce que la capsule crée : une copie de la campagne avec un test A/B (20 %, gagnant au taux d'ouverture, le 23/12) et
+#   sa version alternative, en brouillon. Le script les retire juste après le tournage : rien n'est envoyé.
+titre: "Lire les résultats d'une campagne"
+sous_titre: Formation Marketing Odoo · MKT-03
+depart: /odoo/email-marketing
+voix:
+  moteur: elevenlabs
+  vitesse: 1.0
+prononciation:
+  TAAGG: Tag
+  Thiakry: tiakri
+  A/B: A B
+fin:
+  message: "Prochaine capsule : un parcours de bienvenue automatique"
+  lien: taagg-gui.com
+
+etapes:
+  # ------------------------------------------------------------------ introduction
+  - chapitre: Introduction
+    texte: >
+      Bonjour. La campagne Douceurs de fin d'année est partie vers les clients fidèles du comptoir Médina. Mais
+      a-t-elle marché ?
+    actions:
+      - attendre: 1
+  - texte: >
+      Aujourd'hui, nous lisons ses résultats, nous voyons qui a ouvert et qui a cliqué, puis nous préparons un test
+      pour faire mieux la prochaine fois.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 1 : les chiffres clés
+  - partie: "1. Les chiffres clés"
+    texte: >
+      Dans la liste des mailings, chaque envoi affiche déjà ses chiffres. Ouvrons la campagne Douceurs de fin d'année.
+    actions:
+      - surligner: '.o_data_row:has-text("Douceurs")'
+        duree: 2
+      - cliquer: '.o_data_row:has-text("Douceurs")'
+      - attendre: 2.5
+  - texte: >
+      Quarante e-mails envoyés. Deux annulés : Moussa, désinscrit, et Ibrahima, en liste noire. Odoo les a bien
+      laissés de côté.
+    actions:
+      - surligner: '.o_mass_mailing_alert_message'
+        duree: 3
+  - texte: >
+      En haut, les compteurs. Reçu : quatre-vingt-quinze pour cent des e-mails sont bien arrivés.
+    actions:
+      - surligner: 'button.oe_stat_button:has-text("Reçu")'
+        duree: 2.5
+  - texte: >
+      Ouvert : soixante-trois pour cent des clients l'ont lu. C'est le signe que le sujet a donné envie.
+    actions:
+      - surligner: 'button.oe_stat_button:has-text("Ouvert")'
+        duree: 2.5
+  - texte: >
+      Cliqué : vingt-quatre pour cent sont allés plus loin. Et répondu : huit pour cent nous ont écrit directement.
+    actions:
+      - surligner: 'button.oe_stat_button:has-text("Cliqué")'
+        duree: 2
+      - surligner: 'button.oe_stat_button:has-text("Répondu")'
+        duree: 2
+
+  # ------------------------------------------------------------------ partie 2 : qui a ouvert, qui a cliqué
+  - partie: "2. Qui a ouvert, qui a cliqué"
+    texte: >
+      Chaque compteur est un bouton. Cliquez sur Ouvert : voici les vingt-quatre clients qui ont lu l'e-mail.
+    actions:
+      - cliquer: 'button.oe_stat_button:has-text("Ouvert")'
+      - attendre: 3
+  - texte: >
+      Revenons à la campagne. Dans Plus, Rejeté : deux adresses n'ont pas reçu l'e-mail. Ce sont souvent des fautes de
+      frappe : vérifiez-les avec le client.
+    actions:
+      - cliquer: '.breadcrumb-item a:has-text("Douceurs")'
+      - attendre: 2
+      - bouton: Plus
+      - attendre: 1
+      - cliquer: '.o-dropdown--menu button:has-text("Rejeté")'
+      - attendre: 3
+  - texte: >
+      Enfin, les trackers de liens. Odoo a suivi le bouton Voir la boutique : neuf clics. Ce sont neuf clients qui sont
+      allés regarder les gâteaux en ligne.
+    actions:
+      - cliquer: '.breadcrumb-item a:has-text("Douceurs")'
+      - attendre: 2
+      - bouton: Plus
+      - attendre: 1
+      - cliquer: '.o-dropdown--menu button:has-text("Trackers de liens")'
+      - attendre: 2
+      - surligner: '.o_data_row:has-text("VOIR LA BOUTIQUE")'
+        duree: 2.5
+
+  # ------------------------------------------------------------------ partie 3 : le test A/B
+  - partie: "3. Le test A/B sur le sujet"
+    texte: >
+      La prochaine fois, faisons encore mieux. Revenons à la campagne, et cliquez sur Dupliquer.
+    actions:
+      - cliquer: '.breadcrumb-item a:has-text("Douceurs")'
+      - attendre: 2
+      - bouton: Dupliquer
+      - attendre: 2.5
+  - texte: >
+      Dans l'onglet Tests A/B, cochez Autoriser les tests A/B. Vingt pour cent des clients recevront cette version.
+    actions:
+      - onglet: Tests A/B
+      - attendre: 0.8
+      - cocher: ab_testing_enabled
+      - attendre: 1
+      - champ: ab_testing_pc
+        taper: "20"
+      - attendre: 0.5
+  - texte: >
+      Le gagnant : le taux d'ouverture le plus élevé. Et l'envoi du gagnant aux autres clients : le vingt-trois
+      décembre, à dix heures.
+    actions:
+      - cliquer: '.o_field_widget[name=ab_testing_winner_selection] input'
+      - attendre: 0.8
+      - cliquer: '.o_select_menu_item:has-text("ouverture")'
+      - attendre: 0.5
+      - champ: ab_testing_schedule_datetime
+        taper: "23/12/2026 10:00:00"
+      - cliquer: '.nav-link:has-text("Tests A/B")'
+      - attendre: 0.8
+  - texte: >
+      Cliquez sur Créer une version alternative. Dans cette deuxième version, changez seulement le sujet : Thiakry et
+      fatayas pour vos fêtes.
+    actions:
+      - bouton: Créer une version alternative
+      - attendre: 3
+      - champ: subject
+        taper: "Thiakry et fatayas pour vos fêtes"
+      - attendre: 0.5
+  - texte: >
+      Odoo enverra chaque sujet à vingt pour cent des clients. Le vingt-trois, le sujet le plus ouvert partira
+      automatiquement vers tous les autres.
+    actions:
+      - surligner_champ: subject
+        duree: 2.5
+
+  # ------------------------------------------------------------------ pièges
+  - partie: "Les pièges à éviter"
+    texte: >
+      Trois pièges fréquents. Premier piège : regarder trop tôt. Attendez deux ou trois jours avant de juger une
+      campagne.
+    actions:
+      - attendre: 1
+  - texte: >
+      Deuxième piège : changer tout à la fois dans un test A/B. Changez une seule chose, le sujet par exemple, sinon
+      vous ne saurez pas ce qui a fait la différence.
+    actions:
+      - attendre: 1
+  - texte: >
+      Troisième piège : ignorer les rebonds. Corrigez ou retirez les adresses rejetées, pour garder une liste propre.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ récapitulatif
+  - partie: "Récapitulatif"
+    texte: >
+      À retenir. Reçu, ouvert, cliqué, répondu : quatre chiffres pour juger une campagne. Chaque compteur montre les
+      clients concernés. Les trackers comptent les clics sur vos liens. Et le test A/B choisit le meilleur sujet pour
+      vous.
+    actions:
+      - attendre: 1.5
+  - texte: >
+      Exercice : ouvrez votre dernière campagne, notez son taux d'ouverture, et préparez un test A/B avec deux sujets
+      différents. À bientôt.
+    actions:
+      - attendre: 1.5

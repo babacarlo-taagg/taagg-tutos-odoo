@@ -8,7 +8,8 @@ Usage : python3 formations/marketing/etat-depart.py MKT-01              montre c
 Ne défait QUE ce que les capsules Marketing créent depuis le 19/12/2026 : la liste « Clients fidèles Médina », les
 contacts de diffusion aux adresses fictives @example.com, et les adresses @example.com mises en liste noire.
 Les campagnes créées par les capsules (sauf le modèle « Modèle Délices de Maïmouna ») sont annulées puis retirées
-avant tout envoi. Jamais la liste « Newsletter » ni son contact.
+avant tout envoi, avec leurs liens suivis et les campagnes « Test A/B : … » de MKT-03. Pour MKT-03, la campagne
+« Douceurs » est marquée envoyée et ses résultats sont écrits par l'API : aucun e-mail ne part. Jamais la liste « Newsletter » ni son contact.
 Lit ODOO_URL, ODOO_BASE, ODOO_LOGIN et ODOO_MOT_DE_PASSE dans l'environnement, sinon dans le .env du projet.
 """
 import json
@@ -87,7 +88,11 @@ def campagnes():
         planifiees = odoo('mailing.mailing', 'search', [['id', 'in', ids], ['state', '=', 'in_queue']])
         if planifiees:
             odoo('mailing.mailing', 'action_cancel', planifiees)
+    if ids:
+        retirer('link.tracker', odoo('link.tracker', 'search', [['mass_mailing_id', 'in', ids]]), 'lien(s) suivis')
     retirer('mailing.mailing', ids, 'campagne(s)')
+    # MKT-03 : « Créer une version alternative » crée une campagne de suivi « Test A/B : … »
+    retirer('utm.campaign', chercher('utm.campaign', [['name', '=like', 'Test A/B :%']]), 'campagne(s) de test A/B')
 
 
 def mkt_02():
@@ -122,8 +127,84 @@ def preparer_mkt02():
     return f'liste « {LISTE} » (5 contacts, Moussa désinscrit, Ibrahima en liste noire) et modèle prêts'
 
 
-CAPSULES = {'MKT-01': mkt_01, 'MKT-02': mkt_02}
-PREPARATIONS = {'MKT-01': preparer_mkt01, 'MKT-02': preparer_mkt02}
+# MKT-03 : la liste a grandi (37 clients fictifs de plus) et la campagne « Douceurs » est marquée comme envoyée,
+# avec des résultats écrits par l'API (aucun e-mail ne part : les « envois » sont de simples lignes de suivi).
+AUTRES = ['Fatou Diop', 'Cheikh Ndiaye', 'Khady Faye', 'Ousmane Diallo', 'Ndèye Gueye', 'Abdoulaye Sy', 'Coumba Thiam',
+          'Mamadou Ba', 'Astou Mbaye', 'Babacar Cissé', 'Rokhaya Kane', 'Modou Seck', 'Dieynaba Sall', 'Pape Niang',
+          'Seynabou Diouf', 'Alioune Camara', 'Maimouna Touré', 'Lamine Dieng', 'Binta Sarr', 'Saliou Mbengue',
+          'Yacine Ndour', 'Ibou Wade', 'Adja Fall', 'Omar Diagne', 'Penda Sène', 'Malick Gaye', 'Aminata Kébé',
+          'Serigne Lo', 'Nogaye Diatta', 'Assane Badji', 'Oumou Bâ', 'Thierno Sow', 'Sokhna Mané', 'Amadou Tall',
+          'Marième Cissé', 'Idrissa Ndao', 'Daba Faye']
+SUJET = "Douceurs de fin d'année au comptoir Médina"
+TITRE = "Les douceurs de fin d'année"
+MESSAGE = ("Pour les fêtes, le comptoir Médina prépare du thiakry, des fatayas et des gâteaux à partager. "
+           "Commandez avant le 30 décembre : nous vous les gardons au comptoir.")
+BOUTIQUE = 'https://edu-correction-les-delices-de-maimouna.odoo.com/shop'
+ENVOI = '2026-12-16 10:00:00'  # date (UTC) affichée pour l'envoi fictif
+
+
+def adresse(nom):
+    import unicodedata
+    simple = unicodedata.normalize('NFKD', nom).encode('ascii', 'ignore').decode().lower()
+    return simple.replace(' ', '.') + '@' + DOMAINE
+
+
+def mkt_03():
+    # MKT-03 lit les résultats de la campagne et regarde l'onglet Tests A/B d'une copie. État de départ : la liste de
+    # MKT-01 agrandie, la campagne « Douceurs » envoyée (fictivement) avec ses résultats, aucune autre campagne.
+    campagnes()
+    return preparer_mkt03()
+
+
+def preparer_mkt03():
+    if not (OUI or PREPARER):
+        return 'liste agrandie et campagne « envoyée » à préparer'
+    preparer_mkt02()
+    liste = chercher('mailing.list', [['name', '=', LISTE]])
+    for nom in AUTRES:
+        if not chercher('mailing.contact', [['email', '=', adresse(nom)]]):
+            odoo('mailing.contact', 'create', {'name': nom, 'email': adresse(nom), 'list_ids': [[6, 0, liste]]})
+    if chercher('mailing.mailing', [['subject', '=', SUJET], ['state', '=', 'done']]):
+        return 'déjà prête'
+    corps = json.loads((ICI / 'formations' / 'marketing' / 'modele-maimouna.json').read_text())['body_arch']
+    corps = corps.replace('Votre titre', TITRE).replace('Votre message.', MESSAGE)
+    modele = odoo('ir.model', 'search', [['model', '=', 'mailing.list']])
+    m = odoo('mailing.mailing', 'create', {
+        'subject': SUJET, 'preview': 'Thiakry, fatayas et gâteaux de fête : commandez avant le 30.',
+        'mailing_model_id': modele[0], 'contact_list_ids': [[6, 0, liste]], 'body_arch': corps, 'body_html': corps},
+        context={'lang': 'fr_FR'})
+    lien = odoo('link.tracker', 'create', {'url': BOUTIQUE, 'title': 'VOIR LA BOUTIQUE', 'mass_mailing_id': m})
+    contacts = odoo('mailing.contact', 'search_read', [['list_ids', 'in', liste]], fields=['email'], order='id')
+    exclus = {f'moussa.ndoye@{DOMAINE}': 'mail_optout', f'ibrahima.fall@{DOMAINE}': 'mail_bl'}
+    envoyes = [c for c in contacts if c['email'] not in exclus]
+    # 40 envois : 2 rebonds, 38 reçus dont 24 ouverts, 9 clics sur le bouton, 3 réponses
+    for i, c in enumerate(contacts):
+        t = {'mass_mailing_id': m, 'model': 'mailing.contact', 'res_id': c['id'], 'email': c['email'], 'trace_type': 'mail'}
+        if c['email'] in exclus:
+            t.update(trace_status='cancel', failure_type=exclus[c['email']])
+        else:
+            n = envoyes.index(c)
+            t['sent_datetime'] = ENVOI
+            if n >= 38:
+                t.update(trace_status='bounce', failure_type='mail_bounce')
+                odoo('mailing.contact', 'write', [c['id']], {'message_bounce': 1})
+            elif n < 24:
+                t.update(trace_status='reply' if n < 3 else 'open', open_datetime='2026-12-16 1%d:%02d:00' % (n % 8 + 1, (n * 7) % 60))
+                if n < 3:
+                    t['reply_datetime'] = '2026-12-16 1%d:30:00' % (n + 2)
+                if n < 9:
+                    t['links_click_datetime'] = t['open_datetime']
+            else:
+                t['trace_status'] = 'sent'
+        trace = odoo('mailing.trace', 'create', t)
+        if t.get('links_click_datetime'):
+            odoo('link.tracker.click', 'create', {'link_id': lien, 'mailing_trace_id': trace, 'mass_mailing_id': m})
+    odoo('mailing.mailing', 'write', [m], {'state': 'done', 'sent_date': ENVOI}, context={'lang': 'fr_FR'})
+    return f'liste de {len(contacts)} contacts, campagne « {SUJET} » envoyée (fictivement) avec ses résultats'
+
+
+CAPSULES = {'MKT-01': mkt_01, 'MKT-02': mkt_02, 'MKT-03': mkt_03}
+PREPARATIONS = {'MKT-01': preparer_mkt01, 'MKT-02': preparer_mkt02, 'MKT-03': preparer_mkt03}
 
 if __name__ == '__main__':
     code = next((a for a in sys.argv[1:] if not a.startswith('--')), '')
