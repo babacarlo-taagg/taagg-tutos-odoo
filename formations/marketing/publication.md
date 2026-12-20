@@ -18,3 +18,21 @@ désinscrire un client avec son motif, et mettre une adresse en liste noire.
 1:31 3. Respecter le refus
 2:27 Les pièges à éviter
 2:59 Récapitulatif
+
+## MKT-02 · Écrire et envoyer une campagne e-mail (2:56) — 🎙 prête, en attente du lien Drive
+
+**Titre** : MKT-02 · Écrire et envoyer une campagne e-mail (vidéo)
+
+**Description** : Vidéo de 3 min : partir d'un modèle, choisir le sujet et la liste de destinataires, écrire
+le message, s'envoyer un essai, puis planifier l'envoi.
+
+**Section** : 1. Email Marketing
+
+**Chapitres**
+0:00 Introduction
+0:21 1. Partir d'un modèle
+0:39 2. Le sujet et les destinataires
+1:05 3. Écrire le message
+1:29 4. Tester, puis planifier
+2:07 Les pièges à éviter
+2:30 Récapitulatif

@@ -17,6 +17,7 @@ prononciation:
   Thiakry: tiakri
   Fataya: fataya
   fatayas: fatayas
+  Tester: Testé
 fin:
   message: "Prochaine capsule : lire les résultats d'une campagne"
   lien: taagg-gui.com
@@ -102,7 +103,8 @@ etapes:
   # ------------------------------------------------------------------ partie 4 : tester puis planifier
   - partie: "4. Tester, puis planifier"
     texte: >
-      Avant tout envoi, un essai. Cliquez sur Tester : Odoo propose votre propre adresse. Envoyer le test.
+      Avant d'envoyer, faites toujours un essai. Cliquez sur le bouton Tester : Odoo propose votre propre adresse.
+      Puis, Envoyer le test.
     actions:
       - bouton: Tester
       - attendre: 1.5
