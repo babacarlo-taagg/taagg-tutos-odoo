@@ -1,0 +1,162 @@
+# MKT-04 · Un parcours de bienvenue automatique [E]
+# État de départ (`python3 formations/marketing/etat-depart.py MKT-04 --oui`) : la liste « Clients fidèles Médina »
+#   (contacts @example.com) ; le filtre favori « Clients fidèles Médina » (contacts de la liste) ; les deux e-mails du
+#   parcours, préparés par l'API : « Bienvenue chez Les Délices de Maïmouna » et « Votre douceur de bienvenue vous
+#   attend » ; aucune campagne automatisée.
+# Ce que la capsule crée : la campagne automatisée « Bienvenue au comptoir Médina » (e-mail de bienvenue, puis relance
+#   à 3 jours si pas ouvert), restée à l'état Nouveau : elle n'est JAMAIS lancée, aucun e-mail ne part. Le script la
+#   retire juste après le tournage.
+titre: "Un parcours de bienvenue automatique"
+sous_titre: Formation Marketing Odoo · MKT-04
+depart: /odoo/marketing-automation
+voix:
+  moteur: elevenlabs
+  vitesse: 1.0
+prononciation:
+  TAAGG: Tag
+  Fataya: fataya
+fin:
+  message: "Prochaine capsule : tester le parcours et mesurer ce qu'il rapporte"
+  lien: taagg-gui.com
+
+etapes:
+  # ------------------------------------------------------------------ introduction
+  - chapitre: Introduction
+    texte: >
+      Bonjour. Chaque semaine, de nouveaux clients s'inscrivent à la liste du comptoir Médina. Leur écrire un par un,
+      c'est long, et on oublie.
+    actions:
+      - attendre: 1
+  - texte: >
+      Aujourd'hui, nous construisons un parcours automatique : un e-mail de bienvenue dès l'inscription, puis une
+      relance trois jours plus tard pour ceux qui ne l'ont pas ouvert. Ce module, Marketing Automation, fait partie
+      d'Odoo Enterprise.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 1 : la campagne
+  - partie: "1. Créer la campagne"
+    texte: "Dans Marketing Automation, cliquez sur Nouveau. Partir de zéro, puis Créer une campagne."
+    actions:
+      - bouton: Nouveau
+      - attendre: 2
+      - surligner: '.modal .o_ma_campaign_picker_active'
+        duree: 1.5
+      - cliquer: '.modal-footer button.btn-primary'
+      - attendre: 2.5
+  - texte: "Donnez-lui un nom : Bienvenue au comptoir Médina."
+    actions:
+      - champ: title
+        taper: Bienvenue au comptoir Médina
+  - texte: >
+      La cible : qui entre dans le parcours ? Choisissez Contact de la liste de diffusion.
+    actions:
+      - choisir: {champ: model_id, valeur: Contact de la liste}
+      - attendre: 1.5
+  - texte: >
+      Puis le filtre favori Clients fidèles Médina : seuls les contacts de cette liste entreront. Chaque nouveau client
+      inscrit sur la liste rejoindra le parcours tout seul.
+    actions:
+      - cliquer: '.o_field_widget[name=mailing_filter_id] input'
+      - attendre: 1
+      - cliquer: '.o-autocomplete--dropdown-item:has-text("Clients fidèles"), .dropdown-item:has-text("Clients fidèles")'
+      - attendre: 1.5
+      - surligner_champ: domain
+        duree: 2
+
+  # ------------------------------------------------------------------ partie 2 : la bienvenue
+  - partie: "2. L'e-mail de bienvenue"
+    texte: >
+      Cliquez sur Ajouter une nouvelle activité. Nommez-la : E-mail de bienvenue.
+    actions:
+      - bouton: Ajouter une nouvelle activité
+      - attendre: 2.5
+      - champ: name
+        taper: E-mail de bienvenue
+  - texte: >
+      Le modèle d'e-mail : Bienvenue chez Les Délices de Maïmouna. Il a été écrit à l'avance, comme une campagne
+      ordinaire.
+    actions:
+      - choisir: {champ: mass_mailing_id, valeur: Bienvenue chez}
+      - attendre: 1
+  - texte: >
+      Déclencher zéro heure après le début du flux : le client le reçoit dès son arrivée. Enregistrez et fermez.
+    actions:
+      - surligner_champ: interval_number
+        duree: 1.5
+      - surligner_champ: trigger_type
+        duree: 1.5
+      - cliquer: '.modal-footer button:has-text("Enregistrer & Fermer")'
+      - attendre: 2.5
+
+  # ------------------------------------------------------------------ partie 3 : la relance
+  - partie: "3. La relance s'il n'a pas ouvert"
+    texte: >
+      Sous la carte, chaque icône ajoute une suite selon ce que le client a fait. L'enveloppe rouge : Pas ouvert.
+    actions:
+      - surligner: 'i.o_add_child_activity[title="Pas ouvert"]'
+        duree: 2
+      - cliquer: 'i.o_add_child_activity[title="Pas ouvert"]'
+      - attendre: 2.5
+  - texte: >
+      Nommez-la : Relance à 3 jours. Le modèle : Votre douceur de bienvenue vous attend, avec un fataya offert.
+    actions:
+      - champ: name
+        taper: Relance à 3 jours
+      - choisir: {champ: mass_mailing_id, valeur: Votre douceur}
+      - attendre: 1
+  - texte: >
+      Déclencher trois jours après. Le résumé le dit en clair : si le premier e-mail n'a pas été ouvert, la relance
+      part. Enregistrez et fermez.
+    actions:
+      - champ: interval_number
+        taper: "3"
+      - cliquer: '.modal .o_field_widget[name=interval_type] input'
+      - attendre: 0.8
+      - cliquer: '.o_select_menu_item:has-text("Jours")'
+      - attendre: 1
+      - surligner: '.modal .o_field_widget[name=activity_summary]'
+        duree: 2.5
+      - cliquer: '.modal-footer button:has-text("Enregistrer & Fermer")'
+      - attendre: 2.5
+  - texte: >
+      Voici le parcours : la bienvenue tout de suite, puis la relance à trois jours, seulement pour ceux qui n'ont pas
+      ouvert.
+    actions:
+      - surligner: '.o_field_widget[name=marketing_activity_ids]'
+        duree: 3
+  - texte: >
+      Le bouton Lancer démarre le parcours pour de vrai. Nous ne le touchons pas encore : dans la prochaine capsule,
+      nous le testerons d'abord.
+    actions:
+      - surligner: 'button[name=action_start_campaign]'
+        duree: 2.5
+
+  # ------------------------------------------------------------------ pièges
+  - partie: "Les pièges à éviter"
+    texte: >
+      Trois pièges fréquents. Premier piège : la mauvaise cible. Avec la cible Contact, ce sont tous les contacts de
+      l'entreprise qui reçoivent le parcours : choisissez la liste.
+    actions:
+      - attendre: 1
+  - texte: >
+      Deuxième piège : relancer trop vite, ou trop souvent. Une relance après quelques jours suffit.
+    actions:
+      - attendre: 1
+  - texte: >
+      Troisième piège : lancer sans tester. Une fois lancé, le parcours écrit tout seul à chaque nouveau client.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ récapitulatif
+  - partie: "Récapitulatif"
+    texte: >
+      À retenir. Une campagne automatisée a une cible et un filtre. Chaque activité est un e-mail, avec un délai et un
+      déclencheur. Et les icônes sous une carte ajoutent une suite : ouvert, pas ouvert, cliqué.
+    actions:
+      - attendre: 1.5
+  - texte: >
+      Exercice : ajoutez au parcours une troisième activité, un e-mail de remerciement pour ceux qui ont cliqué. À
+      bientôt.
+    actions:
+      - attendre: 1.5

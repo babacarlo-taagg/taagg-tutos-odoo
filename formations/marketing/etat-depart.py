@@ -81,9 +81,10 @@ def preparer_mkt01():
 
 
 def campagnes():
-    # MKT-02 et suivantes : les campagnes créées à l'écran (jamais le modèle). Une campagne planifiée est d'abord
-    # annulée, pour qu'aucun e-mail ne parte.
-    ids = chercher('mailing.mailing', [['subject', '!=', MODELE]])
+    # MKT-02 et suivantes : les campagnes créées à l'écran (jamais le modèle ni les e-mails du parcours). Une campagne
+    # planifiée est d'abord annulée, pour qu'aucun e-mail ne parte.
+    parcours()
+    ids = chercher('mailing.mailing', [['subject', 'not in', [MODELE] + [p[0] for p in PARCOURS]]])
     if ids and OUI:
         planifiees = odoo('mailing.mailing', 'search', [['id', 'in', ids], ['state', '=', 'in_queue']])
         if planifiees:
@@ -203,8 +204,58 @@ def preparer_mkt03():
     return f'liste de {len(contacts)} contacts, campagne « {SUJET} » envoyée (fictivement) avec ses résultats'
 
 
-CAPSULES = {'MKT-01': mkt_01, 'MKT-02': mkt_02, 'MKT-03': mkt_03}
-PREPARATIONS = {'MKT-01': preparer_mkt01, 'MKT-02': preparer_mkt02, 'MKT-03': preparer_mkt03}
+# MKT-04 : le parcours de bienvenue (Marketing Automation). Ses deux e-mails et le filtre favori sur la liste sont
+# préparés par l'API ; la campagne automatisée est construite à l'écran, jamais lancée.
+FILTRE = 'Clients fidèles Médina'
+PARCOURS = [('Bienvenue chez Les Délices de Maïmouna', 'Bienvenue parmi nos clients fidèles',
+             'Merci de nous suivre. Chaque mois, nous vous écrirons pour nos nouveautés et nos douceurs de saison, '
+             'jamais plus.'),
+            ('Votre douceur de bienvenue vous attend', 'Une douceur vous attend au comptoir',
+             'Passez au comptoir Médina avec ce message : un fataya vous est offert pour votre première commande.')]
+ACTIVITES = ['E-mail de bienvenue', 'Relance à 3 jours']
+
+
+def parcours():
+    # les campagnes automatisées créées à l'écran (jamais lancées), leur campagne de suivi et les sources des activités
+    ids = chercher('marketing.campaign', [])
+    if ids and OUI:
+        lancees = odoo('marketing.campaign', 'search', [['id', 'in', ids], ['state', '=', 'running']])
+        if lancees:
+            odoo('marketing.campaign', 'action_stop', lancees)
+    noms = [c['title'] for c in odoo('marketing.campaign', 'read', ids, fields=['title'])] if ids else []
+    retirer('marketing.campaign', ids, 'campagne(s) automatisée(s)')
+    if noms:
+        retirer('utm.campaign', chercher('utm.campaign', [['name', 'in', noms]]), 'campagne(s) de suivi')
+    retirer('utm.source', chercher('utm.source', [['name', 'in', ACTIVITES]]), 'source(s) des activités')
+
+
+def mkt_04():
+    # MKT-04 construit à l'écran la campagne automatisée « Bienvenue au comptoir Médina » (cible : contacts de la
+    # liste, filtre favori) : un e-mail de bienvenue, puis une relance à 3 jours s'il n'est pas ouvert. Jamais lancée.
+    campagnes()
+    return preparer_mkt04()
+
+
+def preparer_mkt04():
+    if not (OUI or PREPARER):
+        return 'liste, filtre favori et e-mails du parcours à préparer si absents'
+    preparer_mkt02()
+    contact = odoo('ir.model', 'search', [['model', '=', 'mailing.contact']])
+    if not chercher('mailing.filter', [['name', '=', FILTRE]]):
+        odoo('mailing.filter', 'create', {'name': FILTRE, 'mailing_model_id': contact[0],
+                                          'mailing_domain': f'[("list_ids.name", "=", "{LISTE}")]'})
+    corps = json.loads((ICI / 'formations' / 'marketing' / 'modele-maimouna.json').read_text())['body_arch']
+    for sujet, titre, message in PARCOURS:
+        if not chercher('mailing.mailing', [['subject', '=', sujet]]):
+            b = corps.replace('Votre titre', titre).replace('Votre message.', message)
+            odoo('mailing.mailing', 'create', {'subject': sujet, 'mailing_model_id': contact[0],
+                                               'use_in_marketing_automation': True, 'body_arch': b, 'body_html': b},
+                 context={'lang': 'fr_FR'})
+    return 'liste, filtre favori « Clients fidèles Médina » et les deux e-mails du parcours prêts ; aucune campagne automatisée'
+
+
+CAPSULES = {'MKT-01': mkt_01, 'MKT-02': mkt_02, 'MKT-03': mkt_03, 'MKT-04': mkt_04}
+PREPARATIONS = {'MKT-01': preparer_mkt01, 'MKT-02': preparer_mkt02, 'MKT-03': preparer_mkt03, 'MKT-04': preparer_mkt04}
 
 if __name__ == '__main__':
     code = next((a for a in sys.argv[1:] if not a.startswith('--')), '')
