@@ -2,7 +2,7 @@
 
 Cours taagg-school.com : Bloc 8 — Marketing & Helpdesk (cours 237).
 
-## MKT-01 · Une liste de diffusion propre (3:28) — 🎙 voix OK, à publier
+## MKT-01 · Une liste de diffusion propre (3:28) — 🎙 voix OK, leçon 3052 créée en brouillon (lien Drive du 20/12)
 
 **Titre** : MKT-01 · Une liste de diffusion propre (vidéo)
 
