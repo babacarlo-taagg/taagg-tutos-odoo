@@ -37,7 +37,7 @@ le message, s'envoyer un essai, puis planifier l'envoi.
 2:07 Les pièges à éviter
 2:30 Récapitulatif
 
-## MKT-03 · Lire les résultats d'une campagne (3:02) — 🎙 prête, en attente du lien Drive
+## MKT-03 · Lire les résultats d'une campagne (3:02) — brouillon créé le 20/12 (leçon 3054, Drive 1_O8-ReJ1veCU0TfbNQnwJS1S5bZT8JT4)
 
 **Titre** : MKT-03 · Lire les résultats d'une campagne (vidéo)
 
