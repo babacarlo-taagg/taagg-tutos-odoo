@@ -106,8 +106,8 @@ etapes:
       - choisir: {champ: mass_mailing_id, valeur: Votre douceur}
       - attendre: 1
   - texte: >
-      Déclencher trois jours après. Le résumé le dit en clair : si le premier e-mail n'a pas été ouvert, la relance
-      part. Enregistrez et fermez.
+      Mettez trois jours. Le résumé le dit clairement. Si le premier e-mail n'a pas été ouvert, la relance part.
+      Enregistrez et fermez.
     actions:
       - champ: interval_number
         taper: "3"

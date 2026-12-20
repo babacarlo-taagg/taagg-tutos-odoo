@@ -53,3 +53,21 @@ des clients derrière chaque chiffre, les rebonds, les clics sur les liens, et l
 1:26 3. Le test A/B sur le sujet
 2:10 Les pièges à éviter
 2:34 Récapitulatif
+
+## MKT-04 · Un parcours de bienvenue automatique (2:54) — 🎙 prête, en attente du lien Drive
+
+**Titre** : MKT-04 · Un parcours de bienvenue automatique (vidéo)
+
+**Description** : Vidéo de 3 min (Odoo Enterprise, Marketing Automation) : créer une campagne automatisée pour les
+contacts d'une liste, envoyer un e-mail de bienvenue dès l'inscription, puis une relance à 3 jours à ceux qui ne
+l'ont pas ouvert.
+
+**Section** : 2. Marketing Automation
+
+**Chapitres**
+0:00 Introduction
+0:26 1. Créer la campagne
+0:56 2. L'e-mail de bienvenue
+1:19 3. La relance s'il n'a pas ouvert
+2:04 Les pièges à éviter
+2:28 Récapitulatif
