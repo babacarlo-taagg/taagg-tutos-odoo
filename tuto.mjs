@@ -478,6 +478,13 @@ class Realisateur {
       if (typeof a.defiler === 'number') await p.mouse.wheel(0, a.defiler);
       else await p.locator(a.defiler).first().scrollIntoViewIfNeeded();
       await pause(500);
+    } else if ('marge_bas' in a) {
+      // Ajoute un espace vide en bas du formulaire, pour pouvoir remonter le bas de la fiche au-dessus des sous-titres.
+      await p.evaluate((px) => {
+        const e = document.querySelector('.o_form_sheet_bg') || document.querySelector('.o_content');
+        if (e) e.style.paddingBottom = px + 'px';
+      }, a.marge_bas);
+      await pause(200);
     } else if ('attendre' in a) {
       await pause(a.attendre * 1000);
     } else {

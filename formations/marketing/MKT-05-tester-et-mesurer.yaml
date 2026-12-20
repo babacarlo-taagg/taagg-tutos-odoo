@@ -1,0 +1,152 @@
+# MKT-05 · Tester le parcours et mesurer ce qu'il rapporte [E]
+# État de départ (`python3 formations/marketing/etat-depart.py MKT-05 --oui`) : le parcours de MKT-04 « Bienvenue au
+#   comptoir Médina » recréé par l'API, JAMAIS lancé ; le contact d'essai « Essai Formateur TAAGG » à l'adresse du
+#   compte formateur (formateur.tuto@taagg-gui.com), dans la liste ; la cliente fictive Awa Sarr (@example.com), son
+#   opportunité « Baptême : 40 fatayas et un gâteau » et son devis en brouillon (jamais envoyé), rattachés au parcours
+#   par les champs de suivi (campagne, support, source).
+# Ce que la capsule crée : un participant TEST sur le contact d'essai ; l'e-mail de bienvenue part vers le seul compte
+#   formateur. Le parcours n'est jamais lancé. Le script retire tout juste après le tournage.
+titre: "Tester le parcours et mesurer ce qu'il rapporte"
+sous_titre: Formation Marketing Odoo · MKT-05
+depart: /odoo/marketing-automation
+voix:
+  moteur: elevenlabs
+  vitesse: 1.0
+prononciation:
+  TAAGG: Tag
+  UTM: U T M
+fin:
+  message: "Prochaine capsule : le service client avec Helpdesk"
+  lien: taagg-gui.com
+
+etapes:
+  # ------------------------------------------------------------------ introduction
+  - chapitre: Introduction
+    texte: >
+      Bonjour. Le parcours de bienvenue du comptoir Médina est prêt, mais pas encore lancé. Avant qu'il écrive à de
+      vrais clients, on le teste.
+    actions:
+      - attendre: 1
+  - texte: >
+      Aujourd'hui : tester le parcours, suivre ses participants, puis voir ce qu'il rapporte en ventes. Marketing
+      Automation fait partie d'Odoo Enterprise.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 1 : le test
+  - partie: "1. Tester le parcours"
+    texte: "Ouvrez la campagne Bienvenue au comptoir Médina, et cliquez sur Lancer un test."
+    actions:
+      - cliquer: '.o_kanban_record:has-text("Bienvenue")'
+      - attendre: 2.5
+      - bouton: Lancer un test
+      - attendre: 2
+  - texte: >
+      Choisissez un contact d'essai, avec votre propre adresse. Ici : Essai Formateur TAAGG. Puis Lancer.
+    actions:
+      - champ: resource_ref
+        taper: Essai Formateur
+      - attendre: 1
+      - cliquer: '.o-autocomplete--dropdown-item:has-text("Essai Formateur")'
+      - attendre: 0.8
+      - cliquer: '.modal-footer button.btn-primary'
+      - attendre: 3
+  - texte: >
+      Le bandeau Tester le rappelle : c'est un essai. L'e-mail de bienvenue est planifié. En test, on n'attend pas :
+      le bouton lecture l'envoie tout de suite.
+    actions:
+      - surligner: '.o_field_widget[name=resource_ref]'
+        duree: 2
+      - cliquer: 'button[name=action_execute]'
+      - attendre: 3
+  - texte: >
+      L'e-mail est traité : il est arrivé dans notre boîte. Et la relance apparaît, planifiée trois jours plus tard,
+      au cas où il ne serait pas ouvert.
+    actions:
+      - surligner: '.o_field_widget[name=trace_ids]'
+        duree: 3
+
+  # ------------------------------------------------------------------ partie 2 : les participants
+  - partie: "2. Suivre les participants"
+    texte: >
+      Revenons à la campagne. Le bouton Tests liste les essais. Une fois le parcours lancé, un bouton Participants
+      montrera chaque client, et l'étape où il en est.
+    actions:
+      - cliquer: '.breadcrumb-item a:has-text("Bienvenue")'
+      - attendre: 2.5
+      - surligner: 'button.oe_stat_button:has-text("Tests")'
+        duree: 2.5
+  - texte: >
+      Sur chaque carte, les chiffres se remplissent : envoyés, ouverts, cliqués, répondus. Quand le test est bon, et
+      seulement là, on clique sur Lancer.
+    actions:
+      - surligner: '.o_ma_card'
+        duree: 2.5
+      - surligner: 'button[name=action_start_campaign]'
+        duree: 2
+
+  # ------------------------------------------------------------------ partie 3 : ce qu'il rapporte
+  - partie: "3. Ce que le parcours rapporte"
+    texte: >
+      Quelques semaines après le lancement, Awa Sarr, arrivée par ce parcours, demande des fatayas et un gâteau pour un
+      baptême. Allons dans le CRM.
+    actions:
+      - aller: /odoo/crm
+      - attendre: 2.5
+      - surligner: '.o_kanban_record:has-text("Baptême : 40")'
+        duree: 2
+  - texte: "Ouvrez l'opportunité, puis son devis."
+    actions:
+      - cliquer: '.o_kanban_record:has-text("Baptême : 40")'
+      - attendre: 2.5
+      - cliquer: 'button.oe_stat_button:has-text("Devis")'
+      - attendre: 2.5
+  - texte: >
+      Dans Autres informations, la partie Suivi : la campagne Bienvenue au comptoir Médina, le support E-mail, et la
+      source, l'e-mail de bienvenue. Odoo a gardé la trace d'où vient la vente.
+    actions:
+      - onglet: Autres informations
+      - attendre: 1
+      - marge_bas: 320
+      - defiler: 600
+      - surligner_champ: campaign_id
+        duree: 1.5
+      - surligner_champ: medium_id
+        duree: 1.5
+      - surligner_champ: source_id
+        duree: 1.5
+  - texte: >
+      Ces trois champs, campagne, support et source, s'appellent le suivi U T M. Ils disent quelle campagne a rapporté
+      quoi, et où mettre ses efforts.
+    actions:
+      - attendre: 1.5
+
+  # ------------------------------------------------------------------ pièges
+  - partie: "Les pièges à éviter"
+    texte: >
+      Trois pièges fréquents. Premier piège : tester avec l'adresse d'un vrai client. Utilisez toujours un contact
+      d'essai à votre adresse.
+    actions:
+      - attendre: 1
+  - texte: >
+      Deuxième piège : lancer, puis oublier. Regardez les chiffres du parcours chaque semaine.
+    actions:
+      - attendre: 1
+  - texte: >
+      Troisième piège : effacer la campagne d'une piste ou d'un devis. Sans elle, on ne sait plus ce que le marketing
+      a rapporté.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ récapitulatif
+  - partie: "Récapitulatif"
+    texte: >
+      À retenir. Lancer un test, sur un contact d'essai, avant de lancer pour de vrai. Les participants montrent où en
+      est chaque client. Et le suivi U T M relie chaque vente à la campagne qui l'a amenée.
+    actions:
+      - attendre: 1.5
+  - texte: >
+      Exercice : testez votre parcours sur votre propre adresse, puis ouvrez un devis et retrouvez sa campagne. À
+      bientôt.
+    actions:
+      - attendre: 1.5

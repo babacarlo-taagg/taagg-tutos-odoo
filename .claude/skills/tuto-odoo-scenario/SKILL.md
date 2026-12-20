@@ -79,6 +79,7 @@ etapes:
 | `selectionner: {dans: '<sélecteur>', option: est défini}` | liste déroulante classique (`<select>`) : opérateur d'une condition… |
 | `touche: Escape` | appuie sur une touche |
 | `defiler: 400` ou `defiler: '<sélecteur>'` | fait défiler la page |
+| `marge_bas: 300` | ajoute un espace vide en bas du formulaire : à mettre avant `defiler` quand le bas d'une fiche reste caché sous les sous-titres |
 | `attendre: 1.5` | pause (secondes) |
 
 Le curseur glisse comme une main, chaque clic fait une onde verte : pas besoin d'en rajouter.

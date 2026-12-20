@@ -216,7 +216,12 @@ ACTIVITES = ['E-mail de bienvenue', 'Relance à 3 jours']
 
 
 def parcours():
-    # les campagnes automatisées créées à l'écran (jamais lancées), leur campagne de suivi et les sources des activités
+    # les campagnes automatisées créées à l'écran (jamais lancées), leur campagne de suivi et les sources des activités ;
+    # pour MKT-05 : le devis et la piste rattachés au parcours, la cliente fictive et le contact d'essai du formateur
+    retirer('sale.order', chercher('sale.order', [['partner_id.email', '=like', f'%@{DOMAINE}']]), 'devis')
+    retirer('crm.lead', chercher('crm.lead', [['email_from', '=like', f'%@{DOMAINE}']]), 'piste(s)')
+    retirer('res.partner', chercher('res.partner', [['email', '=like', f'%@{DOMAINE}']]), 'cliente(s) fictive(s)')
+    retirer('mailing.contact', chercher('mailing.contact', [['email', '=', ESSAI[1]]]), "contact d'essai")
     ids = chercher('marketing.campaign', [])
     if ids and OUI:
         lancees = odoo('marketing.campaign', 'search', [['id', 'in', ids], ['state', '=', 'running']])
@@ -254,8 +259,61 @@ def preparer_mkt04():
     return 'liste, filtre favori « Clients fidèles Médina » et les deux e-mails du parcours prêts ; aucune campagne automatisée'
 
 
-CAPSULES = {'MKT-01': mkt_01, 'MKT-02': mkt_02, 'MKT-03': mkt_03, 'MKT-04': mkt_04}
-PREPARATIONS = {'MKT-01': preparer_mkt01, 'MKT-02': preparer_mkt02, 'MKT-03': preparer_mkt03, 'MKT-04': preparer_mkt04}
+# MKT-05 : le parcours de MKT-04 recréé par l'API (jamais lancé), un contact d'essai à l'adresse du compte formateur
+# (seule adresse qui reçoit le test), et une piste + un devis (brouillon, jamais envoyé) rattachés au parcours par
+# les champs de suivi (campagne, source, support), pour une cliente fictive @example.com.
+ESSAI = ('Essai Formateur TAAGG', 'formateur.tuto@taagg-gui.com')
+CAMPAGNE_AUTO = 'Bienvenue au comptoir Médina'
+
+
+def mkt_05():
+    # MKT-05 lance un TEST du parcours sur le contact d'essai (un seul e-mail, vers le compte formateur), suit le
+    # participant, puis montre la piste et le devis rattachés au parcours. Le parcours n'est jamais lancé.
+    campagnes()
+    return preparer_mkt05()
+
+
+def preparer_mkt05():
+    if not (OUI or PREPARER):
+        return "parcours, contact d'essai, piste et devis à préparer"
+    preparer_mkt04()
+    fr = {'lang': 'fr_FR'}
+    liste = chercher('mailing.list', [['name', '=', LISTE]])
+    if not chercher('mailing.contact', [['email', '=', ESSAI[1]]]):
+        odoo('mailing.contact', 'create', {'name': ESSAI[0], 'email': ESSAI[1], 'list_ids': [[6, 0, liste]]})
+    if chercher('marketing.campaign', [['title', '=', CAMPAGNE_AUTO]]):
+        return 'déjà prête'
+    contact = odoo('ir.model', 'search', [['model', '=', 'mailing.contact']])
+    filtre = odoo('mailing.filter', 'search_read', [['name', '=', FILTRE]], fields=['mailing_domain'])[0]
+    c = odoo('marketing.campaign', 'create', {
+        'title': CAMPAGNE_AUTO, 'name': CAMPAGNE_AUTO, 'model_id': contact[0], 'mailing_filter_id': filtre['id'],
+        'domain': filtre['mailing_domain']}, context=fr)
+    mails = [odoo('mailing.mailing', 'search', [['subject', '=', p[0]]])[0] for p in PARCOURS]
+    a1 = odoo('marketing.activity', 'create', {'campaign_id': c, 'name': ACTIVITES[0], 'activity_type': 'email',
+                                               'mass_mailing_id': mails[0], 'interval_number': 0,
+                                               'interval_type': 'hours', 'trigger_type': 'begin'}, context=fr)
+    odoo('marketing.activity', 'create', {'campaign_id': c, 'name': ACTIVITES[1], 'activity_type': 'email',
+                                          'mass_mailing_id': mails[1], 'interval_number': 3, 'interval_type': 'days',
+                                          'trigger_type': 'mail_not_open', 'parent_id': a1}, context=fr)
+    suivi = odoo('marketing.activity', 'read', [a1], fields=['source_id', 'utm_campaign_id'])[0]
+    email = odoo('utm.medium', 'search', [['name', '=', 'Email']])
+    utm = {'campaign_id': suivi['utm_campaign_id'][0], 'source_id': suivi['source_id'][0], 'medium_id': email[0]}
+    awa = odoo('res.partner', 'create', {'name': 'Awa Sarr', 'email': f'awa.sarr@{DOMAINE}'})
+    piste = odoo('crm.lead', 'create', dict(utm, name='Baptême : 40 fatayas et un gâteau', partner_id=awa,
+                                    email_from=f'awa.sarr@{DOMAINE}', type='opportunity', expected_revenue=30339, iap_enrich_done=True),
+         context=fr)
+    fataya = odoo('product.product', 'search', [['name', '=', 'Fataya'], ['sale_ok', '=', True]], limit=1)
+    gateau = odoo('product.product', 'search', [['name', '=', "Gâteau d'anniversaire"], ['sale_ok', '=', True]],
+                  limit=1, context=fr)
+    odoo('sale.order', 'create', dict(utm, partner_id=awa, opportunity_id=piste, order_line=[
+        [0, 0, {'product_id': fataya[0], 'product_uom_qty': 40}], [0, 0, {'product_id': gateau[0], 'product_uom_qty': 1}]]),
+         context=fr)
+    return "parcours « Bienvenue au comptoir Médina » (jamais lancé), contact d'essai, piste et devis d'Awa Sarr prêts"
+
+
+CAPSULES = {'MKT-01': mkt_01, 'MKT-02': mkt_02, 'MKT-03': mkt_03, 'MKT-04': mkt_04, 'MKT-05': mkt_05}
+PREPARATIONS = {'MKT-01': preparer_mkt01, 'MKT-02': preparer_mkt02, 'MKT-03': preparer_mkt03, 'MKT-04': preparer_mkt04,
+                'MKT-05': preparer_mkt05}
 
 if __name__ == '__main__':
     code = next((a for a in sys.argv[1:] if not a.startswith('--')), '')
