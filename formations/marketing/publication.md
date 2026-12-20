@@ -71,3 +71,21 @@ l'ont pas ouvert.
 1:19 3. La relance s'il n'a pas ouvert
 2:04 Les pièges à éviter
 2:28 Récapitulatif
+
+## MKT-05 · Tester le parcours et mesurer ce qu'il rapporte (2:54) — ☐ à publier
+
+**Titre** : MKT-05 · Tester le parcours et mesurer ce qu'il rapporte (vidéo)
+
+**Description** : Vidéo de 3 min (Odoo Enterprise, Marketing Automation, CRM, Ventes) : lancer un test du parcours
+sur un contact d'essai, suivre les participants, puis retrouver sur un devis la campagne, le support et la source
+qui ont amené la vente (le suivi UTM).
+
+**Section** : 2. Marketing Automation (après MKT-04)
+
+**Chapitres**
+0:00 Introduction
+0:22 1. Tester le parcours
+1:00 2. Suivre les participants
+1:20 3. Ce que le parcours rapporte
+2:04 Les pièges à éviter
+2:28 Récapitulatif
