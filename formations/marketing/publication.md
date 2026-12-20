@@ -19,7 +19,7 @@ désinscrire un client avec son motif, et mettre une adresse en liste noire.
 2:27 Les pièges à éviter
 2:59 Récapitulatif
 
-## MKT-02 · Écrire et envoyer une campagne e-mail (2:56) — brouillon créé le 20/12 (leçon 3053, Drive 14cpX0kj5oPj6R3k4RYigBliZ3JWqw4pP)
+## MKT-02 · Écrire et envoyer une campagne e-mail (2:56) — ✅ publiée le 20/12 (leçon 3053, questions 3050 à 3052)
 
 **Titre** : MKT-02 · Écrire et envoyer une campagne e-mail (vidéo)
 
