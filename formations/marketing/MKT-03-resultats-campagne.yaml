@@ -137,7 +137,7 @@ etapes:
         taper: "Thiakry et fatayas pour vos fêtes"
       - attendre: 0.5
   - texte: >
-      Odoo enverra chaque sujet à vingt pour cent des clients. Le vingt-trois, le sujet le plus ouvert partira
+      Chaque sujet partira vers vingt pour cent des clients. Le vingt-trois, le sujet le plus ouvert partira
       automatiquement vers tous les autres.
     actions:
       - surligner_champ: subject

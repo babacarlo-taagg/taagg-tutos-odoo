@@ -36,3 +36,20 @@ le message, s'envoyer un essai, puis planifier l'envoi.
 1:29 4. Tester, puis planifier
 2:07 Les pièges à éviter
 2:30 Récapitulatif
+
+## MKT-03 · Lire les résultats d'une campagne (3:02) — 🎙 prête, en attente du lien Drive
+
+**Titre** : MKT-03 · Lire les résultats d'une campagne (vidéo)
+
+**Description** : Vidéo de 3 min : les chiffres clés d'une campagne (reçus, ouverts, cliqués, répondus), la liste
+des clients derrière chaque chiffre, les rebonds, les clics sur les liens, et le test A/B pour choisir le meilleur sujet.
+
+**Section** : 1. Email Marketing
+
+**Chapitres**
+0:00 Introduction
+0:20 1. Les chiffres clés
+0:54 2. Qui a ouvert, qui a cliqué
+1:26 3. Le test A/B sur le sujet
+2:10 Les pièges à éviter
+2:34 Récapitulatif
