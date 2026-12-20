@@ -54,7 +54,7 @@ des clients derrière chaque chiffre, les rebonds, les clics sur les liens, et l
 2:10 Les pièges à éviter
 2:34 Récapitulatif
 
-## MKT-04 · Un parcours de bienvenue automatique (2:54) — brouillon créé le 20/12 (leçon 3055, Drive 1wvSyr_EIBfd3kf_8qmkbVivOm1yzniVk)
+## MKT-04 · Un parcours de bienvenue automatique (2:54) — ✅ publiée le 20/12 (leçon 3055, questions 3056 à 3058)
 
 **Titre** : MKT-04 · Un parcours de bienvenue automatique (vidéo)
 
