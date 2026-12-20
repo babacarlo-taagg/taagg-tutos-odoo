@@ -14,7 +14,7 @@ Base de tournage : « Les Délices de Maïmouna » — Odoo 19 Enterprise, **par
 > (Enterprise), comme dans la formation Comptabilité.
 
 Fil rouge : Maïmouna veut faire revenir les clients du **Comptoir Médina** (bloc 7) : une liste de clients fidèles,
-une lettre « Nouveautés de Tabaski », un parcours de bienvenue automatique, puis un service client pour les
+une lettre « Douceurs de fin d'année », un parcours de bienvenue automatique, puis un service client pour les
 réclamations de la boutique en ligne. Capsules de **3 à 5 minutes**, même squelette que le POS : introduction ·
 parties numérotées · 3 pièges · récapitulatif · exercice. Voix de Babacar, même vitesse.
 
@@ -25,7 +25,7 @@ Avancement : ☐ à écrire · 📝 scénario écrit · ✎ brouillon muet OK ·
 | Code | Capsule | Ce qu'on apprend | Écrans | Section | État |
 |---|---|---|---|---|---|
 | MKT-01 | Une liste de diffusion propre | créer la liste « Clients fidèles Médina » ; ajouter et importer des contacts ; le consentement et la désinscription (loi sénégalaise sur les données personnelles) ; la liste noire | Email Marketing › Listes, Contacts | 1 | ✅ 3:28 (publiée le 20/12, leçon 3052, 3 questions) |
-| MKT-02 | Écrire et envoyer une campagne e-mail | une campagne depuis un modèle ; objet, aperçu, blocs, bouton vers la boutique ; l'envoi de test ; programmer l'envoi | Email Marketing › Campagnes | 1 | ☐ |
+| MKT-02 | Écrire et envoyer une campagne e-mail | une campagne depuis un modèle ; objet, aperçu, blocs, bouton vers la boutique ; l'envoi de test ; programmer l'envoi | Email Marketing › Campagnes | 1 | ✎ 3:02 (brouillon muet du 20/12) |
 | MKT-03 | Lire les résultats d'une campagne | reçus, ouverts, cliqués, réponses, rebonds ; les liens traçés ; le test A/B sur l'objet | Email Marketing, Liens | 1 | ☐ |
 | MKT-04 | Un parcours de bienvenue automatique **[E]** | une campagne automatisée : déclencheur (nouveau contact), e-mail de bienvenue, relance à 3 jours si pas d'ouverture, filtre | Marketing Automation | 2 | ☐ |
 | MKT-05 | Suivre le parcours et mesurer ce qu'il rapporte **[E]** | tester le parcours, suivre les participants ; UTM (campagne, source, support) ; pistes du CRM et ventes rattachées | Marketing Automation, CRM, Ventes | 2 | ☐ |
@@ -60,3 +60,4 @@ Les Événements (cités dans la description du cours) n'ont pas de section : pa
 | Capsule | Créé à l'écran |
 |---|---|
 | MKT-01 | la liste « Clients fidèles Médina » ; 5 contacts @example.com (Awa Sarr, Moussa Ndoye, Mariama Sow, Ibrahima Fall, Aïssatou Ba) ; Moussa désinscrit ; ibrahima.fall@example.com en liste noire |
+| MKT-02 | préparé par l'API : la liste de MKT-01 et le modèle favori « Modèle Délices de Maïmouna » (`modele-maimouna.json`) ; à l'écran : la campagne « Douceurs de fin d'année au comptoir Médina », un envoi de test au compte formateur, la planification au 22/12 (annulée et retirée par le script juste après le tournage) |

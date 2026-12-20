@@ -1,0 +1,164 @@
+# MKT-02 · Écrire et envoyer une campagne e-mail
+# État de départ (`python3 formations/marketing/etat-depart.py MKT-02 --oui`) : la liste « Clients fidèles Médina » de
+#   MKT-01 (5 contacts @example.com, Moussa désinscrit, Ibrahima en liste noire) ; le modèle d'e-mail favori
+#   « Modèle Délices de Maïmouna » (modele-maimouna.json : titre « Votre titre », texte « Votre message. »,
+#   signature de Maïmouna, bouton « Voir la boutique ») ; aucune autre campagne.
+# Ce que la capsule crée : la campagne « Douceurs de fin d'année au comptoir Médina », envoyée EN TEST au seul compte
+#   formateur (formateur.tuto@taagg-gui.com), puis planifiée au 22/12. Le script la remet en brouillon et la retire
+#   juste après le tournage : aucun e-mail ne part vers la liste (et ses adresses @example.com ne reçoivent rien).
+titre: "Écrire et envoyer une campagne e-mail"
+sous_titre: Formation Marketing Odoo · MKT-02
+depart: /odoo/email-marketing
+voix:
+  moteur: elevenlabs
+  vitesse: 1.0
+prononciation:
+  TAAGG: Tag
+  Thiakry: tiakri
+  Fataya: fataya
+  fatayas: fatayas
+fin:
+  message: "Prochaine capsule : lire les résultats d'une campagne"
+  lien: taagg-gui.com
+
+etapes:
+  # ------------------------------------------------------------------ introduction
+  - chapitre: Introduction
+    texte: >
+      Bonjour. La liste des clients fidèles du comptoir Médina est prête. Les fêtes de fin d'année approchent : c'est
+      le moment de leur écrire.
+    actions:
+      - attendre: 1
+  - texte: >
+      Aujourd'hui, nous écrivons une campagne e-mail, nous l'essayons sur notre propre boîte, puis nous la
+      programmons pour le bon jour.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ partie 1 : le modèle
+  - partie: "1. Partir d'un modèle"
+    texte: "Dans E-mail Marketing, la page Mailings. Cliquez sur Nouveau."
+    actions:
+      - bouton: Nouveau
+      - attendre: 2.5
+  - texte: >
+      Odoo propose des mises en page. La première est celle de la pâtisserie : Maïmouna l'a préparée une fois, avec
+      sa signature et un bouton vers la boutique, puis l'a gardée avec Ajouter aux modèles. Choisissons-la.
+    actions:
+      - surligner: '.o_mail_template_preview:has-text("Modèle Délices")'
+        duree: 2.5
+      - cliquer: '.o_mail_template_preview:has-text("Modèle Délices")'
+      - attendre: 2.5
+
+  # ------------------------------------------------------------------ partie 2 : sujet et destinataires
+  - partie: "2. Le sujet et les destinataires"
+    texte: >
+      Le sujet, c'est la seule chose que le client lit avant d'ouvrir. Court, et qui donne envie : Douceurs de fin
+      d'année au comptoir Médina.
+    actions:
+      - champ: subject
+        taper: Douceurs de fin d'année au comptoir Médina
+  - texte: >
+      Les destinataires : la liste Clients fidèles Médina. Vérifiez toujours ce champ : c'est lui qui décide qui
+      recevra l'e-mail.
+    actions:
+      - choisir: {champ: contact_list_ids, valeur: Clients fidèles}
+      - attendre: 0.5
+      - surligner_champ: contact_list_ids
+        duree: 2
+  - texte: >
+      Dans l'onglet Paramètres, le texte d'aperçu : la petite phrase que la boîte mail affiche juste après le sujet.
+      Profitez-en pour compléter le sujet.
+    actions:
+      - onglet: Paramètres
+      - attendre: 0.8
+      - champ: preview
+        taper: "Thiakry, fatayas et gâteaux de fête : commandez avant le 30."
+      - attendre: 0.5
+
+  # ------------------------------------------------------------------ partie 3 : le message
+  - partie: "3. Écrire le message"
+    texte: "Retour au Corps de l'e-mail. Cliquez sur le titre, et remplacez-le."
+    actions:
+      - onglet: Corps de l'e-mail
+      - attendre: 1
+      - cliquer: '.o_field_widget[name=body_arch] .h-100 > iframe >> internal:control=enter-frame >> text=Votre titre'
+      - touche: End
+      - touche: Shift+Home
+      - clavier: "Les douceurs de fin d'année"
+  - texte: >
+      Puis le message. Des phrases courtes, ce que le client gagne, et la date limite.
+    actions:
+      - cliquer: '.o_field_widget[name=body_arch] .h-100 > iframe >> internal:control=enter-frame >> text=Votre message.'
+      - touche: End
+      - touche: Shift+Home
+      - clavier: "Pour les fêtes, le comptoir Médina prépare du thiakry, des fatayas et des gâteaux à partager. Commandez avant le 30 décembre : nous vous les gardons au comptoir."
+  - texte: >
+      Le bouton Voir la boutique mène à la boutique en ligne : un clic, et le client commande.
+    actions:
+      - surligner: '.o_field_widget[name=body_arch] .h-100 > iframe >> internal:control=enter-frame >> a.btn-primary'
+        duree: 2.5
+
+  # ------------------------------------------------------------------ partie 4 : tester puis planifier
+  - partie: "4. Tester, puis planifier"
+    texte: >
+      Avant tout envoi, un essai. Cliquez sur Tester : Odoo propose votre propre adresse. Envoyer le test.
+    actions:
+      - bouton: Tester
+      - attendre: 1.5
+      - surligner: '.modal .o_field_widget[name=email_to]'
+        duree: 2
+      - cliquer: '.modal-footer button.btn-primary'
+      - attendre: 1.5
+  - texte: >
+      Ouvrez cet e-mail sur votre téléphone : les fautes, le bouton, l'affichage. C'est là qu'on les voit.
+    actions:
+      - attendre: 1
+  - texte: >
+      Tout est bon. Envoyer partirait tout de suite ; Planifier choisit le moment. Le vingt-deux décembre, à dix
+      heures.
+    actions:
+      - bouton: Planifier
+      - attendre: 1.5
+      - champ: schedule_date
+        taper: "22/12/2026 10:00:00"
+      - cliquer: '.modal-title'
+      - attendre: 0.5
+      - cliquer: '.modal-footer button.btn-primary'
+      - attendre: 1.5
+  - texte: >
+      La campagne passe dans la file d'attente. Odoo l'enverra seul, et laissera de côté Moussa, désinscrit, et
+      Ibrahima, en liste noire.
+    actions:
+      - surligner: '.o_statusbar_status'
+        duree: 2.5
+
+  # ------------------------------------------------------------------ pièges
+  - partie: "Les pièges à éviter"
+    texte: >
+      Trois pièges fréquents. Premier piège : la mauvaise liste. Un e-mail parti ne se rattrape pas : relisez les
+      destinataires avant de planifier.
+    actions:
+      - attendre: 1
+  - texte: >
+      Deuxième piège : sauter le test. Un lien cassé ou une faute dans le titre, et c'est toute la liste qui le voit.
+    actions:
+      - attendre: 1
+  - texte: >
+      Troisième piège : écrire trop souvent. Une ou deux campagnes par mois suffisent ; sinon, les désinscriptions
+      montent.
+    actions:
+      - attendre: 1
+
+  # ------------------------------------------------------------------ récapitulatif
+  - partie: "Récapitulatif"
+    texte: >
+      À retenir. Partir d'un modèle aux couleurs de l'entreprise. Un sujet court, et la bonne liste. Un message
+      simple, avec un bouton. Toujours un test, puis planifier au bon moment.
+    actions:
+      - attendre: 1.5
+  - texte: >
+      Exercice : préparez une campagne pour la liste Entreprises clientes, envoyez-vous un test, et planifiez-la pour
+      lundi matin. À bientôt.
+    actions:
+      - attendre: 1.5
